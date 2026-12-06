@@ -866,6 +866,15 @@ def test_event_dict_includes_run_id(client):
 # Dispatcher-presence warning in POST /tasks response
 # ---------------------------------------------------------------------------
 
+def test_dispatcher_reports_no_gateway_like_the_create_warning(client):
+    """With no gateway for the home, GET /dispatcher says nothing will hand out work, with the same
+    guidance a ready+assigned create carries (Bear HQ banners it before anyone creates a task)."""
+    status = client.get("/api/plugins/kanban/dispatcher").json()
+    assert status["running"] is False and status["message"]
+
+    created = client.post("/api/plugins/kanban/tasks", json={"title": "x", "assignee": "researcher"}).json()
+    assert created["warning"] == status["message"]
+
 # ---------------------------------------------------------------------------
 # _task_dict — outer try/except fallback when task_age raises
 #

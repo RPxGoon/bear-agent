@@ -448,15 +448,30 @@ def create_task(payload: CreateTaskBody, board: Optional[str] = Query(None)):
         # to wait, unassigned tasks can't dispatch anyway. Probe the request's active home: the
         # dashboard backend may run under a different HERMES_HOME than the board's profile.
         if task and task.status == "ready" and task.assignee:
-            try:
-                from hermes_cli.kanban import _check_dispatcher_presence
-                from hermes_constants import get_hermes_home
-                running, message = _check_dispatcher_presence(hermes_home=get_hermes_home())
-                if not running and message:
-                    body["warning"] = message
-            except Exception:
-                pass  # probe failure must never block the create itself
+            running, message = _dispatcher_presence()
+            if not running and message:
+                body["warning"] = message
         return body
+
+
+def _dispatcher_presence() -> tuple[bool, str]:
+    """Whether anything will dispatch ready tasks for the request's active home. Probe the
+    request's home: the dashboard backend may run under a different HERMES_HOME than the
+    board's profile. Fails open, like the probe itself: a missed warning beats crying wolf."""
+    try:
+        from hermes_cli.kanban import _check_dispatcher_presence
+        from hermes_constants import get_hermes_home
+        return _check_dispatcher_presence(hermes_home=get_hermes_home())
+    except Exception:
+        return True, ""
+
+
+@router.get("/dispatcher")
+def get_dispatcher():
+    """``{running, message}``: is a gateway dispatching this board's ready tasks? ``message`` says how
+    to start one when not."""
+    running, message = _dispatcher_presence()
+    return {"running": running, "message": message}
 
 
 # --- Attachments — upload / list / download / delete ------------------------

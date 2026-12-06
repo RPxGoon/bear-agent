@@ -1,0 +1,13 @@
+{
+  "name": "hq",
+  "label": "Bear HQ",
+  "description": "Your crew's building: every Bear profile is a worker you can watch, talk to and hand tasks, live from the Kanban board",
+  "icon": "Users",
+  "version": "1.0.0",
+  "tab": {
+    "path": "/hq",
+    "position": "after:sessions"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css"
+}

@@ -795,6 +795,8 @@ bear dashboard        # "Kanban" tab appears in the nav, after "Skills"
   - Result section (also markdown-rendered), comment thread with Enter-to-submit, the last 20 events.
 - **Toolbar filters** — free-text search, tenant dropdown (defaults to `dashboard.kanban.default_tenant` from `config.yaml`), assignee dropdown, "show archived" toggle, "lanes by profile" toggle, and a **Nudge dispatcher** button so you don't have to wait for the next 60 s tick.
 
+For a livelier view of the same board, the **Bear HQ** tab shows every profile as a worker in a building: at a desk while running, at the help desk when blocked, in the lounge when free, and lets you chat with them and hand them tasks. See [Bear HQ](./bear-hq.md).
+
 Visually the target is the familiar Linear / Fusion layout: dark theme, column headers with counts, coloured status dots, pill chips for priority and tenant. The plugin reads only theme CSS vars (`--color-*`, `--radius`, `--font-mono`, ...), so it reskins automatically with whichever dashboard theme is active.
 
 ### Auto vs Manual orchestration
@@ -1062,6 +1064,7 @@ The dashboard plugin API now exposes these read-only endpoints (plus a run-contr
 | Endpoint | Returns |
 |----------|---------|
 | `GET /api/plugins/kanban/workers/active` | Currently spawned workers with PID, profile, task id, started-at, last heartbeat |
+| `GET /api/plugins/kanban/dispatcher` | `{running, message}`: whether a gateway is dispatching this home's ready tasks, and how to start one if not |
 | `GET /api/plugins/kanban/runs/{id}` | Single-run detail — task id, status, started/ended, exit code, log path |
 | `POST /api/plugins/kanban/runs/{run_id}/terminate` | Terminate a reclaimable run — stops the worker and frees the task for re-dispatch |
 | `GET /api/plugins/kanban/inspect` | Combined dispatcher snapshot — backlog, in-progress count vs. `max_in_progress`, recent events |
