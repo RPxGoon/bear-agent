@@ -31,7 +31,7 @@ def _add(store, key="k1", title="Test", source="catalog", schedule="0 9 * * *"):
 
 class TestStore:
     def test_explicit_file_override_wins_over_profile_home(self, tmp_path, monkeypatch):
-        from hermes_constants import (
+        from bear_constants import (
             reset_hermes_home_override,
             set_hermes_home_override,
         )
@@ -51,7 +51,7 @@ class TestStore:
         assert not (profile_home / "cron" / "suggestions.json").exists()
 
     def test_profile_override_routes_writes_to_current_home(self, tmp_path):
-        from hermes_constants import (
+        from bear_constants import (
             reset_hermes_home_override,
             set_hermes_home_override,
         )
@@ -211,7 +211,7 @@ class TestCommandHandler:
     def test_bare_lists_pending(self, store):
         _add(store, key="c1", title="Daily thing")
         with patch("cron.suggestions.list_pending", store.list_pending):
-            from hermes_cli.suggestions_cmd import handle_suggestions_command
+            from bear_cli.suggestions_cmd import handle_suggestions_command
             # Patch the module the handler imports.
             with patch.dict("sys.modules"):
                 out = handle_suggestions_command("")

@@ -98,7 +98,7 @@ def _stage_full_release_with_per_arch_bundles(
     epoch: int,
     salt: str = "",
 ) -> tuple[dict, dict[str, bytes]]:
-    import hermes_yaml
+    import bear_yaml
 
     commit = "a" * 40
     base = origin.base
@@ -118,7 +118,7 @@ def _stage_full_release_with_per_arch_bundles(
     (built / zip_name).write_bytes(zip_data)
     (built / dmg_name).write_bytes(dmg_data)
     (built / mac_feed_leg).write_text(
-        hermes_yaml.safe_dump(
+        bear_yaml.safe_dump(
             {
                 "version": version,
                 "files": [

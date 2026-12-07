@@ -22,7 +22,7 @@ const mocks = vi.hoisted(() => ({
   undoTransfer: vi.fn(async () => undefined)
 }))
 
-vi.mock('@/lib/hermes-cloud-agents', () => ({
+vi.mock('@/lib/bear-cloud-agents', () => ({
   backup: vi.fn(),
   cloudLogin: vi.fn(),
   cloudStatus: async () => ({ portalBaseUrl: '', signedIn: mocks.signedIn }),

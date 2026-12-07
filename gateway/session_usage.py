@@ -238,7 +238,7 @@ def usage_frame(stats: dict) -> dict:
     ``SessionUsagePayload`` (``tui_gateway/contracts/events.py``) allows either view — the TUI
     ``usage`` object (``server._start_usage_ticker``) or the session-cumulative counters at the top
     level — and the readers on the far end want different halves. The classic CLI
-    (``hermes_cli.gateway_connection.SessionState.apply_event``) keeps the top-level counters
+    (``bear_cli.gateway_connection.SessionState.apply_event``) keeps the top-level counters
     whenever they are present and ignores the nested view; ACP (``acp_adapter.gateway_server``)
     reads only the top level; a Desktop bundle older than ``usageFromTick`` reads only
     ``payload.usage``, so its context / cache-hit / tokens-per-second meters render their empty
@@ -390,7 +390,7 @@ async def account_usage(connection, ref, params):
     from agent.billing_links import is_nous_inference_route
     from gateway.session_authorities import owner_scope
     from gateway.session_llm_oneshot import _session_runtime
-    from hermes_cli.auth import AuthError
+    from bear_cli.auth import AuthError
     await connection.authority.resolve(connection.actor, ref)
     authority = connection.authority
     runtime = _session_runtime(authority, ref)

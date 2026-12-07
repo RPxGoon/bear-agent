@@ -14,18 +14,18 @@ import {
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu'
 import { Monitor } from '@/lib/icons'
-import { ensureBotMetadata, ensureBotProfile } from '@/plugins/hermes-bots/canonical-chat'
-import { $botMeta, saveBotMeta } from '@/plugins/hermes-bots/data'
-import { openGroupChat } from '@/plugins/hermes-bots/group-chat-view'
-import { botGroups } from '@/plugins/hermes-bots/group-membership'
-import { isBotPinned } from '@/plugins/hermes-bots/hidden-bots'
-import { useBots } from '@/plugins/hermes-bots/i18n'
-import { displayName } from '@/plugins/hermes-bots/labels'
-import { botRecentSession, openBotRecentSession } from '@/plugins/hermes-bots/recent-session'
-import { $activityToasts, openRosterBot, setActivityToasts } from '@/plugins/hermes-bots/roster-actions'
-import { botRosterMeta } from '@/plugins/hermes-bots/routing'
-import { toggleBotScreenAutoOpen } from '@/plugins/hermes-bots/screen-open'
-import type { RosterRow } from '@/plugins/hermes-bots/types'
+import { ensureBotMetadata, ensureBotProfile } from '@/plugins/bear-bots/canonical-chat'
+import { $botMeta, saveBotMeta } from '@/plugins/bear-bots/data'
+import { openGroupChat } from '@/plugins/bear-bots/group-chat-view'
+import { botGroups } from '@/plugins/bear-bots/group-membership'
+import { isBotPinned } from '@/plugins/bear-bots/hidden-bots'
+import { useBots } from '@/plugins/bear-bots/i18n'
+import { displayName } from '@/plugins/bear-bots/labels'
+import { botRecentSession, openBotRecentSession } from '@/plugins/bear-bots/recent-session'
+import { $activityToasts, openRosterBot, setActivityToasts } from '@/plugins/bear-bots/roster-actions'
+import { botRosterMeta } from '@/plugins/bear-bots/routing'
+import { toggleBotScreenAutoOpen } from '@/plugins/bear-bots/screen-open'
+import type { RosterRow } from '@/plugins/bear-bots/types'
 import { refreshFleetRoster } from '@/store/fleet-roster'
 import { notify, notifyError } from '@/store/notifications'
 import { refreshProfiles } from '@/store/profile'
@@ -35,10 +35,10 @@ import { agentOwner, type SimplifiedAgent } from '../use-simplified-agents'
 import { openAgentScreen, useScreenBot } from './portal-agent-screen'
 
 const LazyEditProfileDialog = lazy(async () => ({
-  default: (await import('@/plugins/hermes-bots/edit-profile-dialog')).EditProfileDialog
+  default: (await import('@/plugins/bear-bots/edit-profile-dialog')).EditProfileDialog
 }))
 const LazyGroupDialog = lazy(async () => ({
-  default: (await import('@/plugins/hermes-bots/create-dialog')).GroupDialog
+  default: (await import('@/plugins/bear-bots/create-dialog')).GroupDialog
 }))
 
 const $portalEditBot = atom<RosterRow | null>(null)

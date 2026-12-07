@@ -14,7 +14,7 @@ import os
 import re
 from pathlib import Path
 
-from hermes_constants import get_hermes_dir, get_hermes_home, get_routing_process_hermes_home
+from bear_constants import get_hermes_dir, get_hermes_home, get_routing_process_hermes_home
 
 logger = logging.getLogger(__name__)
 

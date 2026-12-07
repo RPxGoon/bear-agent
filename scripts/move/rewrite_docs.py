@@ -57,10 +57,10 @@ from renames import config_keys, current_name, emptied_folders, git, module_rena
 
 #: Files and trees the rewrite never touches. Frozen surfaces keep the old names on purpose, generated pages
 #: are regenerated, third-party docs name other projects' modules, locale values are runtime strings
-#: (by hand), and ``hermes_agent/compat`` and the move scripts hold the old names as data.
+#: (by hand), and ``bear_agent/compat`` and the move scripts hold the old names as data.
 EXCLUDED = (
-    "tests/compat/**", "hermes_agent/compat/**", "plugin-catalog/**", "evals/**/results/**", "**/SCORECARD*",
-    "tests/install/KNOWN_FAILURES.md", "scripts/update-test/HANDOFF.md", "hermes_cli/observability/schemas/**",
+    "tests/compat/**", "bear_agent/compat/**", "plugin-catalog/**", "evals/**/results/**", "**/SCORECARD*",
+    "tests/install/KNOWN_FAILURES.md", "scripts/update-test/HANDOFF.md", "bear_cli/observability/schemas/**",
     "**/vendor/conformance/**", "website/docs/user-guide/skills/bundled/**",
     "website/docs/user-guide/skills/optional/**", "website/docs/reference/*skills-catalog.md",
     "website/docs/developer-guide/plugins/public-api.md", "website/docs/developer-guide/gateway-command-parity.md",
@@ -587,15 +587,15 @@ def locale_keys(root: Path) -> frozenset[str]:
 
 
 def synthetic_plan(root: Path, moves: list[str]) -> Plan:
-    """A rename table for a move that has not happened: each path goes under ``hermes_agent/``."""
+    """A rename table for a move that has not happened: each path goes under ``bear_agent/``."""
     tree = git(root, "ls-files").splitlines()
     paths, renames = [], {}
     for move in moves:
         move = move.rstrip("/")
         hit = [p for p in tree if p == move or p.startswith(move + "/")]
-        paths += [(p, f"hermes_agent/{p}") for p in hit]
+        paths += [(p, f"bear_agent/{p}") for p in hit]
         module = move.removesuffix(".py")
-        renames[module.replace("/", ".")] = "hermes_agent." + module.replace("/", ".")
+        renames[module.replace("/", ".")] = "bear_agent." + module.replace("/", ".")
     return Plan(renames, paths, tree, config_keys(root), locale_keys(root), root)
 
 
@@ -638,7 +638,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--root", default=".", type=Path)
     parser.add_argument("--from-commit", help="the move commit (git mv only)")
-    parser.add_argument("--synthetic-move", nargs="*", default=[], help="rehearse moving these paths under hermes_agent/")
+    parser.add_argument("--synthetic-move", nargs="*", default=[], help="rehearse moving these paths under bear_agent/")
     parser.add_argument("--paths", nargs="*", default=[], help="limit to these files or directories")
     parser.add_argument("--check", action="store_true", help="write nothing; fail when anything would change")
     parser.add_argument("--samples", type=int, default=0, help="print this many evenly spaced changed lines")

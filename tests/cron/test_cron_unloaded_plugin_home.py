@@ -8,7 +8,7 @@ fine while that chat got nothing.
 
 import pytest
 
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 
 
 @pytest.fixture()

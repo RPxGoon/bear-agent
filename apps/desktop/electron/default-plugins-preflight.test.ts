@@ -550,7 +550,7 @@ test('bundled payload uses storePython + ticketEnv and keeps backend env parity'
 
   expect(inv.command).toBe(payload.storePython)
   expect(inv.shell).toBe(false)
-  expect(inv.args).toEqual(['-P', '-m', 'hermes_cli.default_plugins', 'ensure', '--json', '--timeout', '180'])
+  expect(inv.args).toEqual(['-P', '-m', 'bear_cli.default_plugins', 'ensure', '--json', '--timeout', '180'])
   expect(inv.env.HERMES_HOME).toBe(path.join(tmpDir, 'hermes-home'))
   expect(inv.env.HERMES_RUNTIME_DIR).toBe(payload.toolsDir)
   expect(inv.env.PYTHONPATH).toBe(payloadPythonPath(payload))
@@ -578,7 +578,7 @@ test('source checkout backend uses its python interpreter and exact PYTHONPATH/e
 
   expect(inv.command).toBe('/opt/python/bin/python3')
   expect(inv.shell).toBe(false)
-  expect(inv.args).toEqual(['-P', '-m', 'hermes_cli.default_plugins', 'ensure', '--json', '--timeout', '120'])
+  expect(inv.args).toEqual(['-P', '-m', 'bear_cli.default_plugins', 'ensure', '--json', '--timeout', '120'])
   expect(inv.env.HERMES_HOME).toBe(path.join(tmpDir, 'home'))
   expect(inv.env.PYTHONPATH).toBe(root)
   expect(inv.env.PATH).toContain('/dev/bin')
@@ -599,7 +599,7 @@ test('installed launcher backend uses --run-module and quotes Windows .cmd comma
   expect(inv.shell).toBe(true)
   expect(inv.args).toEqual([
     '--run-module',
-    'hermes_cli.default_plugins',
+    'bear_cli.default_plugins',
     'ensure',
     '--json',
     '--timeout',
@@ -653,7 +653,7 @@ console.log(JSON.stringify(out))
   const { argv: preflightArgv, ...preflightEnv } = preflight.payload as Record<string, unknown>
   const { argv: gatewayArgv, ...gatewayEnv } = gatewayDump as Record<string, unknown>
 
-  expect(preflightArgv).toEqual(['--run-module', 'hermes_cli.default_plugins', 'ensure', '--json', '--timeout', '120'])
+  expect(preflightArgv).toEqual(['--run-module', 'bear_cli.default_plugins', 'ensure', '--json', '--timeout', '120'])
   expect(gatewayArgv).toEqual(['gateway', 'ensure', '--json'])
   expect(preflightEnv).toEqual(gatewayEnv)
 })

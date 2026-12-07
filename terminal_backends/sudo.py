@@ -18,7 +18,7 @@ from collections.abc import Callable, Iterator
 from contextvars import ContextVar
 
 from agent.redact_secret_sources import MIN_KNOWN_SECRET_CHARS, publish_secret_source_values
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from terminal_backends.sudo_askpass import SUDO_ASKPASS_PREFIX, SUDO_ASKPASS_SUFFIX
 from utils import env_var_enabled
 
@@ -117,7 +117,7 @@ def _handle_sudo_failure(output: str, env_type: str, evidence: str | None = None
     evidence = output if evidence is None else evidence
     if not (is_gateway or no_user) or not any(f in evidence for f in _SUDO_HEADLESS_FAILURES):
         return output
-    from hermes_constants import display_hermes_home as _dhh
+    from bear_constants import display_hermes_home as _dhh
     if no_user:
         return output + (
             "\n\n💡 Tip: This session cannot prompt for a sudo password. "

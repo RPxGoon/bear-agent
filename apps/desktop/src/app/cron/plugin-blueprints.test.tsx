@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { AutomationBlueprint, CronJob } from '@/hermes'
+import type { AutomationBlueprint, CronJob } from '@/bear'
 import { TRANSLATIONS } from '@/i18n'
 import { $shellChoice } from '@/store/shell-variant'
 
@@ -13,7 +13,7 @@ const hermes = vi.hoisted(() => ({
   instantiateAutomationBlueprint: vi.fn()
 }))
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getAutomationBlueprints: hermes.getAutomationBlueprints,
   getCronDeliveryTargets: vi.fn(async () => ({ targets: [] })),

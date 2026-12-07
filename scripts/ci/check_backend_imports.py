@@ -18,7 +18,7 @@ is reported so it can be dropped.
 Inside the backend (``persistence/sqlite/``) a store reads only beside its own profile folder, so
 the guard also flags each import or attribute read of a process or task home reader
 (``_HOME_READERS``) that ``_HOME_READS`` does not list for that file with its reason, and every
-import of the ``hermes_state`` stand-in. A listed read no longer present is reported so its entry
+import of the ``bear_state`` stand-in. A listed read no longer present is reported so its entry
 can be dropped.
 
 Run: python scripts/ci/check_backend_imports.py [--root DIR]
@@ -37,7 +37,7 @@ _BACKEND = "persistence.sqlite"
 _OWNERS = ("persistence/", "persistence_assembly.py")
 _SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "tests"}
 _ALLOWED: dict[str, str] = {
-    "hermes_state_loop_guard.py": "the debug loop guard wraps the backend holder's two choke points",
+    "bear_state_loop_guard.py": "the debug loop guard wraps the backend holder's two choke points",
     "tools/session_search_tool.py": "the browse-preview redactor recognises the backend's preview cut by its length",
 }
 _BACKEND_DIR = "persistence/sqlite"
@@ -135,7 +135,7 @@ def find_backend_imports(
 
 
 def home_read_lines(source: str, *, tree: ast.Module | None = None) -> list[tuple[int, str]]:
-    """``(line, name)`` of each home reader ``source`` imports or reads as an attribute, and ``(line, "hermes_state")``
+    """``(line, name)`` of each home reader ``source`` imports or reads as an attribute, and ``(line, "bear_state")``
     of each import of the stand-in."""
     if tree is None:
         try:
@@ -145,10 +145,10 @@ def home_read_lines(source: str, *, tree: ast.Module | None = None) -> list[tupl
     found = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            found |= {(node.lineno, "hermes_state") for alias in node.names if alias.name.startswith("hermes_state")}
+            found |= {(node.lineno, "bear_state") for alias in node.names if alias.name.startswith("bear_state")}
         elif isinstance(node, ast.ImportFrom):
-            if node.level == 0 and (node.module or "").startswith("hermes_state"):
-                found.add((node.lineno, "hermes_state"))
+            if node.level == 0 and (node.module or "").startswith("bear_state"):
+                found.add((node.lineno, "bear_state"))
             found |= {(node.lineno, alias.name) for alias in node.names if alias.name in _HOME_READERS}
         elif isinstance(node, ast.Attribute) and node.attr in _HOME_READERS:
             found.add((node.lineno, node.attr))
@@ -219,7 +219,7 @@ def run_check(
         lines.append("Open storage through persistence_assembly (open_persistence, open_persistence_reader,"
                      " open_store_admin) and use the contracts in persistence/.")
     if home_reads:
-        lines.append("::error::the SQLite backend reads the process or task home, or imports hermes_state, where "
+        lines.append("::error::the SQLite backend reads the process or task home, or imports bear_state, where "
                      "_HOME_READS lists no reason")
         lines.extend(f"  {rel}:{line} {name}" for rel, line, name in home_reads)
         lines.append("A store reads beside its own profile folder (its ProfileScope); a process-home read the backend"

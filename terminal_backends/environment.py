@@ -22,7 +22,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Iterable
 
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from terminal_backends.teardown_scope import finalizer_must_hand_off, owner_scope, start_finalizer_worker
 from tools.context import consume_yield, is_interrupted, is_thread_interrupted
 from terminal_backends.environment_foreground import (
@@ -166,7 +166,7 @@ def _update_json_store(path: Path, update: Callable[[dict], None]) -> None:
     update: a sandbox lifecycle step (modal's restore fallback included) must not abort on it."""
     from contextlib import ExitStack
 
-    from hermes_cli.auth import _file_lock
+    from bear_cli.auth import _file_lock
 
     lock_path = path.with_name(f"{path.name}.lock")
     with ExitStack() as stack:

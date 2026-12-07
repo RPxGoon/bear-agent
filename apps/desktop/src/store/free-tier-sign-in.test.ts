@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type * as HermesApi from '@/hermes'
+import type * as HermesApi from '@/bear'
 import type { FreeTierRequester } from '@/store/free-tier'
-import type { AppHandoffStatus } from '@/types/hermes'
+import type { AppHandoffStatus } from '@/types/bear'
 
 const startOAuthLogin = vi.fn()
 const pollOAuthSession = vi.fn()
 const cancelOAuthSession = vi.fn(async (_id: string) => ({ ok: true }))
 const getNousHandoffStatus = vi.fn()
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   cancelOAuthSession: (id: string) => cancelOAuthSession(id),
   getNousHandoffStatus: (since: null | string) => getNousHandoffStatus(since),

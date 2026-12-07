@@ -18,7 +18,7 @@ from agent import redact_secret_sources
 from agent.redact import redact_sensitive_text
 from agent.redact_secret_sources import publish_secret_source_values
 from agent.tool_dispatch_helpers import _redact_secret_source_content
-from hermes_constants import get_hermes_home, reset_hermes_home_override, set_hermes_home_override
+from bear_constants import get_hermes_home, reset_hermes_home_override, set_hermes_home_override
 from tools import terminal_tool as tt
 from terminal_backends import sudo as tts
 from terminal_backends.lifecycle import cleanup_all_environments

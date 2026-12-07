@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from gateway.config import PlatformConfig
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 from plugins.platforms.matrix import adapter as matrix
 from plugins.platforms.matrix import adapter_catch_up
 from tests.gateway.test_matrix import _make_fake_mautrix

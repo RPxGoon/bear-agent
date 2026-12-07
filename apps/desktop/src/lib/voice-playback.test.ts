@@ -31,7 +31,7 @@ vi.mock('@hermes/shared', async importOriginal => {
   }
 })
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   getApiRequestProfile: () => null,
   getApiRequestConnection: () => null,
   speakText: vi.fn(async () => ({

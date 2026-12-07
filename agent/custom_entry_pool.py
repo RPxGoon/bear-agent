@@ -84,7 +84,7 @@ def _warn_withheld_builtin_key(pool_key: str, entry: dict[str, Any], rows: list[
     same-named built-in's keys are bound to another host: before #130410 the entry sent them, so the
     change must not surface only as the endpoint's 401. Keyed by home so one process serving several
     profiles warns each of them. Names the variables and the remedy, never a secret."""
-    from hermes_constants import hermes_home_key
+    from bear_constants import hermes_home_key
     from utils import base_url_hostname, same_base_url_origin
     builtin = builtin_pool_address(pool_key)
     if builtin is None or entry_declares_credential(entry) or not rows or not target:
@@ -132,9 +132,9 @@ def builtin_pool_address(pool_key: Optional[str]) -> Optional[str]:
     if not key or key.startswith(CUSTOM_POOL_PREFIX):
         return None
     if key == "openrouter":
-        from hermes_constants import OPENROUTER_BASE_URL
+        from bear_constants import OPENROUTER_BASE_URL
         return OPENROUTER_BASE_URL
-    from hermes_cli.auth import PROVIDER_REGISTRY
+    from bear_cli.auth import PROVIDER_REGISTRY
     pconfig = PROVIDER_REGISTRY.get(key)
     return str(pconfig.inference_base_url or "") if pconfig else None
 
@@ -204,7 +204,7 @@ def custom_entry_for_identity(provider: Optional[str], config: Optional[dict] = 
         config = _load_config_safe() or {}
     if name.startswith(CUSTOM_POOL_PREFIX):
         return named_custom_entry(name, config)
-    from hermes_cli.runtime_provider_custom import named_custom_provider_config_path
+    from bear_cli.runtime_provider_custom import named_custom_provider_config_path
     path = named_custom_provider_config_path(name, config)
     if path is None or path[0] != "providers":
         return None if path is None else named_custom_entry(name, config)

@@ -1,8 +1,8 @@
 /**
  * Foreground default-plugins preflight before spawning a local Bear backend.
  *
- * Runs `<backend python/runtime> -m hermes_cli.default_plugins ensure --json --timeout <secs>`
- * (or `<launcher> --run-module hermes_cli.default_plugins ensure --json --timeout <secs>` for
+ * Runs `<backend python/runtime> -m bear_cli.default_plugins ensure --json --timeout <secs>`
+ * (or `<launcher> --run-module bear_cli.default_plugins ensure --json --timeout <secs>` for
  * PM-managed CLI launchers) using the exact same runtime and environment as `runGatewayEnsure`.
  *
  * Bounded (default 120 s on primary boot; 5 s on pooled local dials so they stay well inside
@@ -28,7 +28,7 @@ export const DEFAULT_PLUGINS_LOG_PREFIX = '[default-plugins]'
 export const DEFAULT_PLUGINS_BOOT_PHASE = 'backend.default-plugins'
 export const DEFAULT_PLUGINS_BOOT_MESSAGE = 'Installing default plugins...'
 
-const DEFAULT_PLUGINS_MODULE = 'hermes_cli.default_plugins'
+const DEFAULT_PLUGINS_MODULE = 'bear_cli.default_plugins'
 const DEFAULT_PLUGINS_MAX_STDOUT_BYTES = 65_536
 const DEFAULT_PLUGINS_MAX_STDERR_BYTES = 4_096
 const DEFAULT_PLUGINS_MAX_ERROR_CHARS = 512

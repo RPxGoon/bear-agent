@@ -53,10 +53,10 @@ This page is the top-level map of Bear Agent internals. Use it to orient yoursel
 ```text
 hermes-agent/
 ├── run_agent.py              # AIAgent facade — loop lives in agent/conversation_loop.py + agent/turn_*.py
-├── cli.py                    # HermesCLI facade — mixins in hermes_cli/cli_*_mixin.py
+├── cli.py                    # HermesCLI facade — mixins in bear_cli/cli_*_mixin.py
 ├── persistence/              # Storage contracts; persistence/sqlite/ is the SQLite session/state backend
 ├── persistence_assembly.py   # open_persistence(): the one entry point to a profile's store
-├── hermes_constants.py       # BEAR_HOME, profile-aware paths
+├── bear_constants.py       # BEAR_HOME, profile-aware paths
 ├── batch_runner.py           # Batch trajectory generation
 │
 ├── agent/                    # Agent internals
@@ -74,7 +74,7 @@ hermes-agent/
 │   ├── memory_provider.py   # Memory provider ABC
 │   └── trajectory.py         # Trajectory saving helpers
 │
-├── hermes_cli/               # CLI subcommands and setup
+├── bear_cli/               # CLI subcommands and setup
 │   ├── main.py               # Entry point — `bear` subcommands (parsers in subcommands/, main_*.py)
 │   ├── config.py             # DEFAULT_CONFIG, OPTIONAL_ENV_VARS, migration
 │   ├── commands.py           # COMMAND_REGISTRY — central slash command definitions

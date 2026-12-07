@@ -70,8 +70,8 @@ def _running_site():
 
 
 def test_terminal_child_observes_declared_policy(child_env, monkeypatch):
-    from hermes_cli.auth import PROVIDER_REGISTRY
-    from hermes_cli.config import OPTIONAL_ENV_VARS
+    from bear_cli.auth import PROVIDER_REGISTRY
+    from bear_cli.config import OPTIONAL_ENV_VARS
     blocked = set(STATIC_BLOCKED)
     for config in PROVIDER_REGISTRY.values():
         blocked.update(config.api_key_env_vars)
@@ -145,7 +145,7 @@ def test_user_platform_plugin_secrets_belong_to_their_own_profile(child_env, mon
     """A profile's user-installed platform plugin declares secrets for that profile only: bound to
     it, the name is stripped from every child and refused for passthrough; bound to a sibling
     profile, the sibling's own same-named value is its user variable and reaches its children."""
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     from terminal_backends.env_passthrough import is_env_passthrough, register_env_passthrough
     a, b = child_env / "profiles" / "a", child_env / "profiles" / "b"
     _user_platform_plugin(a, "chatx", "CHATX_SIGNING_SECRET")
@@ -184,7 +184,7 @@ def test_user_platform_plugin_secrets_belong_to_their_own_profile(child_env, mon
 def test_a_failed_rescan_keeps_the_denials_it_already_knew(child_env, monkeypatch, layout):
     """healthy -> unreadable -> recovered: a plugin the scan cannot read right now still declared
     its secret a moment ago, and the value may already be in the process or profile overlay."""
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     home = child_env / "profiles" / "a"
     if layout == "platforms":
         _user_platform_plugin(home, "chatx", "CHATX_SIGNING_SECRET")
@@ -218,7 +218,7 @@ def test_a_partial_scan_is_rescanned_on_the_next_spawn(child_env, monkeypatch):
     """A manifest read that fails once (same file signature afterwards) must not pin the partial
     result: the next spawn reads it and strips the secret."""
     import builtins
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     home = child_env / "profiles" / "a"
     plugin_dir = home / "plugins" / "chatx"
     plugin_dir.mkdir(parents=True)
@@ -247,7 +247,7 @@ def test_a_partial_scan_is_rescanned_on_the_next_spawn(child_env, monkeypatch):
 
 @pytest.mark.platforms("posix")  # symlinks
 def test_a_symlinked_home_alias_shares_its_profiles_plugin_declarations(child_env, monkeypatch):
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     from terminal_backends import local_env_policy as policy
     home = child_env / "profiles" / "a"
     _user_platform_plugin(home, "chatx", "CHATX_SIGNING_SECRET")
@@ -270,7 +270,7 @@ def test_a_symlinked_home_alias_shares_its_profiles_plugin_declarations(child_en
 def test_unreadable_platform_manifest_fails_closed(tmp_path):
     """A manifest that cannot be read might declare secrets, so the policy scan raises rather than
     returning a set without them. A malformed one declares nothing and is skipped."""
-    from hermes_cli.config import platform_manifest_secret_envs
+    from bear_cli.config import platform_manifest_secret_envs
     _user_platform_plugin(tmp_path, "chatx", "CHATX_SIGNING_SECRET")
     broken = tmp_path / "plugins" / "platforms" / "broken"
     broken.mkdir()
@@ -309,7 +309,7 @@ def test_unreadable_platform_manifest_fails_closed(tmp_path):
 def test_manifest_scan_follows_plugin_discovery_and_sees_mtime_preserving_edits(tmp_path):
     """A __dunder__ dir is never a plugin, so it declares nothing; a rewrite that keeps the
     manifest's size and mtime (cp -p, rsync -t) still changes the stamp."""
-    from hermes_cli.config import platform_manifest_secret_envs, platform_manifest_stamp
+    from bear_cli.config import platform_manifest_secret_envs, platform_manifest_stamp
     _user_platform_plugin(tmp_path, "__cache__", "CACHED_SIGNING_SECRET")
     _user_platform_plugin(tmp_path, "chatx", "CHATX_SIGNING_SECRET")
     assert platform_manifest_secret_envs(tmp_path) == {"CHATX_SIGNING_SECRET"}
@@ -326,7 +326,7 @@ def test_unreadable_bundled_manifest_fails_the_policy_instead_of_dropping_it(mon
     """The import-time read keeps the bundled secret set only when every bundled manifest was
     read; otherwise the policy's strict re-read raises rather than building without them."""
     import builtins
-    import hermes_cli.config as cfg
+    import bear_cli.config as cfg
     target = next(path for _name, path, _kind, _st in cfg._platform_manifest_paths(source="bundled") if path)
     real_open = builtins.open
 
@@ -590,8 +590,8 @@ def test_pythonpath_descendants_are_not_owned():
 @pytest.mark.parametrize("link_at", ["home", "repo", "unrelated"])
 @pytest.mark.parametrize("profile", [False, True])
 def test_launcher_alias_provenance(child_env, monkeypatch, link_at, profile):
-    from hermes_cli.gateway_windows import _preserve_hermes_home_path
-    from hermes_cli.profiles import resolve_profile_env
+    from bear_cli.gateway_windows import _preserve_hermes_home_path
+    from bear_cli.profiles import resolve_profile_env
     physical_home = child_env / "physical-home"
     physical_root = physical_home / "hermes-agent"
     physical_root.mkdir(parents=True)
@@ -1074,7 +1074,7 @@ class TestNativeEnvironmentContracts:
         """The real producer spelling is derived and consumed end to end."""
         from terminal_backends import local
         from terminal_backends import local_pythonpath
-        from hermes_cli.gateway_windows import _preserve_hermes_home_path
+        from bear_cli.gateway_windows import _preserve_hermes_home_path
 
         physical_home = tmp_path / "physical-home"
         physical_root = _physical_repo_root(tmp_path)
@@ -1123,7 +1123,7 @@ class TestNativeEnvironmentContracts:
         """
         from terminal_backends import local
         from terminal_backends import local_pythonpath
-        from hermes_cli.profiles import resolve_profile_env
+        from bear_cli.profiles import resolve_profile_env
 
         physical_home = tmp_path / "physical-home"
         physical_root = physical_home / "hermes-agent"
@@ -1414,7 +1414,7 @@ class TestBlocklistCoverage:
         CLAUDE_CODE_OAUTH_TOKEN is the one deliberate exemption: it is owned
         by the user's Claude Code install, not Bear (#55878).
         """
-        from hermes_cli.auth import PROVIDER_REGISTRY
+        from bear_cli.auth import PROVIDER_REGISTRY
 
         exempt = {"CLAUDE_CODE_OAUTH_TOKEN"}
         for pconfig in PROVIDER_REGISTRY.values():
@@ -1481,7 +1481,7 @@ class TestBlocklistCoverage:
 
     def test_optional_tool_and_messaging_vars_are_in_blocklist(self):
         """Tool/messaging vars from OPTIONAL_ENV_VARS should stay covered."""
-        from hermes_cli.config import OPTIONAL_ENV_VARS
+        from bear_cli.config import OPTIONAL_ENV_VARS
 
         for name, metadata in OPTIONAL_ENV_VARS.items():
             category = metadata.get("category")

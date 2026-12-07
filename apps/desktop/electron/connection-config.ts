@@ -23,7 +23,7 @@ import { PROFILE_ID_ARG_RE } from '../../shared/src/profile-id'
 // Bare + prefixed variants of the session cookies the gateway may set,
 // depending on its deploy shape (HTTPS direct → __Host-, behind a path prefix
 // → __Secure-, loopback HTTP → bare). Mirrors
-// hermes_cli/dashboard_auth/cookies.py.
+// bear_cli/dashboard_auth/cookies.py.
 //
 // Two cookies are in play (see that module):
 //   - hermes_session_at: the OAuth access token. Short-lived (~15 min); its
@@ -56,7 +56,7 @@ function isSessionTokenCookieName(name: unknown): boolean {
   return isCookieVariant(name, AT_COOKIE_VARIANTS) || isCookieVariant(name, RT_COOKIE_VARIANTS)
 }
 
-// Keep this aligned with hermes_cli.profiles.validate_profile_name(). `default`
+// Keep this aligned with bear_cli.profiles.validate_profile_name(). `default`
 // is the built-in root alias; these names cannot be created as profiles.
 const RESERVED_REMOTE_PROFILES = new Set(['hermes', 'test', 'tmp', 'root', 'sudo'])
 
@@ -550,7 +550,7 @@ function profileHasRemoteConnection(config, profile) {
   return Boolean(profileRemoteOverride(config, profile) || profileSshOverride(config, profile))
 }
 
-// Plugin ids follow the profile id grammar (`hermes_constants.PROFILE_ID_RE`).
+// Plugin ids follow the profile id grammar (`bear_constants.PROFILE_ID_RE`).
 const LAUNCHER_PLUGIN_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/
 
 /**

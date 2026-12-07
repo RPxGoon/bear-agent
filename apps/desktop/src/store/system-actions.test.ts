@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setApiRequestProfile } from '@/api/client'
-import type * as HermesApi from '@/hermes'
+import type * as HermesApi from '@/bear'
 import {
   $agentPluginsPendingRestart,
   clearAgentPluginRestartRequired,
@@ -19,7 +19,7 @@ const getActionStatus = vi.fn()
 const restartGateway = vi.fn()
 const getStatus = vi.fn(async (): Promise<Record<string, unknown>> => ({}))
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   getActionStatus: (name: string, timeout?: number) => getActionStatus(name, timeout),
   getStatus: () => getStatus(),

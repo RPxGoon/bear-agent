@@ -1,5 +1,5 @@
 import { setWorkspaceScope } from '@/components/pane-shell/workspace-scope'
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { clearPendingPortalProjectNewChat } from '@/store/portal-projects'
 import { type AgentProfileRoute, newSessionInAgent, newSessionInProfile } from '@/store/profile'
 

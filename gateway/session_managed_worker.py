@@ -324,7 +324,7 @@ class ManagedWorker:
             return
         try:
             proc = psutil.Process(self.worker[0])
-            from hermes_cli.process_identity import worker_birth
+            from bear_cli.process_identity import worker_birth
             if worker_birth(proc) == self.worker[1]:
                 (proc.kill if kill else proc.terminate)()
         except psutil.Error:
@@ -456,7 +456,7 @@ def _worker_env(authority):
         secrets = {**_launch_env_only_credentials(home, env), **secrets}
     env.update({k: v for k, v in secrets.items() if v is not None})
     env['HERMES_HOME'] = str(home)
-    from hermes_constants import apply_subprocess_home_env
+    from bear_constants import apply_subprocess_home_env
     apply_subprocess_home_env(env)
     return env
 
@@ -662,7 +662,7 @@ def _unsupported_command_result(row):
     if not isinstance(text, str):
         return None
     from gateway.platforms.event import MessageEvent
-    from hermes_cli.commands import resolve_command
+    from bear_cli.commands import resolve_command
     name = MessageEvent(text=text).get_command()
     command = resolve_command(name) if name else None
     if command is None or command.name != 'moa':

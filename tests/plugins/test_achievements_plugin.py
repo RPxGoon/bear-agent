@@ -1,4 +1,4 @@
-"""Tests for the bundled hermes-achievements dashboard plugin.
+"""Tests for the bundled bear-achievements dashboard plugin.
 
 These target the two behaviors that matter for official integration:
 
@@ -10,7 +10,7 @@ These target the two behaviors that matter for official integration:
   takes minutes.
 
 The upstream repo ships its own unittest suite under
-``plugins/hermes-achievements/tests/`` covering the achievement engine
+``plugins/bear-achievements/tests/`` covering the achievement engine
 internals (tier math, secret-state handling, catalog invariants). These
 tests live at the hermes-agent level and focus on the integration
 contract: the plugin scans ALL of your sessions, not the first 200.
@@ -31,7 +31,7 @@ import pytest
 PLUGIN_MODULE_PATH = (
     Path(__file__).resolve().parents[2]
     / "plugins"
-    / "hermes-achievements"
+    / "bear-achievements"
     / "dashboard"
     / "plugin_api.py"
 )
@@ -372,8 +372,8 @@ def test_data_dir_falls_back_only_when_plugin_storage_is_missing(plugin_api, tmp
             raise ImportError(name)
         return real_import(name, *args, **kwargs)
     monkeypatch.setattr(builtins, "__import__", no_plugin_storage)
-    assert plugin_api._data_dir() == home / "plugin-data" / "hermes-achievements"
-    assert fallback == [home / "plugin-data" / "hermes-achievements"]
+    assert plugin_api._data_dir() == home / "plugin-data" / "bear-achievements"
+    assert fallback == [home / "plugin-data" / "bear-achievements"]
 
 
 @pytest.mark.parametrize("move", ("delete", "rename"))
@@ -382,7 +382,7 @@ def test_write_json_does_not_recreate_a_home_removed_after_its_dir_resolved(plug
     deleted or renamed in between."""
     import shutil
 
-    from hermes_constants import mark_named_profile_deleted
+    from bear_constants import mark_named_profile_deleted
 
     home = tmp_path / "live" / ".hermes" / "profiles" / "b"
     home.mkdir(parents=True)

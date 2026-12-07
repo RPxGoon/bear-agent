@@ -33,7 +33,7 @@ from agent.redact_headers import (
     redact_authorization_headers, redact_cookie_assignments, redact_header_credentials,
 )
 from agent.redact_partial_keys import _redact_partial_private_keys
-from agent.redact_hermes_home import _is_under_hermes_home
+from agent.redact_bear_home import _is_under_hermes_home
 from agent.redact_pattern_shape import _pattern_structure
 from agent.redact_secret_sources import redact_secret_source_values
 from agent.redact_spaced_cfg import redact_spaced_cfg_assignments
@@ -70,14 +70,14 @@ _SENSITIVE_QUERY_PARAMS = frozenset({
 # ON by default; `security.redact_secrets: false` bridges to this env var.
 # ON by default — secure default per issue #17691. Users who need raw credential values in tool output (e.g.
 # working on the redactor itself) can opt out via `security.redact_secrets: false` in config.yaml (bridged
-# to this env var in hermes_cli/main.py, gateway/run.py, and cli.py) or `HERMES_REDACT_SECRETS=false` in
+# to this env var in bear_cli/main.py, gateway/run.py, and cli.py) or `HERMES_REDACT_SECRETS=false` in
 # ~/.bear/.env. An opt-out warning is logged at gateway and CLI startup so operators see the downgrade —
 # see `_log_redaction_status()` in gateway/run.py and cli.py.
 _REDACT_ENABLED = os.getenv("HERMES_REDACT_SECRETS", "true").lower() in {"1", "true", "yes", "on"}
 
 # Routed multiplex profiles: the import-time snapshot above is the LAUNCH profile's policy. A profile
 # served under a HERMES_HOME override follows its own ``security.redact_secrets`` (its ``.env`` value
-# first, like the standalone bridge in hermes_cli/main.py). The formatter never reads config or files
+# first, like the standalone bridge in bear_cli/main.py). The formatter never reads config or files
 # for it (it runs under the logging handler's lock, per record): the values are recorded when that
 # profile's .env / config is loaded (``note_env_policy`` / ``note_config_policy``) or when log routing
 # is set up for it (``resolve_profile_policy``). Until then the profile redacts (the secure default).
@@ -96,11 +96,11 @@ def note_config_policy(home_key: str, raw) -> None:
 def resolve_profile_policy(home) -> None:
     """Record ``home``'s redaction policy now (log-routing setup), so its records never wait for it."""
     from agent.runtime_scope import bind_profile_scope
-    from hermes_constants import hermes_home_key
+    from bear_constants import hermes_home_key
     try:
         with bind_profile_scope(home, hydrate_secrets=False):
             key = hermes_home_key()
-            from hermes_cli.config import load_config_readonly, load_env
+            from bear_cli.config import load_config_readonly, load_env
             note_env_policy(key, load_env().get("HERMES_REDACT_SECRETS"))
             note_config_policy(key, (load_config_readonly().get("security") or {}).get("redact_secrets"))
     except (Exception, SystemExit) as exc:  # health: allow BLE001 -- unreadable now: stays unknown, which redacts
@@ -110,7 +110,7 @@ def resolve_profile_policy(home) -> None:
 def _redact_enabled() -> bool:
     """Effective redaction switch for the active profile (launch snapshot when no override). Reads
     only in-memory state: the live secret scope and the recorded per-profile policy."""
-    from hermes_constants import get_hermes_home_override, hermes_home_key
+    from bear_constants import get_hermes_home_override, hermes_home_key
     if get_hermes_home_override() is None:
         return _REDACT_ENABLED
     home_key = hermes_home_key()
@@ -1941,7 +1941,7 @@ def _reset_plugin_redaction_patterns() -> None:
 _LOG_UNSAFE_CHARS = re.compile(r"[\x00-\x1f\x7f\x85\u2028\u2029]")
 # Same class minus "\n": the appended traceback/stack keeps its line structure.
 _EXC_UNSAFE_CHARS = re.compile(r"[\x00-\x09\x0b-\x1f\x7f\x85\u2028\u2029]")
-# hermes_cli/logs.py _TS_RE (searched anywhere in a line) makes any stamped line a record.
+# bear_cli/logs.py _TS_RE (searched anywhere in a line) makes any stamped line a record.
 # Zero-width context so overlapping stamps ("12:00:2026-07-09 12:00:00") are all broken.
 _LOG_LINE_STAMP = re.compile(r"(?<=\d{4}-\d{2}-\d{2})[T ](?=\d{2}:\d{2}:\d{2})")
 
@@ -1968,5 +1968,5 @@ class RedactingFormatter(logging.Formatter):
         return "\n".join([first, *(_LOG_LINE_STAMP.sub("_", line) for line in rest)])
 
     def formatMessage(self, record: logging.LogRecord) -> str:
-        from hermes_logging import display_record  # lazy: hermes_logging imports this module lazily
+        from bear_logging import display_record  # lazy: bear_logging imports this module lazily
         return super().formatMessage(display_record(record))

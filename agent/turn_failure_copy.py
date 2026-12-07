@@ -14,7 +14,7 @@ from typing import Any, Dict, NamedTuple, Optional, Tuple
 
 from agent.error_classifier import FailoverReason
 from agent.stream_max_lifetime import StreamLifetimeExceeded
-from hermes_constants import display_hermes_home
+from bear_constants import display_hermes_home
 from persistence.conversation.messages import (
     CONTENT_REFUSED_DISPLAY_KIND, CONTENT_REFUSED_METADATA_KEY, CONTENT_REFUSED_NOTICE,
 )
@@ -111,7 +111,7 @@ def failed_turn_notice(turn_messages: Any) -> str:
 
 def provider_label_for(provider: Any) -> str:
     """Human-friendly provider name for chat copy (``"OpenRouter"``, ``"Nous Portal"``…)."""
-    from hermes_cli.models import provider_label
+    from bear_cli.models import provider_label
 
     return provider_label(str(provider or ""))
 
@@ -476,7 +476,7 @@ def oauth_relogin_command(provider: Any) -> str:
     named profile: a profile's credentials are its own (93889b770da), so a bare ``bear auth`` from
     the root profile re-signs the wrong store and the goal judge, reading a bare 401, guesses which
     service revoked the token (#114012)."""
-    from hermes_constants import profile_cli_selector
+    from bear_constants import profile_cli_selector
 
     slug = str(provider or "").strip().lower()
     if slug == "nous":
@@ -487,7 +487,7 @@ def oauth_relogin_command(provider: Any) -> str:
     if _login_owned_by_external_cli(slug):
         # `auth add` refuses a plugin with no auth_handler. The plugin's own CLI login comes first:
         # `bear model` runs it too, but then saves the provider as the default.
-        from hermes_cli.auth_plugin_providers import plugin_profile
+        from bear_cli.auth_plugin_providers import plugin_profile
 
         return declared_login_command(plugin_profile(slug)) or f"bear {profile_cli_selector()}model"
     return f"bear {profile_cli_selector()}auth add {slug} --type oauth"
@@ -522,7 +522,7 @@ def declared_login_command(profile: Any) -> str:
     login_args = tuple(getattr(profile, "login_args", ()) or ())
     if profile is None or not login_args:
         return ""
-    from hermes_cli.auth_external_process import external_process_command, resolve_external_process_command
+    from bear_cli.auth_external_process import external_process_command, resolve_external_process_command
 
     command = external_process_command(profile)
     binary = resolve_external_process_command(command) or command
@@ -545,14 +545,14 @@ def render_login_command(argv: list[str]) -> str:
 
 
 def _login_owned_by_external_cli(slug: str) -> bool:
-    from hermes_cli.auth_plugin_providers import plugin_auth_handler, plugin_profile
+    from bear_cli.auth_plugin_providers import plugin_auth_handler, plugin_profile
 
     return getattr(plugin_profile(slug), "auth_type", "") == "external_process" and plugin_auth_handler(slug) is None
 
 
 def auth_add_command(slug: str, *, auth_type: Optional[str] = None) -> str:
     """``hermes [-p <profile> ]auth add <slug>[ --type <auth_type>]`` for the active profile's store."""
-    from hermes_constants import profile_cli_selector
+    from bear_constants import profile_cli_selector
 
     return f"bear {profile_cli_selector()}auth add {slug}" + (f" --type {auth_type}" if auth_type else "")
 

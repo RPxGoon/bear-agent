@@ -9,7 +9,7 @@ sessions, tool subprocesses and httpx clients:
   batch's whole run.
 * ``tui_gateway/methods_prompt`` ``prompt.background`` — one side agent per
   background turn in the gateway process.
-* ``hermes_cli/cli_commands_mixin._handle_background_command`` — one agent
+* ``bear_cli/cli_commands_mixin._handle_background_command`` — one agent
   per ``/bg`` task in a long-lived CLI process.
 
 The tests drive each real call path with a recording fake ``AIAgent`` and
@@ -25,7 +25,7 @@ from types import SimpleNamespace
 
 import pytest
 
-import hermes_bootstrap
+import bear_bootstrap
 
 
 class RecordingAgent:

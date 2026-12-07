@@ -39,8 +39,8 @@ def _restore_tool_modules():
         or name.startswith("tools.")
         or name == "terminal_backends"
         or name.startswith("terminal_backends.")
-        or name == "hermes_cli"
-        or name.startswith("hermes_cli.")
+        or name == "bear_cli"
+        or name.startswith("bear_cli.")
         or name == "modal"
         or name.startswith("modal.")
     }
@@ -51,7 +51,7 @@ def _restore_tool_modules():
             os.environ.pop("HERMES_HOME", None)
         else:
             os.environ["HERMES_HOME"] = original_hermes_home
-        _reset_modules(("tools", "terminal_backends", "hermes_cli", "modal"))
+        _reset_modules(("tools", "terminal_backends", "bear_cli", "modal"))
         sys.modules.update(original_modules)
 
 
@@ -61,11 +61,11 @@ def _install_modal_test_modules(
     fail_on_snapshot_ids: set[str] | None = None,
     snapshot_id: str = "im-fresh",
 ):
-    _reset_modules(("tools", "terminal_backends", "hermes_cli", "modal"))
+    _reset_modules(("tools", "terminal_backends", "bear_cli", "modal"))
 
-    hermes_cli = types.ModuleType("hermes_cli")
-    hermes_cli.__path__ = [str(REPO_ROOT / "hermes_cli")]  # type: ignore[attr-defined]
-    sys.modules["hermes_cli"] = hermes_cli
+    bear_cli = types.ModuleType("bear_cli")
+    bear_cli.__path__ = [str(REPO_ROOT / "bear_cli")]  # type: ignore[attr-defined]
+    sys.modules["bear_cli"] = bear_cli
     hermes_home = tmp_path / "hermes-home"
     os.environ["HERMES_HOME"] = str(hermes_home)
 
@@ -294,7 +294,7 @@ def test_snapshot_store_update_proceeds_when_the_lock_is_unavailable(tmp_path, m
     fallback deletes the failed snapshot id and then retries with the base image."""
     import contextlib
 
-    import hermes_cli.auth as auth_module
+    import bear_cli.auth as auth_module
     import terminal_backends.modal as modal_module
 
     monkeypatch.setenv("HERMES_HOME", str(tmp_path / "hermes-home"))

@@ -290,7 +290,7 @@ Bear Mod respects the `BEAR_HOME` environment variable, so it works with [profil
 
 ## Operational notes
 
-- Built-in skins load from `hermes_cli/skin_engine.py`.
+- Built-in skins load from `bear_cli/skin_engine.py`.
 - Unknown skins automatically fall back to `default`.
 - `/skin` updates the active CLI theme immediately for the current session.
 - User skins in `~/.bear/skins/` take precedence over built-in skins with the same name.

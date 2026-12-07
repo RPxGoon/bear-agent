@@ -615,7 +615,7 @@ LIMIT 10;
 ## Export and Cleanup
 
 ```python
-from hermes_constants import get_hermes_dir
+from bear_constants import get_hermes_dir
 from persistence.conversation.messages import ReplaceMode
 
 # The profile's retained native inputs, removed with the sessions that hold them.

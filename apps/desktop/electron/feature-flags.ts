@@ -18,13 +18,13 @@ export function sshGatewayAttachEnabled(argv: readonly string[]): boolean {
   return argv.includes('--ssh-gateway-attach')
 }
 
-/** A canary tag: canary.<UTC stamp>-vX.Y.Z (hermes_cli/update_channel.py _CANARY_TAG_RE). */
+/** A canary tag: canary.<UTC stamp>-vX.Y.Z (bear_cli/update_channel.py _CANARY_TAG_RE). */
 export function isCanaryTag(tag: string | null | undefined): boolean {
   return /^canary\.20\d{6}T\d{6}Z-v\d+\.\d+\.\d+$/.test(tag || '')
 }
 
 /** The version a release identity tag carries: X.Y.Z, or X.Y.Z+canary.<stamp> /
- * X.Y.Z+commit.<stamp> for a canary or commit build (hermes_cli/update_channel.py release_version).
+ * X.Y.Z+commit.<stamp> for a canary or commit build (bear_cli/update_channel.py release_version).
  * Never strip a leading `v`: canary and commit tags start with their kind. */
 export function releaseTagVersion(tag: string | null | undefined): string | null {
   const match = /^(?:(canary|commit)\.(20\d{6}T\d{6}Z)-)?v(\d+\.\d+\.\d+)$/.exec(tag || '')

@@ -13,7 +13,7 @@ import threading
 import types
 from pathlib import Path
 
-from hermes_constants import get_hermes_home, reset_hermes_home_override, set_hermes_home_override
+from bear_constants import get_hermes_home, reset_hermes_home_override, set_hermes_home_override
 from terminal_backends.environment import BaseEnvironment
 from terminal_backends.modal import ModalEnvironment
 from terminal_backends.vercel_sandbox import VercelSandboxEnvironment
@@ -104,7 +104,7 @@ def test_teardown_inside_a_hosted_scope_leaves_the_hosted_scope_bound(tmp_path):
     """A hosted sandbox's operations carry their own scope, and a hosted activity may not switch
     profiles: the owner bind steps aside rather than raise ScopeSwitchRefused."""
     from agent.runtime_scope import bind_state
-    from hermes_scope import current_scope
+    from bear_scope import current_scope
     from terminal_backends.conformance import hosted_scope_for
 
     owner = _profile_home(tmp_path)
@@ -210,7 +210,7 @@ def test_vercel_snapshot_store_lands_in_owning_profile(tmp_path):
 
 
 def _config_unavailable(monkeypatch):
-    from hermes_cli.config_backend import ConfigBackendUnavailable
+    from bear_cli.config_backend import ConfigBackendUnavailable
     from terminal_backends import teardown_scope
 
     def unavailable(home, **_kw):
@@ -282,7 +282,7 @@ def test_sync_back_under_an_unbindable_owner_writes_and_locks_one_home(tmp_path,
 def test_a_teardown_that_fell_back_keeps_its_nested_sync_back_in_the_same_profile(tmp_path, monkeypatch):
     """The config comes back between the teardown's bind and its sync-back's: the sync-back stays
     in the fallback profile, so one teardown never splits its files across two profiles."""
-    from hermes_cli.config_backend import ConfigBackendUnavailable
+    from bear_cli.config_backend import ConfigBackendUnavailable
     from terminal_backends import teardown_scope
 
     launch = get_hermes_home()
@@ -325,7 +325,7 @@ def test_sync_under_an_unbindable_owner_uploads_nothing_and_warns_once(tmp_path,
 def test_a_launch_profile_env_collected_in_another_profile_binds_the_launch_scope(tmp_path, monkeypatch):
     """Multiplexed: a launch-profile env collected during another profile's turn goes to an empty
     worker, which must bind the launch scope rather than run with nothing bound."""
-    from hermes_scope import current_scope
+    from bear_scope import current_scope
     from terminal_backends import teardown_scope
 
     monkeypatch.setattr(teardown_scope, "is_multiplex_active", lambda: True)

@@ -10,8 +10,8 @@ from unittest.mock import patch
 
 import pytest
 
-from hermes_cli import managed_scope
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_cli import managed_scope
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 from utils import url_safety
 
 
@@ -37,7 +37,7 @@ def managed(tmp_path, monkeypatch):
 
 
 def _profile(config: dict):
-    return patch("hermes_cli.config.read_raw_config", return_value=config)
+    return patch("bear_cli.config.read_raw_config", return_value=config)
 
 
 def _resolves_to(ip: str):

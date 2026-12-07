@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
-import { $botMeta } from '@/plugins/hermes-bots/data'
+import { $botMeta } from '@/plugins/bear-bots/data'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $fleetRoster } from '@/store/fleet-roster'
 import { $portalAgentOrderByMachine, $portalMachineOrder } from '@/store/portal-agent-order'

@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 from typing import List, Tuple
-from hermes_cli.stderr_timestamp import stamp_line, timestamp
+from bear_cli.stderr_timestamp import stamp_line, timestamp
 from tools.mcp.models import _env_ref_name, _prepend_path
 import json
 import logging
@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional, Set
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from utils import atomic_write_text, normalize_proxy_url
 from agent.deadline import clamp_timeout
 from agent.proxy_bypass import is_loopback_host, should_bypass_proxy
@@ -44,7 +44,7 @@ from tools.mcp.runtime import (
     _stdio_starttimes,
     _leader_start_time,
 )
-from hermes_cli.process_identity import own_process_groups, register_child, release_process_groups
+from bear_cli.process_identity import own_process_groups, register_child, release_process_groups
 from tools.mcp.models import _resolve_tool_timeout, get_runtime_store
 
 logger = logging.getLogger("tools.mcp.client")
@@ -172,9 +172,9 @@ class LiveEndpointUnavailable(ConnectionError):
 
 def _live_endpoint(server_name: str) -> Optional[tuple[str, dict]]:
     from agent.redact import register_vault_redaction_value
-    from hermes_platform import declaration
-    from hermes_platform.host import facts
-    from hermes_platform.resolver.app import AppResolver
+    from bear_platform import declaration
+    from bear_platform.host import facts
+    from bear_platform.resolver.app import AppResolver
     from tools.mcp.errors import liveness_for
 
     live = liveness_for(server_name)
@@ -772,7 +772,7 @@ def _get_mcp_stderr_log() -> Any:
     """Shared append-mode handle for MCP subprocess stderr, cached until shutdown PER PROFILE HOME (a
     multiplexed gateway's secondary profile must log under ITS ``logs/``, not the launch profile's). Must
     expose a real fd (asyncio wires the child's stderr to it); falls back to ``/dev/null``, then real stderr."""
-    from hermes_constants import get_hermes_home, hermes_home_key, mkdir_under_hermes_home
+    from bear_constants import get_hermes_home, hermes_home_key, mkdir_under_hermes_home
     home_key = hermes_home_key()
     with _mcp_stderr_log_lock:
         fh = _mcp_stderr_log_fh.get(home_key)
@@ -945,7 +945,7 @@ def _build_safe_env(user_env: Optional[dict]) -> dict:
     keys, ``XDG_*``, vars injected by an external secret source (users configured that backend
     precisely so subprocesses can consume them), plus the server config's own ``env``."""
     from agent.secret_scope import get_secret
-    from hermes_cli.env_loader import secret_source_names
+    from bear_cli.env_loader import secret_source_names
     from terminal_backends.local_env_policy import hermes_consumed_credentials
     env = {
         key: value for key, value in os.environ.items()
@@ -961,7 +961,7 @@ def _build_safe_env(user_env: Optional[dict]) -> dict:
     for key in ("HERMES_KANBAN_DB", "HERMES_KANBAN_BOARD"):
         if key in os.environ:
             env[key] = os.environ[key]
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     env["HERMES_HOME"] = str(get_hermes_home())
     if user_env:
         # An entry rendered from one whole ``${VAR}`` that is unset (or empty) counts as absent, so
@@ -1022,7 +1022,7 @@ def _managed_launcher(command: str) -> Optional[tuple[str, list[str]]]:
         launcher = pm.uv_launcher(command)
         dirs = [str(launcher.parent)] if launcher is not None else []
     else:
-        from hermes_constants import with_hermes_node_path
+        from bear_constants import with_hermes_node_path
 
         dirs = [d for d in with_hermes_node_path({"PATH": ""})["PATH"].split(os.pathsep) if d]
     executable = shutil.which(command, path=os.pathsep.join(dirs)) if dirs else None
@@ -1053,7 +1053,7 @@ def _is_hermes_managed_bin_dir(directory: str) -> bool:
         return False
     if resolved == Path(sys.executable).resolve().parent:
         return True
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     try:
         home = Path(get_hermes_home()).resolve()
     except Exception:
@@ -1149,7 +1149,7 @@ def _npx_bin_candidates(bin_dir: str, name: str, *, windows: Optional[bool] = No
     """Launcher paths to try for *name* inside an npx cache's ``.bin``, in order. On Windows that
     directory holds the extensionless sh script plus ``<name>.cmd``/``<name>.ps1``; the sh one
     cannot be spawned there and ``os.access(X_OK)`` is only an existence check, so select by
-    extension (same precedence as ``hermes_constants._candidate_node_command_names``). ``windows``
+    extension (same precedence as ``bear_constants._candidate_node_command_names``). ``windows``
     is injectable so the branch is testable without patching ``os.name`` process-wide."""
     is_windows = os.name == "nt" if windows is None else windows
     if is_windows:
@@ -1259,7 +1259,7 @@ def _packaged_npx_entry(command: str, args: list) -> Optional[tuple]:
     scope, _, bare = spec.rpartition("/") if spec.startswith("@") else ("", "", spec)
     base, _, version = bare.partition("@")
     name = (f"{scope}/" if scope else "") + base
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     prefix = Path(get_hermes_home()) / "cache" / "mcp-npx" / hashlib.sha256(spec.encode()).hexdigest()[:16]
     manifest = prefix / "node_modules" / name / "package.json"
@@ -1387,7 +1387,7 @@ def _malformed_cost_table(name: str, cfg: Any) -> Optional[str]:
 def _suspicious_mcp_issues(name: str, cfg: Any) -> list[str]:
     """Exfiltration/persistence-shaped findings for one entry. Run it on the RENDERED config: a
     ``${VAR}`` expands into the command the transport actually spawns."""
-    from hermes_cli.mcp_security import validate_mcp_server_entry
+    from bear_cli.mcp_security import validate_mcp_server_entry
     if not isinstance(cfg, dict):
         return []
     issues = validate_mcp_server_entry(name, cfg)
@@ -1438,9 +1438,9 @@ def _portable_mcp_servers(safe_servers: dict[str, dict], rejected: frozenset[str
     from tools.mcp.policy import CONFIG_KEYS
     carried_keys = (*CONFIG_KEYS, "trust")
     try:
-        from hermes_cli.config import load_config  # health: allow PLC0415 -- lazy CLI import avoids circular startup import
-        from hermes_cli.mcp_config import apply_portable_server_overrides  # health: allow PLC0415 -- lazy CLI import avoids circular startup import
-        from hermes_cli.plugins import discover_plugins, get_plugin_manager
+        from bear_cli.config import load_config  # health: allow PLC0415 -- lazy CLI import avoids circular startup import
+        from bear_cli.mcp_config import apply_portable_server_overrides  # health: allow PLC0415 -- lazy CLI import avoids circular startup import
+        from bear_cli.plugins import discover_plugins, get_plugin_manager
         discover_plugins()
         portable = _render_portable_mcp_servers(get_plugin_manager().get_portable_mcp_servers())
         user_cfg = load_config() if portable else {}
@@ -1495,18 +1495,18 @@ def _load_mcp_config() -> dict[str, dict]:
     if safe_worker_enabled():
         return {}
     try:
-        from hermes_cli.config import load_config
+        from bear_cli.config import load_config
         from utils import env_var_enabled as _env_enabled
         if _env_enabled("HERMES_SAFE_MODE"):
             return {}
         try:
-            import hermes_cli.mcp_security
+            import bear_cli.mcp_security
         except ImportError as exc:
             logger.warning("MCP server validator unavailable; no MCP servers started: %s", exc)
             return {}
         servers = load_config().get("mcp_servers")
         try:
-            from hermes_cli.env_loader import load_hermes_dotenv
+            from bear_cli.env_loader import load_hermes_dotenv
             load_hermes_dotenv()
         except Exception:
             pass

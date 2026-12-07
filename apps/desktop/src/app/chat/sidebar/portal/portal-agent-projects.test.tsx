@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { TooltipProvider } from '@/components/ui/tooltip'
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { I18nProvider } from '@/i18n'
 import { agentSidebarKey } from '@/store/agent-sidebar-preferences'
 import type * as GatewayStore from '@/store/gateway'

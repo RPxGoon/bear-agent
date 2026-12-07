@@ -11,7 +11,7 @@ import {
   resolveMediaDisplaySrc
 } from '@/lib/media'
 import { notifyError } from '@/store/notifications'
-import type { SessionInfo, SessionMessage, SessionMessagesResponse } from '@/types/hermes'
+import type { SessionInfo, SessionMessage, SessionMessagesResponse } from '@/types/bear'
 
 export type ArtifactKind = 'image' | 'file' | 'link'
 export type ArtifactFilter = 'all' | ArtifactKind

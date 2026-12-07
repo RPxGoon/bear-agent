@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from tools.context import propagate_context_to_thread
 from tools.registry import registry, tool_error
 
-from hermes_time import get_timezone_name
+from bear_time import get_timezone_name
 from tools.code_execution_env import _resolve_child_cwd, _resolve_child_python
 from tools.code_execution_rpc import (
     _execute_checked, _private_dirs_cmd, _remote_write, _rpc_poll_loop, tool_errors_since,
@@ -90,7 +90,7 @@ def _spill_full_stdout(stdout_text: str, env: Any = None) -> Optional[str]:
     output is the tenant's and this host keeps none of it."""
     try:
         import hashlib
-        from hermes_constants import get_hermes_dir
+        from bear_constants import get_hermes_dir
         from utils.spill_safety import ensure_spill_dir, write_text_exclusive
         from tools.results import _persist_hosted
         if len(stdout_text) > MAX_SPILLED_STDOUT_BYTES:
@@ -786,7 +786,7 @@ def execute_code(
     if _guard.get("user_approved"):
         from tools.context import clear_current_thread_interrupt
         clear_current_thread_interrupt()
-    from hermes_cli.observability.shared_metrics_loop import record_execution_backend
+    from bear_cli.observability.shared_metrics_loop import record_execution_backend
     from terminal_backends.hosted_scope import hosted_scope
     # A hosted agent's code runs only in its sandbox, never in a kernel on this host.
     if env_type != "local" or hosted_scope() is not None:
@@ -814,7 +814,7 @@ def _load_config() -> dict:
     """Effective ``code_execution`` section (defaults + user file + managed overlay) — runs while the
     module-level schema is built at tool discovery, so it must not import ``cli``."""
     try:
-        from hermes_cli.config import load_config_readonly
+        from bear_cli.config import load_config_readonly
         cfg = load_config_readonly().get("code_execution", {})
         return cfg if isinstance(cfg, dict) else {}
     except Exception:

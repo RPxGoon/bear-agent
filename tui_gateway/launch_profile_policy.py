@@ -26,7 +26,7 @@ import threading
 from pathlib import Path
 from typing import Dict, Iterator, Optional
 
-from hermes_constants import _get_platform_default_hermes_home
+from bear_constants import _get_platform_default_hermes_home
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ def capture_launch_env() -> dict[str, str]:
             return dict(_snapshot)
     # The first capture holds the dotenv loader's publication lock (taken before ``_lock``, the order
     # env_loader documents), so a ``.env`` reload can't land between the env copy and the record copy.
-    loader = sys.modules.get("hermes_cli.env_loader")  # not imported yet: nothing published
+    loader = sys.modules.get("bear_cli.env_loader")  # not imported yet: nothing published
     with loader.dotenv_publication_lock() if loader is not None else contextlib.nullcontext(), _lock:
         if _snapshot is None:
             _snapshot = dict(os.environ)
@@ -74,7 +74,7 @@ def launch_template_env() -> dict[str, str]:
         snapshot = dict(_snapshot)
         held = {name for (_home, name), rec in _source_writes.items() if snapshot.get(name) == rec[1]}
         record = {name: rec for name, rec in _snapshot_dotenv_record.items() if name not in held}
-    loader = sys.modules.get("hermes_cli.env_loader")
+    loader = sys.modules.get("bear_cli.env_loader")
     return loader.dotenv_lookup_from(snapshot, record) if loader is not None else snapshot
 
 
@@ -82,7 +82,7 @@ def _source_writes_held_by(snapshot: dict[str, str]) -> dict[tuple[str, str], tu
     """The secret-source writes still in ``os.environ`` at capture, which the snapshot now holds too.
     Before activation ``os.environ`` IS the launch env, so a write's ``os.environ`` prior is the
     snapshot's pre-write value."""
-    loader = sys.modules.get("hermes_cli.env_loader")
+    loader = sys.modules.get("bear_cli.env_loader")
     if loader is None:
         return {}
     return {(home, name): (source, value, prior)
@@ -157,8 +157,8 @@ def _servable_profile_homes() -> set:
     ``bear profile create`` leaves behind — counting it would flip a single-profile host
     fail-closed at its next boot.
     """
-    from hermes_constants import named_profile_has_servable_identity
-    from hermes_cli.profiles import profiles_to_serve
+    from bear_constants import named_profile_has_servable_identity
+    from bear_cli.profiles import profiles_to_serve
 
     # A profile a plugin runs elsewhere counts: the host serves it again as soon as it comes back.
     homes = {Path(home).resolve() for name, home in profiles_to_serve(
@@ -209,7 +209,7 @@ def activate_multi_profile_hosting_eagerly() -> bool:
     # Route each home's records to its own logs/ now: the Desktop cron ticker used to be the only
     # caller, and it stands down when a live gateway owns cron, leaving every secondary profile's
     # model/cwd lines in the launch profile's agent.log.
-    from hermes_logging import enable_profile_log_routing
+    from bear_logging import enable_profile_log_routing
     enable_profile_log_routing(sorted(homes))
     return True
 
@@ -272,7 +272,7 @@ def follow_launch_bridged_env() -> None:
     bridge not skipped, so the mapping is never another profile's."""
     from agent.secret_scope import build_profile_secret_scope, current_secret_scope
     from gateway.bridged_env import follow_bridged_env
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     scope = current_secret_scope()
     if isinstance(scope, dict):
@@ -300,7 +300,7 @@ def launch_body() -> Iterator[None]:
     profile switches the gateway to fail-closed mid-body, an unscoped read resolves from
     ``launch_secret_scope`` (frozen env + ``.env``) instead of raising ``UnscopedSecretError``."""
     from agent.secret_scope import reset_launch_body_scope, set_launch_body_scope
-    from hermes_constants import get_process_hermes_home
+    from bear_constants import get_process_hermes_home
     home = get_process_hermes_home()
     token = set_launch_body_scope(lambda: launch_secret_scope(home))
     try:
@@ -352,7 +352,7 @@ def profile_config_scope(home: str | Path, *, launch_home: str | Path | None = N
     home gets only its own files, stamped as foreign. No external-source hydration.
     """
     from agent.secret_scope import build_profile_secret_scope, is_multiplex_active, reset_secret_scope, set_secret_scope
-    from hermes_constants import get_process_hermes_home, reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import get_process_hermes_home, reset_hermes_home_override, set_hermes_home_override
     from terminal_backends.terminal_scope import install_profile_terminal_scope, reset_terminal_scope, set_terminal_scope
 
     home = Path(home)
@@ -391,7 +391,7 @@ def launch_profile_scope_if_multiplexed():
     from agent.secret_scope import is_multiplex_active
     if not is_multiplex_active():
         return contextlib.nullcontext()
-    from hermes_constants import get_process_hermes_home
+    from bear_constants import get_process_hermes_home
     return launch_profile_runtime_scope(get_process_hermes_home())
 
 
@@ -411,7 +411,7 @@ async def prepare_launch_profile_scope() -> Optional[tuple]:
     from agent.secret_scope import is_multiplex_active
     if not is_multiplex_active():
         return None
-    from hermes_constants import get_process_hermes_home
+    from bear_constants import get_process_hermes_home
     home = Path(get_process_hermes_home())
     generation = scope_generation()
     prepared = prepared_for(home, "launch")

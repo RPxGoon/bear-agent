@@ -16,9 +16,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from hermes_cli.home_data_layout import (
+from bear_cli.home_data_layout import (
     CREDENTIAL_STORE_DIRS, HERMES_PROTECTED_SUBPATHS, HOME_ENV_FILES, SECRET_CACHE_STORES)
-from hermes_platform.host.facts import os_family
+from bear_platform.host.facts import os_family
 
 
 # The bundled google-workspace skill's OAuth stores at the HERMES_HOME root: the live refresh token,
@@ -29,13 +29,13 @@ GOOGLE_WORKSPACE_CREDENTIAL_FILES = ("google_token.json", "google_client_secret.
 
 
 def _constants_path(getter_name: str) -> Path:
-    """Call ``hermes_constants.<getter_name>()`` (local import avoids cycles); ``~/.bear`` on any failure."""
+    """Call ``bear_constants.<getter_name>()`` (local import avoids cycles); ``~/.bear`` on any failure."""
     try:
-        import hermes_constants
+        import bear_constants
 
-        return getattr(hermes_constants, getter_name)()
+        return getattr(bear_constants, getter_name)()
     except Exception:
-        return Path(os.path.expanduser("~/.bear"))  # health: allow HX001 -- last-resort fallback when hermes_constants cannot load
+        return Path(os.path.expanduser("~/.bear"))  # health: allow HX001 -- last-resort fallback when bear_constants cannot load
 
 
 def _hermes_home_path() -> Path:
@@ -129,7 +129,7 @@ def _guard_homes(path: str = "") -> set[str]:
     account's home, which joins the set so ``~root/.ssh/authorized_keys`` stays denied."""
     homes = {os.path.expanduser("~")}
     with suppress(Exception):
-        from hermes_constants import get_real_home, get_subprocess_home, _profile_home_path
+        from bear_constants import get_real_home, get_subprocess_home, _profile_home_path
 
         for candidate in (get_real_home(), get_subprocess_home(), _profile_home_path()):
             if candidate:
@@ -183,7 +183,7 @@ def _homes_and_resolved(path: str) -> tuple[set[str], str]:
 #   * ``\\\\?\\GLOBALROOT...`` — re-entry into the NT namespace.
 #
 # Plain drive-letter extended-length paths (``\\\\?\\C:\\...``) stay ALLOWED:
-# they are a routine local form (see hermes_cli/windows_ssh_runtime.py) and
+# they are a routine local form (see bear_cli/windows_ssh_runtime.py) and
 # carry no remote-auth trigger. Plain UNC shares (``\\\\server\\share``) are
 # also unchanged here — blocking ordinary UNC reads is a policy question,
 # not part of this namespace-bypass guard.
@@ -297,11 +297,11 @@ def build_write_denied_paths(home: str) -> set[str]:
     return {os.path.realpath(p) for p in paths}
 
 
-# Home-root single-file credential stores. Also hidden by the dashboard Files API (hermes_cli.web_routers.files);
+# Home-root single-file credential stores. Also hidden by the dashboard Files API (bear_cli.web_routers.files);
 # agent/redact.py treats a read of one as secret-bearing output. ``_netrc`` is the name curl and git use on Windows.
 HOME_CREDENTIAL_FILES = (".netrc", "_netrc", ".pgpass", ".npmrc", ".pypirc", ".git-credentials")
 
-# Home-relative credential directories (POSIX paths). Also dropped from profile exports (hermes_cli.profiles)
+# Home-relative credential directories (POSIX paths). Also dropped from profile exports (bear_cli.profiles)
 # and hidden by the dashboard Files API.
 HOME_CREDENTIAL_DIRS = (".ssh", ".aws", ".gnupg", ".kube", ".docker", ".azure", ".config/gh", ".config/gcloud")
 

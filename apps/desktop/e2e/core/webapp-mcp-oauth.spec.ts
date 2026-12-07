@@ -320,7 +320,7 @@ test('Webapp MCP OAuth completes through the serving gateway public callback on 
         `mcp_servers:\n  reports:\n    url: ${mcp.mcpUrl}\n    auth: oauth\n`
     )
 
-    const started = runPython(sandbox, ['-m', 'hermes_cli.main', 'webapp', '--no-open', '--skip-build'])
+    const started = runPython(sandbox, ['-m', 'bear_cli.main', 'webapp', '--no-open', '--skip-build'])
 
     expect(started.code, started.output).toBe(0)
     forwarder = await forward('127.0.0.2', port)

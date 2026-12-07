@@ -113,7 +113,7 @@ function stagedInstallationLauncher(updateRoot: string, isWindows: boolean): str
 // Earlier PM installers published only to user-bin. Trust that historical
 // launcher only after its existing version surface proves exact source identity.
 function historicalLauncherCandidates(updateRoot: string, isWindows: boolean, hermesHome: string): string[] {
-  if (!stagedFileExists(path.join(updateRoot, 'hermes_cli', '_launchers.py'))) {
+  if (!stagedFileExists(path.join(updateRoot, 'bear_cli', '_launchers.py'))) {
     return []
   }
 
@@ -159,7 +159,7 @@ function userBinLaunchers(isWindows: boolean, hermesHome: string, extraDirs: str
 
 /**
  * A source install outside the canonical root (install.sh --dir, a
- * setup-hermes.sh clone) is reachable only through the user-bin launcher it
+ * setup-bear.sh clone) is reachable only through the user-bin launcher it
  * published. Return the install directory that launcher reports, when it is a
  * Bear source tree; the caller still resolves and probes it by root.
  */
@@ -186,7 +186,7 @@ export function discoverUserLauncherInstall(
   for (const launcher of userBinLaunchers(isWindows, hermesHome)) {
     const probe: LauncherDirectoryProbe = probeLauncherInstallDirectory(launcher)
 
-    if (probe.root && existsSync(path.join(probe.root, 'hermes_cli', 'main.py'))) {
+    if (probe.root && existsSync(path.join(probe.root, 'bear_cli', 'main.py'))) {
       return { found: { launcher, root: probe.root }, timedOut: null }
     }
 

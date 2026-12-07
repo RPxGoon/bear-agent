@@ -38,7 +38,7 @@ from gateway.config import GatewayConfig
 from gateway.platforms.base import Platform, SessionSource
 from gateway.platforms.event import MessageEvent
 from gateway.session import SessionEntry, SessionStore
-from hermes_constants import (
+from bear_constants import (
     get_hermes_home,
     reset_hermes_home_override,
     set_hermes_home_override,
@@ -714,7 +714,7 @@ def test_profile_resolution_failure_fails_closed(multiplex_homes, monkeypatch):
     ownership check the failure would be indistinguishable from "no named
     owner" and silently route the row to root.
     """
-    import hermes_cli.profiles as profiles_mod
+    import bear_cli.profiles as profiles_mod
 
     root, _profile = multiplex_homes
     store = _multiplex_store(root)
@@ -886,7 +886,7 @@ def test_a_conversation_its_chat_moved_past_keeps_its_profile_history(multiplex_
     that profile's store, so its turn loads its history and writes its transcript there."""
     from gateway.session_detached import detached_key
     from gateway.session_identity import replace_source
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     root, profile = multiplex_homes
     store = _multiplex_store(root)
     token = set_hermes_home_override(str(profile))

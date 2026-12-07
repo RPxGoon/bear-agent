@@ -35,7 +35,7 @@ def _dget(obj: Any, key: str) -> Any:
 def has_codex_credentials() -> bool:
     """Cheap probe: True when openai-codex OAuth tokens are *likely* usable.
 
-    Mirrors ``hermes_cli.auth_xai.has_xai_credentials`` — deliberately avoids
+    Mirrors ``bear_cli.auth_xai.has_xai_credentials`` — deliberately avoids
     ``resolve_codex_runtime_credentials`` (disk locks, OAuth network refresh), because
     this runs on every ``bear tools`` repaint. Checks, fast-to-slow:
     ``providers.openai-codex.tokens.access_token`` in ``auth.json``, then any
@@ -44,7 +44,7 @@ def has_codex_credentials() -> bool:
     exception so a corrupted auth store cannot block other availability scans.
     """
     try:
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
 
         auth_path = get_hermes_home() / "auth.json"
         if not auth_path.exists():

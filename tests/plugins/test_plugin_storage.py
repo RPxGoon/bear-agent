@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 from plugins.plugin_storage import plugin_data_dir, plugin_db
 from tests.fixtures.dead_profile_home import MOVES, dead_named_home
 

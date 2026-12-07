@@ -8,7 +8,7 @@ import { hostHas } from '@/lib/host-capabilities'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $defaultProfileRoute, setDefaultProfile } from '@/store/default-profile'
 import { notify, notifyError } from '@/store/notifications'
-import type { ProfileInfo } from '@/types/hermes'
+import type { ProfileInfo } from '@/types/bear'
 
 import { settingsScopeLabel } from '../settings/profile-scope'
 

@@ -19,10 +19,10 @@ import subprocess
 import sys
 import zipfile
 
-import hermes_yaml
+import bear_yaml
 import pytest
 
-from hermes_cli.release_channels import ChannelReader
+from bear_cli.release_channels import ChannelReader
 from scripts.releases import channel_releases, handoff
 from scripts.releases.channels import preview_identity
 from tests.ci.desktop_release_roles import commit_claim_stagers, native_builds, stage_step
@@ -34,13 +34,13 @@ pytestmark = pytest.mark.platforms("posix")
 
 
 def workflow_jobs():
-    return hermes_yaml.safe_load((ROOT / ".github/workflows/desktop-bundled-release.yml").read_text())["jobs"]
+    return bear_yaml.safe_load((ROOT / ".github/workflows/desktop-bundled-release.yml").read_text())["jobs"]
 
 
 
 def _version(tag: str) -> str:
     """The version a fixture tag's packages carry (empty for a tagless commit build)."""
-    from hermes_cli.update_channel import release_version
+    from bear_cli.update_channel import release_version
 
     return release_version(tag) or ""
 def stage_script(target, mode):
@@ -171,7 +171,7 @@ def native_leg(root, identity, env, platform, arch, *, channel_request: dict | N
         zip_bytes = zip_path.read_bytes()
         zip_sha = base64.b64encode(hashlib.sha512(zip_bytes).digest()).decode("ascii")
         dmg_sha = base64.b64encode(hashlib.sha512(dmg_bytes).digest()).decode("ascii")
-        (root / "canary-mac.yml").write_text(hermes_yaml.safe_dump({
+        (root / "canary-mac.yml").write_text(bear_yaml.safe_dump({
             "version": version or "0.0.0",
             "files": [
                 {"url": zip_path.name, "sha512": zip_sha, "size": len(zip_bytes)},

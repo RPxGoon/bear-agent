@@ -37,8 +37,8 @@ def test_bootstrap_then_profile_rehome_prunes_each_home(tmp_path: Path) -> None:
     _boot(homes[0], """
 import os, sys
 from pathlib import Path
-import hermes_bootstrap
-from hermes_constants import export_scratch_tmp_env
+import bear_bootstrap
+from bear_constants import export_scratch_tmp_env
 for home in sys.argv[1:]:
     os.environ['HERMES_HOME'] = home
     assert export_scratch_tmp_env()

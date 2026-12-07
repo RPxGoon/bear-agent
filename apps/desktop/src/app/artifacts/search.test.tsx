@@ -7,8 +7,8 @@ import { $shellChoice } from '@/store/shell-variant'
 
 import { ArtifactsView } from './index'
 
-vi.mock('@/hermes', async () => ({
-  ...(await vi.importActual('@/hermes')),
+vi.mock('@/bear', async () => ({
+  ...(await vi.importActual('@/bear')),
   listAllProfileSessions: async () => ({ sessions: [{ id: 'library-test', title: 'Research', profile: 'default' }] }),
   getSessionMessages: async () => ({
     session_id: 'library-test',

@@ -22,7 +22,7 @@ import pytest
 
 
 class _EveryScratchRootPruned(set):
-    """``hermes_constants._scratch_pruned_roots`` for the test process: every scratch root reads
+    """``bear_constants._scratch_pruned_roots`` for the test process: every scratch root reads
     as already pruned, so resolving a scratch dir starts no detached prune and leaves no
     ``.last_prune`` stamp. A test of the gate swaps in an empty ``set()``."""
 
@@ -93,14 +93,14 @@ def capture_initial_singletons_before_test() -> None:
     """Snapshot import-time defaults before a test can mutate them."""
     global _WEB_SERVER_INITIAL_SESSION_TOKEN
     if _WEB_SERVER_INITIAL_SESSION_TOKEN is None:
-        ws = sys.modules.get("hermes_cli.web_server")
+        ws = sys.modules.get("bear_cli.web_server")
         if ws is not None and isinstance(getattr(ws, "_SESSION_TOKEN", None), str):
             _WEB_SERVER_INITIAL_SESSION_TOKEN = ws._SESSION_TOKEN
 
 
 def _reset_web_server() -> None:
     global _WEB_SERVER_INITIAL_SESSION_TOKEN
-    ws = sys.modules.get("hermes_cli.web_server")
+    ws = sys.modules.get("bear_cli.web_server")
     if ws is not None:
         if _WEB_SERVER_INITIAL_SESSION_TOKEN is None and isinstance(getattr(ws, "_SESSION_TOKEN", None), str):
             _WEB_SERVER_INITIAL_SESSION_TOKEN = ws._SESSION_TOKEN
@@ -113,13 +113,13 @@ def _reset_web_server() -> None:
         for attr in ("_SSH_OWNER_NONCE", "_SSH_RUNTIME_PURELIB", "_SSH_RUNTIME_MARKER"):
             if hasattr(ws, attr):
                 setattr(ws, attr, None)
-    da = sys.modules.get("hermes_cli.dashboard_auth")
+    da = sys.modules.get("bear_cli.dashboard_auth")
     if da is not None and callable(getattr(da, "clear_providers", None)):
         da.clear_providers()
 
 
 def _reset_config_backend() -> None:
-    cb = sys.modules.get("hermes_cli.config_backend")
+    cb = sys.modules.get("bear_cli.config_backend")
     if cb is not None:
         if hasattr(cb, "_BOOTSTRAPPED"):
             cb._BOOTSTRAPPED = False
@@ -135,7 +135,7 @@ def _reset_config_backend() -> None:
 
 
 def _reset_env_loader() -> None:
-    el = sys.modules.get("hermes_cli.env_loader")
+    el = sys.modules.get("bear_cli.env_loader")
     if el is None:
         return
     for name in (
@@ -154,7 +154,7 @@ def _reset_env_loader() -> None:
 
 
 def _reset_auth_store(*, clear_holders: bool = False) -> None:
-    auth = sys.modules.get("hermes_cli.auth")
+    auth = sys.modules.get("bear_cli.auth")
     if auth is None:
         return
     if hasattr(auth, "_global_auth_store_cache"):
@@ -171,7 +171,7 @@ def _reset_auth_store(*, clear_holders: bool = False) -> None:
 def _reset_version_info(is_e2e: bool) -> None:
     if is_e2e or _VERSION_INFO_SEED is None:
         return
-    vi = sys.modules.get("hermes_cli.version_info")
+    vi = sys.modules.get("bear_cli.version_info")
     if vi is not None and hasattr(vi, "_cached_version_info"):
         vi._cached_version_info = _VERSION_INFO_SEED
 
@@ -215,7 +215,7 @@ def _reset_persistence() -> None:
 
 
 def _prune_layer_provider_slugs(prov_mod: object, layer_slugs: set[str]) -> None:
-    mcs = sys.modules.get("hermes_cli.models_catalog_static")
+    mcs = sys.modules.get("bear_cli.models_catalog_static")
     if mcs is None:
         return
     canon = getattr(mcs, "CANONICAL_PROVIDERS", None)
@@ -239,7 +239,7 @@ def _prune_layer_provider_slugs(prov_mod: object, layer_slugs: set[str]) -> None
     if isinstance(plabels, dict):
         for slug in dropped:
             plabels.pop(slug, None)
-    auth_mod = sys.modules.get("hermes_cli.auth")
+    auth_mod = sys.modules.get("bear_cli.auth")
     auth_reg = getattr(auth_mod, "PROVIDER_REGISTRY", None) if auth_mod is not None else None
     if isinstance(auth_reg, dict):
         for slug in dropped:
@@ -267,22 +267,22 @@ def _reset_providers() -> None:
 
 def _reset_plugins_and_persistence() -> None:
     _reset_persistence()
-    plugins_mod = sys.modules.get("hermes_cli.plugins")
+    plugins_mod = sys.modules.get("bear_cli.plugins")
     if plugins_mod is not None and callable(getattr(plugins_mod, "_reset_plugin_managers_for_tests", None)):
         plugins_mod._reset_plugin_managers_for_tests()
     _reset_providers()
-    ul = sys.modules.get("hermes_cli.update_lock")
+    ul = sys.modules.get("bear_cli.update_lock")
     if ul is not None:
         own_ct = getattr(ul, "_OWN_CT", None)
         if isinstance(own_ct, dict):
             own_ct.clear()
-    hc = sys.modules.get("hermes_constants")
+    hc = sys.modules.get("bear_constants")
     if hc is not None and hasattr(hc, "_scratch_pruned_roots"):
         hc._scratch_pruned_roots = EVERY_SCRATCH_ROOT_PRUNED
 
 
 def _reset_relay_and_pools() -> None:
-    rsm = sys.modules.get("hermes_cli.observability.relay_shared_metrics")
+    rsm = sys.modules.get("bear_cli.observability.relay_shared_metrics")
     if rsm is not None:
         if callable(getattr(rsm, "shutdown_runtimes", None)):
             rsm.shutdown_runtimes()
@@ -348,7 +348,7 @@ def _reset_approval_state() -> None:
 
 
 def _reset_retirement_and_receipts() -> None:
-    br = sys.modules.get("hermes_cli.backend_retirement")
+    br = sys.modules.get("bear_cli.backend_retirement")
     fence = getattr(br, "retirement", None) if br is not None else None
     if fence is not None and hasattr(fence, "_lock"):
         with fence._lock:
@@ -357,12 +357,12 @@ def _reset_retirement_and_receipts() -> None:
             fence._token = None
             fence._committed = False
             fence._expires_at = 0.0
-    ur = sys.modules.get("hermes_cli.update_receipt")
+    ur = sys.modules.get("bear_cli.update_receipt")
     if ur is not None:
         finalized = getattr(ur, "_FINALIZED", None)
         if isinstance(finalized, dict):
             finalized.clear()
-    ssh_fs = sys.modules.get("hermes_cli.ssh_workspace_fs")
+    ssh_fs = sys.modules.get("bear_cli.ssh_workspace_fs")
     if ssh_fs is not None:
         for attr in ("_BACKENDS", "_DIAL_LOCKS", "_ENDPOINT_LOCKS"):
             obj = getattr(ssh_fs, attr, None)
@@ -378,11 +378,11 @@ def _reset_retirement_and_receipts() -> None:
 
 def _reset_contextvars() -> None:
     specs: tuple[tuple[str, tuple[tuple[str, object], ...]], ...] = (
-        ("hermes_scope", (("_STATE", None),)),
+        ("bear_scope", (("_STATE", None),)),
         ("gateway.session_policy", (("_ACTIVE_POLICY", None), ("_TURN_PROFILE", None))),
         ("gateway.hosted_room_execution_policy", (("_CURRENT_POLICY", None), ("_PROFILE_ROUTED", False))),
         ("agent.relay_runtime", (("_CURRENT_TURN", None), ("_MANAGED_CALLBACK_DEPTH", 0))),
-        ("hermes_cli.update_receipt", (("_current", None), ("_scope_terminal", None))),
+        ("bear_cli.update_receipt", (("_current", None), ("_scope_terminal", None))),
         (
             "approval.context",
             (

@@ -13,7 +13,7 @@ import { hasOpenServerRequest, resetServerRequestsForTests } from '@/store/serve
 import { setActiveSessionId, setSelectedStoredSessionId, setSessions } from '@/store/session'
 import { $sessionStates, $sessionTiles, dropSessionState, publishSessionState } from '@/store/session-states'
 import { $toursEnabled } from '@/store/tours'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import type { ServerRequestContext } from './server-request-context'
 import { handleServerRequest, previewSessionRoute, requestNamesActiveSession } from './server-requests'

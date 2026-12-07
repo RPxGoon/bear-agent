@@ -11,7 +11,7 @@ import type { HermesConnection } from '@/global'
 // the HermesGateway socket class stubbed — same harness as
 // plugin-socket-scope.test.ts.
 
-vi.mock('@/hermes', async importOriginal => {
+vi.mock('@/bear', async importOriginal => {
   const actual = await importOriginal<Record<string, unknown>>()
 
   return {

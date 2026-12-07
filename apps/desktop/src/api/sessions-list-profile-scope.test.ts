@@ -14,7 +14,7 @@ import {
   listSidebarSessions,
   resetSidebarBatchCapability,
   setApiRequestProfile
-} from '@/hermes'
+} from '@/bear'
 
 describe('single-profile list reads carry that profile as the request scope', () => {
   let api: ReturnType<typeof vi.fn>

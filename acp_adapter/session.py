@@ -6,7 +6,7 @@ survive process restarts and appear in ``session_search``; ``load_session`` /
 """
 from __future__ import annotations
 
-from hermes_constants import get_hermes_home, translate_cwd_for_wsl_backend, windows_path_to_wsl
+from bear_constants import get_hermes_home, translate_cwd_for_wsl_backend, windows_path_to_wsl
 
 import copy
 import json
@@ -594,10 +594,10 @@ class SessionManager:
 
         from run_agent import AIAgent
         from agent.skill_utils import parse_config_string_list
-        from hermes_cli.config import load_config
-        from hermes_cli.runtime_provider import resolve_runtime_provider
+        from bear_cli.config import load_config
+        from bear_cli.runtime_provider import resolve_runtime_provider
         from tools.toolsets import _get_platform_tools, enabled_mcp_server_names
-        from hermes_constants import resolve_reasoning_config
+        from bear_constants import resolve_reasoning_config
 
         config = load_config()
         model_cfg = config.get("model")
@@ -635,7 +635,7 @@ class SessionManager:
         # those rows then restore onto the endpoint they used instead of failing closed.
         requested = requested_provider or config_provider
         if requested == "custom" and base_url:
-            from hermes_cli.runtime_provider_custom import find_custom_provider_identity
+            from bear_cli.runtime_provider_custom import find_custom_provider_identity
             try:
                 requested = find_custom_provider_identity(base_url) or requested
             except Exception:
@@ -673,7 +673,7 @@ class SessionManager:
         # Bounded by ``mcp_discovery_timeout`` (config.yaml, ~1.5s); late servers are
         # picked up by HermesACPAgent._schedule_mcp_late_refresh.
         try:
-            from hermes_cli.mcp_startup import ensure_mcp_discovery_before_agent_build
+            from bear_cli.mcp_startup import ensure_mcp_discovery_before_agent_build
 
             ensure_mcp_discovery_before_agent_build(logger=logger, thread_name="acp-mcp-discovery")
         except Exception:

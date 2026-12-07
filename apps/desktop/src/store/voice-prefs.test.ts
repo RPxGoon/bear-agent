@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   getHermesConfigRecord: vi.fn(async () => ({})),
   saveHermesConfig: vi.fn(async () => undefined)
 }))
 
-import { saveHermesConfig } from '@/hermes'
+import { saveHermesConfig } from '@/bear'
 import { isVoiceStopCommand } from '@/lib/voice-stop-word'
 
 import {

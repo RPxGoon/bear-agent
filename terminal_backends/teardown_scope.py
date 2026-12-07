@@ -18,9 +18,9 @@ from typing import Callable
 
 from agent.runtime_scope import bind_profile_scope
 from agent.secret_scope import is_multiplex_active
-from hermes_cli.config_backend import ConfigBackendUnavailable  # a SystemExit: a config-plane outage
-from hermes_constants import get_hermes_home
-from hermes_scope import current_scope
+from bear_cli.config_backend import ConfigBackendUnavailable  # a SystemExit: a config-plane outage
+from bear_constants import get_hermes_home
+from bear_scope import current_scope
 from terminal_backends.hosted_scope import hosted_scope
 
 logger = logging.getLogger(__name__)

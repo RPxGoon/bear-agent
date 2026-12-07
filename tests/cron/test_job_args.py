@@ -7,7 +7,7 @@ hardcoded "~/.bear/scripts/" in its messages even though resolution goes
 through get_hermes_home(), which is per-profile.
 """
 
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from cron.job_args import _validate_cron_script_path
 
 

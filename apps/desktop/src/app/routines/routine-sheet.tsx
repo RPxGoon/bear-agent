@@ -14,7 +14,7 @@ import {
   useSheetExitPayload
 } from '@/components/ui/sheet'
 import { Textarea } from '@/components/ui/textarea'
-import { type AutomationBlueprint, createCronJob, type CronJob, getAutomationBlueprints, updateCronJob } from '@/hermes'
+import { type AutomationBlueprint, createCronJob, type CronJob, getAutomationBlueprints, updateCronJob } from '@/bear'
 import { useI18n } from '@/i18n'
 import { firstRunText, nextFirstRun } from '@/lib/routine-first-run'
 import { $interfaceMode } from '@/store/interface-mode'

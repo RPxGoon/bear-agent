@@ -2,8 +2,8 @@ import { useStore } from '@nanostores/react'
 import { useEffect, useState } from 'react'
 
 import { capabilityScoped, hermesApi } from '@/api/client'
-import type { SessionInfo, SessionSearchResponse } from '@/hermes'
-import { CANONICAL_CHAT_TITLE } from '@/plugins/hermes-bots/canonical-chat'
+import type { SessionInfo, SessionSearchResponse } from '@/bear'
+import { CANONICAL_CHAT_TITLE } from '@/plugins/bear-bots/canonical-chat'
 import { $fleetRoster } from '@/store/fleet-roster'
 import { $profiles } from '@/store/profile'
 

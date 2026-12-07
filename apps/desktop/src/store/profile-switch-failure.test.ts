@@ -17,7 +17,7 @@ const gatewayMocks = vi.hoisted(() => {
   }
 })
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<Record<string, unknown>>()),
   HermesGateway: class {
     connectionState = 'closed'
@@ -43,7 +43,7 @@ const { activeGatewayProfileKey, closeSecondaryGateways, setPrimaryGateway, setP
   await import('./gateway')
 
 const { $profileSwitchFailure, $profileSwitchPending } = await import('./profile-switch-state')
-const { HermesGateway } = await import('@/hermes')
+const { HermesGateway } = await import('@/bear')
 
 await import('./session-states')
 

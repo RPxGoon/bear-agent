@@ -20,7 +20,7 @@ REMEDY = ("add them to the Nix package (extraPythonPackages for plugin requireme
 class NixPackage:
     """The dependency environment a Nix build closed over: the site directories its stamp names.
 
-    The build writes them (``pythonPath`` in ``nix/hermes-agent.nix``), so what PM admits against
+    The build writes them (``pythonPath`` in ``nix/bear-agent.nix``), so what PM admits against
     is fixed with the package, whatever ``PYTHONPATH`` the process that asks was started with.
     """
 
@@ -93,7 +93,7 @@ def nix_package() -> NixPackage | None:
     if root.resolve() == executing:
         stamp_path = install_stamp_path(root)
     elif (root / ".git").exists():
-        return None  # A stamped checkout is a developer's tree and owns its venv (hermes_cli.steward).
+        return None  # A stamped checkout is a developer's tree and owns its venv (bear_cli.steward).
     else:
         stamp_path = root / "install-stamp.json"
     try:

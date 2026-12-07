@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { deleteWebhook } from './hermes'
+import { deleteWebhook } from './bear'
 
 describe('Webhook REST parity helpers', () => {
   let api: ReturnType<typeof vi.fn>

@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [MCP, OAuth, PKCE, Remote-Deployment]
-    related_skills: [hermes-agent, mcporter, fastmcp]
+    related_skills: [bear-agent, mcporter, fastmcp]
 ---
 
 # MCP OAuth on a Remote Bear Gateway
@@ -139,7 +139,7 @@ built-in flow won't work.
 ### 2. Find BEAR_HOME and the config path
 
 ```bash
-BEAR_HOME=$(python3 -c 'from hermes_constants import get_hermes_home; print(get_hermes_home())')
+BEAR_HOME=$(python3 -c 'from bear_constants import get_hermes_home; print(get_hermes_home())')
 echo "config: $HERMES_HOME/config.yaml"
 echo "tokens: $HERMES_HOME/mcp-tokens/"
 ```

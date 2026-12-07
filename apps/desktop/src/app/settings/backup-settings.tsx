@@ -26,7 +26,7 @@ import {
   PORTAL_AGENTS_URL,
   transferRequest as request,
   transferAvailable
-} from '@/lib/hermes-cloud-agents'
+} from '@/lib/bear-cloud-agents'
 import { hostHas } from '@/lib/host-capabilities'
 import { Archive, CloudUpload } from '@/lib/icons'
 import { $activeConnectionId } from '@/store/connections'

@@ -76,12 +76,12 @@ const config: Config = {
             to: '/user-guide/skills/optional/research/research-llm-wiki',
           },
           {
-            from: '/user-guide/skills/bundled/software-development/software-development-hermes-agent-skill-authoring',
-            to: '/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring',
+            from: '/user-guide/skills/bundled/software-development/software-development-bear-agent-skill-authoring',
+            to: '/user-guide/skills/optional/software-development/software-development-bear-agent-skill-authoring',
           },
           {
-            from: '/user-guide/skills/bundled/software-development/software-development-inspecting-hermes-desktop-dom',
-            to: '/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom',
+            from: '/user-guide/skills/bundled/software-development/software-development-inspecting-bear-desktop-dom',
+            to: '/user-guide/skills/optional/software-development/software-development-inspecting-bear-desktop-dom',
           },
           {
             from: '/user-guide/skills/bundled/software-development/software-development-node-inspect-debugger',
@@ -144,7 +144,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/hermes-agent-banner.png',
+    image: 'img/bear-agent-banner.png',
     // Algolia DocSearch (replaces @easyops-cn/docusaurus-search-local).
     // The local plugin shipped a ~16 MB client-side lunr index that every
     // visitor downloaded and hydrated before their first result; DocSearch

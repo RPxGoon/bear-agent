@@ -1,5 +1,5 @@
 import type { Translations } from '@/i18n'
-import type { ConfigFieldSchema, HermesConfigRecord } from '@/types/hermes'
+import type { ConfigFieldSchema, HermesConfigRecord } from '@/types/bear'
 
 import { SECTIONS } from './constants'
 import { settingSearchTargets } from './settings-manifest'

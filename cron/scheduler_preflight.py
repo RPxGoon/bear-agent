@@ -108,9 +108,9 @@ def _preflight_check_provider_key(job: dict, cfg: dict) -> Optional[str]:
     requested = job.get("provider") or cron_default_provider(cfg) or None
     model = job.get("model") or cron_env_setting("HERMES_MODEL") or ""
 
-    from hermes_cli.auth import AuthError, is_rate_limited_auth_error
+    from bear_cli.auth import AuthError, is_rate_limited_auth_error
     try:
-        from hermes_cli.runtime_provider import resolve_runtime_provider
+        from bear_cli.runtime_provider import resolve_runtime_provider
         kwargs = {"requested": requested, "target_model": model}
         if job.get("base_url"):
             kwargs["explicit_base_url"] = cron_send_base_url(job.get("provider"), job["base_url"])
@@ -139,8 +139,8 @@ def _credential_store_scope_label() -> str:
     profile, a gateway launched without the shell's env) otherwise reports a bare "No credentials
     stored" that cannot be told apart from a real login gap (#116213).
     """
-    from hermes_cli.profiles import get_active_profile_name
-    from hermes_constants import get_hermes_home
+    from bear_cli.profiles import get_active_profile_name
+    from bear_constants import get_hermes_home
     return f"[profile '{get_active_profile_name() or 'default'}', HERMES_HOME {get_hermes_home()}]"
 
 
@@ -211,7 +211,7 @@ def _primary_profile_routes_for_current_home() -> list:
 
 def _resolved_profile_dir(name: str):
     try:
-        from hermes_cli.profiles import get_profile_dir
+        from bear_cli.profiles import get_profile_dir
 
         return _sched.Path(get_profile_dir(name)).expanduser().resolve(strict=False)
     except Exception:  # health: allow BLE001 -- invalid or unresolvable profile names match no home
@@ -224,7 +224,7 @@ def _primary_route_tables_for_current_home():
     dispatch table from different reads. ``([], [])`` if this IS the primary home; ``([], None)``
     if the read fails — no route then lends the shared bot (fail closed)."""
     try:
-        from hermes_constants import get_default_hermes_root, get_hermes_home
+        from bear_constants import get_default_hermes_root, get_hermes_home
         primary_home = get_default_hermes_root()
         current_home = _sched.Path(get_hermes_home()).expanduser().resolve(strict=False)
         if primary_home.expanduser().resolve(strict=False) == current_home:
@@ -606,7 +606,7 @@ def prepare_no_agent_delivery(job: dict, job_id: str) -> None:
     are not gated by preflight.
     """
     try:
-        from hermes_cli.env_loader import load_hermes_dotenv
+        from bear_cli.env_loader import load_hermes_dotenv
 
         load_hermes_dotenv(hermes_home=_sched._get_hermes_home())
     except Exception:

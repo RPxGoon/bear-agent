@@ -121,8 +121,8 @@ SETTINGS = {  # (enabled, host, port, public_url, bind, reason) for "webapp: {en
 
 @pytest.mark.parametrize("host", HOSTS)
 def test_the_settings_dial_address_and_host_check_of_a_host_main_accepts_are_mains(tmp_path, host):
-    from hermes_cli.web_server_boundary import _is_accepted_host, should_require_auth
-    from hermes_cli.webapp_access import _mode
+    from bear_cli.web_server_boundary import _is_accepted_host, should_require_auth
+    from bear_cli.webapp_access import _mode
 
     settings = webapp.webapp_settings(_home(tmp_path, f"webapp:\n  enabled: true\n  host: '{host}'\n"))
     assert (settings.enabled, settings.host, settings.port, settings.public_url, settings.bind,
@@ -149,7 +149,7 @@ STATUS_OUTPUT = {  # ``bear webapp --status`` against a gateway serving the Weba
 
 @pytest.mark.parametrize("host", HOSTS)
 def test_hermes_webapp_status_prints_what_main_prints(monkeypatch, tmp_path, capsys, host):
-    from hermes_cli import webapp_launcher as launcher
+    from bear_cli import webapp_launcher as launcher
 
     home = _home(tmp_path, f"webapp:\n  enabled: true\n  host: '{host}'\n")
     monkeypatch.setenv("HERMES_HOME", str(home))

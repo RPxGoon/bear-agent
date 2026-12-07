@@ -12,7 +12,7 @@ import { type Translations, useI18n } from '@/i18n'
 import { DOCS_URL } from '@/lib/docs'
 import { openExternalLink } from '@/lib/external-link'
 import { triggerHaptic } from '@/lib/haptics'
-import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
+import { servedByHermesCloud } from '@/lib/bear-cloud-host'
 import {
   Activity,
   Archive,

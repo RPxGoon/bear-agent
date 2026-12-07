@@ -13,9 +13,9 @@ from collections.abc import Mapping, MutableSequence
 from pathlib import Path
 from typing import Any
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 
 # Bear UI surfaces, not app/vendor buckets.  Long-running-only: regular tool/thinking/interim
 # chatter is deliberately not rewritten (too noisy in chat).

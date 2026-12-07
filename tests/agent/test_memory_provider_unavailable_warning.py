@@ -53,8 +53,8 @@ def test_provider_reason_is_appended(caplog):
 def test_parked_provider_is_reported_and_never_reinstalled(monkeypatch):
     """A provider that plugins.disabled parks (by the user, or by an update that could not install it)
     is reported once with how to turn it back on and the update's reason; it is never re-installed."""
-    from hermes_cli import memory_provider_migration
-    from hermes_constants import get_hermes_home
+    from bear_cli import memory_provider_migration
+    from bear_constants import get_hermes_home
 
     home = get_hermes_home()
     plugin = home / "plugins" / "parkedmem"
@@ -78,8 +78,8 @@ def test_parked_provider_is_reported_and_never_reinstalled(monkeypatch):
 def test_provider_that_still_fails_after_recovery_is_reported(monkeypatch):
     """An install notice from startup recovery does not explain a provider that still cannot load:
     the user is told external memory is off."""
-    from hermes_cli import memory_provider_migration
-    from hermes_constants import get_hermes_home
+    from bear_cli import memory_provider_migration
+    from bear_constants import get_hermes_home
 
     plugin = get_hermes_home() / "plugins" / "brokenmem"
 
@@ -101,7 +101,7 @@ def test_provider_that_still_fails_after_recovery_is_reported(monkeypatch):
 def test_an_installed_provider_that_fails_to_import_logs_the_import_error(caplog):
     """The startup log names why an installed provider did not load (a plugin importing a module core
     removed), in one WARNING line per provider, not a bare 'no provider instance found'."""
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     plugin = get_hermes_home() / "plugins" / "importfailmem"
     plugin.mkdir(parents=True)
@@ -121,8 +121,8 @@ def test_a_provider_missing_its_declared_dependencies_names_them_and_the_repair(
     """#134469: an update or repair rebuilt the environment without a provider's declared Python
     dependency. Startup and `bear memory status` say which one and how to get it back, instead of
     "the log names the error" and "NOT installed"."""
-    from hermes_cli.memory_setup import cmd_status
-    from hermes_constants import get_hermes_home
+    from bear_cli.memory_setup import cmd_status
+    from bear_constants import get_hermes_home
 
     home = get_hermes_home()
     plugin = home / "plugins" / "lostdeps"
@@ -144,7 +144,7 @@ def test_a_provider_missing_its_declared_dependencies_names_them_and_the_repair(
 
 
 def _lost_deps_provider(name: str, manifest_extra: str = "") -> None:
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     home = get_hermes_home()
     plugin = home / "plugins" / name
     plugin.mkdir(parents=True)
@@ -159,7 +159,7 @@ def _lost_deps_provider(name: str, manifest_extra: str = "") -> None:
 def test_a_provider_pm_leaves_out_for_its_hermes_requirement_is_not_sent_to_pm_repair(monkeypatch):
     """PM's build leaves a provider this Bear does not fit out (pm.workspace.hermes_fit_error),
     so `bear pm repair` can never install its dependencies: say why instead."""
-    from hermes_cli import plugins_manifest
+    from bear_cli import plugins_manifest
     monkeypatch.setattr(plugins_manifest, "running_hermes_version", lambda: "1.0.0")  # the test env has none
     _lost_deps_provider("needsnewer", "requires_hermes: \">=999\"\n")
     said: list[str] = []
@@ -173,7 +173,7 @@ def test_a_dependency_the_selected_environment_holds_asks_for_a_restart_not_a_re
     booted): a running process never switches environments, so a restart loads it, not a rebuild."""
     from pm.environments import install_key, site_packages
     from pm.paths import repo_root
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     _lost_deps_provider("restartme")
     state = get_hermes_home() / "installs" / install_key(repo_root())

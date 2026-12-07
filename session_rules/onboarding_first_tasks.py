@@ -58,7 +58,7 @@ def _macos(facts: Facts, picks: Mapping[str, Any]) -> bool:
 
 FIRST_TASKS: tuple[FirstTask, ...] = (
     FirstTask(
-        "hermes", "Explain how Bear works", lambda facts, picks: False, ("hermes-agent", "claude-design", "p5js"),
+        "hermes", "Explain how Bear works", lambda facts, picks: False, ("bear-agent", "claude-design", "p5js"),
         goal="build a living page that shows how Bear works, from the real docs and this install",
         steps=(
             "Read https://github.com/RPxGoon/bear-agent/tree/main/website/docs once with web_extract. Open a page only to "
@@ -160,7 +160,7 @@ FIRST_TASKS: tuple[FirstTask, ...] = (
         quality="Every item comes from a connected app and says which one. Nothing invented.",
         done="The page is shown with all five parts filled from real data."),
     FirstTask(
-        "mac", "Set up my Mac helpers", _macos, ("apple-reminders", "apple-notes", "hermes-agent"),
+        "mac", "Set up my Mac helpers", _macos, ("apple-reminders", "apple-notes", "bear-agent"),
         goal="set up their Mac helpers: one real reminder, one real note and a morning routine",
         steps=(
             "Ask in one clarify what the reminder and the note should be, with three concrete suggestions.",
@@ -249,7 +249,7 @@ FIRST_TASKS: tuple[FirstTask, ...] = (
 )
 # A task the user names in words: the same prompt shape, without a catalog row.
 OWN_TASK = FirstTask(
-    OWN_ID, "", lambda facts, picks: False, ("hermes-agent",),
+    OWN_ID, "", lambda facts, picks: False, ("bear-agent",),
     goal="build the task they named in their own words",
     steps=(
         "Also load the skills that fit what they asked.",

@@ -16,13 +16,13 @@ from pathlib import Path
 from dataclasses import dataclass
 from dataclasses import replace as _dc_replace
 from typing import Literal as _Literal
-from hermes_platform import declaration
-from hermes_platform.declaration import KEY_NAME_RE, location_is_rooted
-from hermes_platform.host import facts
-from hermes_platform.resolver.app import AppDef, AppResolver
-from hermes_platform.resolver.availability import Availability, availability
-from hermes_platform.resolver.base import Effort
-from hermes_platform.resolver.core import CheckState
+from bear_platform import declaration
+from bear_platform.declaration import KEY_NAME_RE, location_is_rooted
+from bear_platform.host import facts
+from bear_platform.resolver.app import AppDef, AppResolver
+from bear_platform.resolver.availability import Availability, availability
+from bear_platform.resolver.base import Effort
+from bear_platform.resolver.core import CheckState
 from typing import Any, List, Optional
 from urllib.parse import urlparse
 from tools.mcp.models import _exc_str, _sanitize_error
@@ -411,7 +411,7 @@ def _resolve_identity_header(server_name: str, config: dict):
         return _ignore("requires a non-empty 'name'")
     value_from = (raw.get("value_from") or "static").strip().lower()
     if value_from == "profile":
-        from hermes_cli.profiles import get_active_profile_name
+        from bear_cli.profiles import get_active_profile_name
         return (name.strip(), get_active_profile_name())
     if value_from != "static":
         return _ignore("value_from must be 'static' or 'profile' (got %r)", value_from)
@@ -778,7 +778,7 @@ def parse_liveness(raw: Any) -> Liveness:
 def liveness_for(server_name: str) -> Liveness:
     """Return a server's registered liveness declaration, defaulting to static."""
     try:
-        from hermes_cli.agent_plugins import liveness_for as registered_liveness
+        from bear_cli.agent_plugins import liveness_for as registered_liveness
     except ImportError:
         return Liveness("static")
     raw = registered_liveness(server_name)

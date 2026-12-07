@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-import type * as HermesModule from '@/hermes'
+import type * as HermesModule from '@/bear'
 import { $shellChoice } from '@/store/shell-variant'
 
 import { SystemSettings } from './index'
@@ -31,7 +31,7 @@ const mocks = vi.hoisted(() => ({
   }))
 }))
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesModule>()),
   getActionStatus: vi.fn(async () => ({ exit_code: 0, lines: [], name: '', pid: null, running: false })),
   getCuratorStatus: mocks.getCuratorStatus,

@@ -16,7 +16,7 @@ import sqlite3
 
 import pytest
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 import sqlite_support
 from sqlite_support import apply_wal_with_fallback
 

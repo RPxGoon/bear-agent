@@ -25,7 +25,7 @@ from agent.secret_sources.base import (
     build_minimal_provider_env, get_source_environment, is_valid_env_name, run_cli,
 )
 from agent.secret_sources.registry import overrides_existing
-from hermes_constants import is_launch_only_env_key
+from bear_constants import is_launch_only_env_key
 
 logger = logging.getLogger(__name__)
 

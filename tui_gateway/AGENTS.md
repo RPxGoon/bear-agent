@@ -16,7 +16,7 @@ bear --tui
 
 Ink attaches to the profile's shared gateway owner (`bear gateway run`, started on demand with
 its idle exit), never to a private child. `ui-tui/scripts/gateway_bootstrap.py` is a thin wrapper
-over `hermes_cli/gateway_runtime_attach.py::attach_gateway`, the attach `bear gateway attach
+over `bear_cli/gateway_runtime_attach.py::attach_gateway`, the attach `bear gateway attach
 --json` gives any other local client. Only `BEAR_TUI_GATEWAY_URL` (the dashboard's `/chat`)
 dials another URL, and then negotiates the wire from that listener's ready frame.
 
@@ -151,7 +151,7 @@ retains its legacy unscoped contract.
 and skill-derived commands. `complete.slash` uses the existing CLI completer (registry, plugins,
 skills/bundles, argument completions); quick commands remain catalog-only. Shared data builders
 live in `tui_gateway/command_discovery.py`, without importing the legacy server. Definitions
-come from `hermes_cli/commands.py` (`hermes_cli/AGENTS.md`).
+come from `bear_cli/commands.py` (`bear_cli/AGENTS.md`).
 
 The canonical gateway exposes the same two discovery RPCs through `gateway/session_discovery.py`.
 It requires authenticated `session:read` capability and the authority's exact profile before any
@@ -208,9 +208,9 @@ remain session-scoped; composer model changes use `session.mutate`, never global
 ```bash
 cd ui-tui
 pnpm install       # first time
-pnpm run dev       # watch mode (rebuilds hermes-ink + tsx --watch)
+pnpm run dev       # watch mode (rebuilds bear-ink + tsx --watch)
 pnpm start         # production
-pnpm run build     # full build (hermes-ink + tsc)
+pnpm run build     # full build (bear-ink + tsc)
 pnpm run typecheck # tsc --noEmit
 pnpm run lint      # eslint
 pnpm run fmt       # prettier

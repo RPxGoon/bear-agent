@@ -5,9 +5,9 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import type { HermesApiRequest, HermesConnection } from '@/global'
-import type { LocalCatalogModel, LocalModelsStatus, LocalRuntimeJob } from '@/types/hermes'
+import type { LocalCatalogModel, LocalModelsStatus, LocalRuntimeJob } from '@/types/bear'
 
-vi.mock('@/hermes', async (): Promise<object> => ({
+vi.mock('@/bear', async (): Promise<object> => ({
   ...(await import('@/api/local-models')),
   getHermesConfigRecord: async (): Promise<object> => ({}),
   getGlobalModelOptions: async (): Promise<ModelOptionsResult> => ({ providers: [] })

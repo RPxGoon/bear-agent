@@ -1,6 +1,6 @@
 # Gateway-owned group chats in Desktop
 
-There is one kind of new group chat: a **gateway group chat** (the gateway owns its log and runs its turns, with Desktop open or closed; `canonical-group*` in `src/plugins/hermes-bots/`), whether its bots are on one computer or several. A **classic group chat** (Desktop runs its rounds; `group-*`) is only an older record already on disk: it keeps its history and composer, but Desktop never creates a new one.
+There is one kind of new group chat: a **gateway group chat** (the gateway owns its log and runs its turns, with Desktop open or closed; `canonical-group*` in `src/plugins/bear-bots/`), whether its bots are on one computer or several. A **classic group chat** (Desktop runs its rounds; `group-*`) is only an older record already on disk: it keeps its history and composer, but Desktop never creates a new one.
 
 The Bots roster lists the selected connection/profile's gateway rooms as ordinary Group Chat rows beside legacy renderer rooms. The list keeps itself current (a poll, every socket or source change, and right after a create or disband here); a failed read keeps the last good list and never shows transport text. Opening a room binds and captures that exact authority; changing the foreground profile does not retarget its controls.
 

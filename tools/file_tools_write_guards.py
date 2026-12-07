@@ -16,7 +16,7 @@ import unicodedata
 from pathlib import Path
 
 from agent.file_safety import deny_key, get_nt_namespace_error
-from hermes_constants import get_hermes_home, named_profile_home
+from bear_constants import get_hermes_home, named_profile_home
 from tools import file_state
 from tools.binary_extensions import (
     has_binary_extension,
@@ -186,7 +186,7 @@ def _protected_instruction_config() -> tuple[bool, list[str]]:
     ``security.protected_instruction_extra_patterns`` (fnmatch on basename). Config read
     failures keep the gate ON — fail-safe for a security boundary."""
     try:
-        from hermes_cli.config import load_config, cfg_get
+        from bear_cli.config import load_config, cfg_get
         cfg = load_config()
         enabled = cfg_get(cfg, "security", "protected_instruction_files", default=True)
         extra = cfg_get(cfg, "security", "protected_instruction_extra_patterns", default=[])

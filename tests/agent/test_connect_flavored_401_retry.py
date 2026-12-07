@@ -9,7 +9,7 @@ of an unreachable vLLM deployment. Bear read the 401 status as an auth refusal
 (``Invalid proxy server token passed`` / ``type: token_not_found_in_db``), so the two bodies
 must land on opposite verdicts on the same route.
 
-Module-level ``import run_agent`` pulls ``agent.conversation_loop`` (and its ``hermes_bootstrap``
+Module-level ``import run_agent`` pulls ``agent.conversation_loop`` (and its ``bear_bootstrap``
 install-state read) in at COLLECTION time, before the ``home_io_guard`` autouse fixture arms.
 Lazy-importing it from inside a test instead reads the real ``~/.bear/manifest.json`` under the
 guard; this is the idiom the other main-loop tests (test_auth_provider_failover,

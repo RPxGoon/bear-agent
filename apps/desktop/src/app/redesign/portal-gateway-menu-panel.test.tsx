@@ -1,12 +1,12 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type * as HermesApi from '@/hermes'
-import { getLogs } from '@/hermes'
+import type * as HermesApi from '@/bear'
+import { getLogs } from '@/bear'
 import { en } from '@/i18n/en'
 import { setInterfaceMode } from '@/store/interface-mode'
 import { setDocumentHidden } from '@/test/window-state'
-import type { StatusResponse } from '@/types/hermes'
+import type { StatusResponse } from '@/types/bear'
 
 const mocks = vi.hoisted(() => ({
   notifyError: vi.fn(),
@@ -17,7 +17,7 @@ vi.mock('@/components/ui/tooltip', () => ({
   Tip: ({ children }: { children: React.ReactNode }) => <>{children}</>
 }))
 
-vi.mock('@/hermes', async importOriginal => {
+vi.mock('@/bear', async importOriginal => {
   const actual = await importOriginal<typeof HermesApi>()
 
   return { ...actual, getLogs: vi.fn().mockResolvedValue({ lines: [] }) }

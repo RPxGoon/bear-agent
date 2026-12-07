@@ -2,7 +2,7 @@ import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HermesConnection } from '@/global'
-import type { ProfileInfo } from '@/types/hermes'
+import type { ProfileInfo } from '@/types/bear'
 
 // Keep profile.ts's side-effecting imports inert: the gateway socket layer and
 // the REST query client must not run for real in a unit test.
@@ -25,7 +25,7 @@ vi.mock('@/store/gateway', () => ({
   openGatewayForAgent,
   openGatewayForProfile
 }))
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   getProfiles: vi.fn(async () => ({ profiles: [] })),
   setApiRequestProfile: vi.fn()
 }))
@@ -52,7 +52,7 @@ const { $connectionsRegistry } = await import('@/store/connection-registry-state
 
 const { $connection } = await import('./session')
 const { invalidateProfileScopedQueries } = await import('@/lib/query-client')
-const { getProfiles } = await import('@/hermes')
+const { getProfiles } = await import('@/bear')
 
 const profile = (name: string, isDefault = false): ProfileInfo => ({
   has_env: false,

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 from persistence.conversation.messages import NewMessage
 from persistence.conversation.sessions import NewSession
 from persistence_assembly import close_all_stores, live_stores, open_persistence, profile_scope, store_location
@@ -92,7 +92,7 @@ def test_insights_get_reads_the_requested_profile_store_not_the_launch_handle(la
     profiles_root = tmp_path / "profiles"
     work = profiles_root / "work"
     work.mkdir(parents=True)
-    monkeypatch.setattr("hermes_cli.profiles.get_profile_dir", lambda name: profiles_root / name)
+    monkeypatch.setattr("bear_cli.profiles.get_profile_dir", lambda name: profiles_root / name)
     monkeypatch.setattr(server, "_canonical_profile_request", lambda name: name or None)
 
     with open_persistence(profile_scope(home=work)) as seeded:

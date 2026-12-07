@@ -9,11 +9,11 @@ import { setApiRequestConnection, setApiRequestProfile } from '@/api/client'
 import type { HermesApiRequest } from '@/global'
 import { $activeConnectionId } from '@/store/connections'
 import { $settingsRequestProfile } from '@/store/settings-scope'
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { HermesConfigRecord } from '@/types/bear'
 
 import type { ConfigSettings as ConfigSettingsType } from './config-settings'
 
-vi.mock('@/hermes', async () => ({
+vi.mock('@/bear', async () => ({
   ...(await vi.importActual('@/api/client')),
   ...(await vi.importActual('@/api/config')),
   ...(await vi.importActual('@/api/models')),

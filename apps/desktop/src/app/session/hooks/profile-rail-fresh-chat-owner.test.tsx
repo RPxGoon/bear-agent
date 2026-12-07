@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vite
 
 import { createSessionRpcDispatcher } from '@/app/contrib/session-rpc-dispatcher'
 import { prepareDefaultNewSession } from '@/app/session/new-session-route'
-import { getSession } from '@/hermes'
+import { getSession } from '@/bear'
 import { stampRowsWithOwningConnection } from '@/lib/session-owner-stamp'
 import { $defaultProfileRoute } from '@/store/default-profile'
 import {
@@ -48,7 +48,7 @@ import {
 } from '@/store/session'
 import { foregroundSessionScopes } from '@/store/session-states'
 import { deferred } from '@/test/deferred'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import type { ClientSessionState } from '../../types'
 
@@ -157,7 +157,7 @@ function answer(socket: MockGateway, method: string, params: Record<string, unkn
   return {}
 }
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<Record<string, unknown>>()),
   HermesGateway: class {
     connectUrl: null | string = null

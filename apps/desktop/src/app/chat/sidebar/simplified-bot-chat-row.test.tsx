@@ -2,16 +2,16 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { $pluginRecords, type PluginStatus } from '@/contrib/plugins-store'
-import { $openBotChat, $pendingBotOpen } from '@/plugins/hermes-bots/bot-state'
-import { openRosterBot } from '@/plugins/hermes-bots/roster-actions'
-import { botWorkspaceOwnerKey } from '@/plugins/hermes-bots/routing'
+import { $openBotChat, $pendingBotOpen } from '@/plugins/bear-bots/bot-state'
+import { openRosterBot } from '@/plugins/bear-bots/roster-actions'
+import { botWorkspaceOwnerKey } from '@/plugins/bear-bots/routing'
 import * as profile from '@/store/profile'
 import { $selectedStoredSessionId } from '@/store/session'
 import { $sessionTiles } from '@/store/session-states'
 
 import { SimplifiedBotChatRow } from './simplified-bot-chat-row'
 
-vi.mock('@/plugins/hermes-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
+vi.mock('@/plugins/bear-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
 
 const agent = {
   id: 'remote-alpha',

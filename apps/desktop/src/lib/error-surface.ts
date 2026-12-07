@@ -326,7 +326,7 @@ export interface SessionRoute {
 }
 
 // Bare `custom` is the transport class every named endpoint shares, not a route
-// (hermes_cli/runtime_provider_custom.py::is_routable_provider), so it names no
+// (bear_cli/runtime_provider_custom.py::is_routable_provider), so it names no
 // provider to compare: the session reports the named endpoint instead.
 const comparableProvider = (provider: string | undefined): string => {
   const value = provider?.trim().toLowerCase() ?? ''

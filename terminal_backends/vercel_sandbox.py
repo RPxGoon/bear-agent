@@ -21,8 +21,8 @@ from typing import TYPE_CHECKING, Any
 
 import httpx
 
-from hermes_cli.config_defaults import DEFAULT_VERCEL_IMAGE
-from hermes_constants import get_hermes_home
+from bear_cli.config_defaults import DEFAULT_VERCEL_IMAGE
+from bear_constants import get_hermes_home
 from terminal_backends.environment import BaseEnvironment, _update_json_store
 from terminal_backends.environment_output import _ThreadedProcessHandle
 from terminal_backends.file_sync import FileSyncManager, iter_sync_files, quoted_rm_command

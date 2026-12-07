@@ -13,7 +13,7 @@ import json
 import pytest
 
 from agent import terminal_env_registry as reg
-from hermes_scope import Principal, Scope
+from bear_scope import Principal, Scope
 from terminal_backends import conformance
 from terminal_backends.hosted_scope import (
     CrossAgentHandleRefused, HostedSandboxRequired, SandboxIdentity, ScopedEnvironment, sandbox_identity,
@@ -62,7 +62,7 @@ def test_conformance(name, provider, host_dir):
 
 
 def test_identity_is_tenant_and_agent_only():
-    turn = A.for_turn("session-1", "turn-1", fence=__import__("hermes_scope").Fence(1, 1))
+    turn = A.for_turn("session-1", "turn-1", fence=__import__("bear_scope").Fence(1, 1))
     assert sandbox_identity(turn) == sandbox_identity(A) == SandboxIdentity("acme", "agent-a")
     assert sandbox_identity(OTHER_TENANT_A).key != sandbox_identity(A).key
     # Percent-quoting keeps the key injective across tenant/agent boundaries.
@@ -157,7 +157,7 @@ def test_another_agents_process_never_makes_a_prefix_ambiguous(provider):
 def test_local_long_lived_process_dies_with_hermes_until_stopped(tmp_path, monkeypatch):
     """A long-lived local process is owned (its group is covered by the owner-death supervisor, so a
     SIGKILLed Bear takes it down) from start until ``stop_process`` releases it."""
-    from hermes_cli import process_identity
+    from bear_cli import process_identity
     from terminal_backends.local import LocalEnvironment
 
     owned, released = [], []
@@ -250,7 +250,7 @@ def test_stopping_an_exited_leader_still_stops_its_descendants(tmp_path, monkeyp
     import os
     import signal
     psutil = pytest.importorskip("psutil")
-    from hermes_cli import process_identity
+    from bear_cli import process_identity
     from tests.waiting import wait_until
     from terminal_backends.local import LocalEnvironment
 

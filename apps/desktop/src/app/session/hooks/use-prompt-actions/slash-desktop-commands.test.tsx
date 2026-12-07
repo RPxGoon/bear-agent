@@ -9,7 +9,7 @@ import { runExportProfileFlow, runImportProfileFlow } from '@/store/profile-shar
 import { $connection } from '@/store/session'
 import { dropSessionState } from '@/store/session-states'
 
-import { useHermesConfig } from '../use-hermes-config'
+import { useHermesConfig } from '../use-bear-config'
 
 import { actRender, Harness, type HarnessHandle, RUNTIME_SESSION_ID } from './index-test-utils'
 import { clearSingleFlightSessionResumeState } from './single-flight-resume'
@@ -18,7 +18,7 @@ import { formatHistory } from './slash-desktop-commands'
 // T11 (#134889): Desktop commands the shared gateway refused as `slash.exec`, or that Desktop never
 // offered, run on the owner's existing verbs instead.
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   getLatestSessionMessages: vi.fn(async () => ({ messages: [], session_id: 'session' })),
   getProfiles: vi.fn(async () => ({ profiles: [] })),
   getHermesConfig: vi.fn(async () => ({ display: { timestamps: false } })),

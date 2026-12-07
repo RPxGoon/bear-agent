@@ -595,7 +595,7 @@ _STOPPING_GATEWAY = textwrap.dedent("""
     sys.path.insert(0, sys.argv[1])
     from gateway.status_report.reporter import StatusReporter
     from gateway.status_report.target import report_target_from_env
-    from hermes_constants import get_process_hermes_home
+    from bear_constants import get_process_hermes_home
 
     class Stored:
         status, headers = 204, {}

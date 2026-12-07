@@ -28,7 +28,7 @@ export function channelBuildRequest(env = process.env) {
   const validator = [
     'import sys',
     'sys.path.insert(0, sys.argv[1])',
-    'from hermes_cli.release_channels import decode_json',
+    'from bear_cli.release_channels import decode_json',
     'from scripts.bundles.desktop_prepare import validate_channel_request',
     'validate_channel_request(decode_json(sys.stdin.buffer.read()))'
   ].join('; ')
@@ -85,7 +85,7 @@ export function contentTypeFor(filename) {
 }
 
 const VERSION_CORE = '(?:0|[1-9]\\d{0,2})\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)'
-// canary.<stamp>-v<stable> (hermes_cli/update_channel.py _CANARY_TAG_RE): group 1 is the stamp,
+// canary.<stamp>-v<stable> (bear_cli/update_channel.py _CANARY_TAG_RE): group 1 is the stamp,
 // group 2 the stable core. A canary's version is <stable>+canary.<stamp> (releaseVersion).
 export const CANARY_TAG_RE = new RegExp(`^canary\\.(20\\d{6}T\\d{6}Z)-v(${VERSION_CORE})$`)
 // commit.<stamp>-v<core> (update_channel._COMMIT_TAG_RE): a commit build's claim tag, same groups.

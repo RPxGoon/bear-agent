@@ -20,7 +20,7 @@ import {
   saveMoaModels,
   setEnvVar,
   setModelAssignment
-} from '@/hermes'
+} from '@/bear'
 import type {
   AuxiliaryModelsResponse,
   AuxiliaryTaskAssignment,
@@ -29,7 +29,7 @@ import type {
   ModelAssignmentRequest,
   ProfileScope,
   StaleAuxAssignment
-} from '@/hermes'
+} from '@/bear'
 import { useI18n } from '@/i18n'
 import { isCodeSkewRestartRequired } from '@/lib/code-skew-error'
 import { AlertTriangle, ChevronDown, Cpu, Loader2 } from '@/lib/icons'
@@ -41,7 +41,7 @@ import { $customModels, withCustomModels } from '@/store/custom-models'
 import { setMainModelAssignment } from '@/store/model-assignment'
 import { notify, notifyError, readableError } from '@/store/notifications'
 import { startManualLocalEndpoint, startManualOnboarding, startManualProviderOAuth } from '@/store/onboarding'
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { HermesConfigRecord } from '@/types/bear'
 
 import { useAgentSettingsLayoutCopy } from '../agent-settings/settings-layout-copy'
 import { hermesConfigCacheWriter, invalidateHermesConfig, useHermesConfigRecord } from '../hooks/use-config-record'

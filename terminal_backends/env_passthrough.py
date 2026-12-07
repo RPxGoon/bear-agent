@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 from typing import Iterable
-from hermes_cli.config import cfg_get
+from bear_cli.config import cfg_get
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +99,7 @@ def _load_config_passthrough() -> frozenset[str]:
     """Load ``terminal_backends.env_passthrough`` from config.yaml (cached). Same credential
     filter as register_env_passthrough: operator config must not tunnel provider
     credentials into sandbox children either (GHSA-rhgp-j443-p4rf)."""
-    from hermes_constants import hermes_home_key
+    from bear_constants import hermes_home_key
 
     try:
         home_key = hermes_home_key()
@@ -113,7 +113,7 @@ def _load_config_passthrough() -> frozenset[str]:
     try:
         # Effective user config: operator policy may come from the managed scope
         # (/etc/hermes/config.yaml), which read_raw_config() does not see.
-        from hermes_cli.config_effective import load_user_config_effective
+        from bear_cli.config_effective import load_user_config_effective
 
         passthrough = cfg_get(load_user_config_effective(), "terminal", "env_passthrough")
         items = passthrough if isinstance(passthrough, list) else ()

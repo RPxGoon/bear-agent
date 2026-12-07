@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { HermesConfigRecord } from '@/types/bear'
 
 import { BUILTIN_PERSONALITIES } from './constants'
 import { defineFieldCopy, fieldCopyForSchemaKey, schemaKeyToFieldCopyKey } from './field-copy'
@@ -304,7 +304,7 @@ describe('settings helpers', () => {
 
   describe('enumOptionsFor — display.personality dropdown', () => {
     it('lists a root-level `personalities` block alongside the built-ins (#123297)', () => {
-      // The Python spec (`hermes_cli.personality.available_personalities`) overlays
+      // The Python spec (`bear_cli.personality.available_personalities`) overlays
       // the built-ins with the root `personalities` block then `agent.personalities`;
       // the dropdown must surface a root-registered persona the CLI/gateway resolve.
       const config: HermesConfigRecord = { personalities: { root_persona: { prompt: 'hi' } } }

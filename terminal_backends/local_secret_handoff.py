@@ -35,8 +35,8 @@ def profile_secret_names() -> tuple[str, ...]:
     needs no naming convention). The bound scope under multiplex, else the active home's file;
     ``load_env_file`` is memoised on the file's bytes, so a call per command costs one read."""
     from agent.secret_scope import current_secret_scope, load_env_file
-    from hermes_cli.env_loader import source_supplied_names
-    from hermes_constants import get_hermes_home
+    from bear_cli.env_loader import source_supplied_names
+    from bear_constants import get_hermes_home
 
     scope = current_secret_scope()
     names = set(scope) if scope is not None else set(load_env_file(get_hermes_home() / ".env"))

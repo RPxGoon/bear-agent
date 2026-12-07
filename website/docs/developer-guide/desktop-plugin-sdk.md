@@ -2168,7 +2168,7 @@ ctx.i18n.register(
 ```
 
 `usePluginI18n` re-renders on a shell flip as it does on a locale switch;
-`ctx.i18n.t` reads the shell at call time. Bot Mode (`src/plugins/hermes-bots`,
+`ctx.i18n.t` reads the shell at call time. Bot Mode (`src/plugins/bear-bots`,
 `redesign-wording.ts`) is the reference consumer.
 
 ### Language packs — `host.i18n.registerAppLocale` / `ctx.i18n.registerAppLocale`
@@ -2421,7 +2421,7 @@ async def action(body: dict):
 
 Routes mount under `/api/plugins/<id>/` (`GET /api/plugins/<id>/board`, …).
 Backend code runs inside the gateway process, so it can import from the
-hermes-agent codebase directly (`persistence_assembly`, `hermes_cli.config`, …). See
+hermes-agent codebase directly (`persistence_assembly`, `bear_cli.config`, …). See
 [Extending the Dashboard → Backend API routes](../user-guide/features/extending-the-dashboard.md#backend-api-routes)
 for the full backend reference — the mount is identical.
 
@@ -2441,7 +2441,7 @@ own desktop half over the app's global event stream — the same stream
 `host.onEvent` subscribes to:
 
 ```python
-from hermes_cli.plugin_events import broadcast_plugin_event
+from bear_cli.plugin_events import broadcast_plugin_event
 
 broadcast_plugin_event("rss-reader", "feed.updated", {"count": 3})
 # → event "plugin.rss-reader.feed.updated" reaches every connected desktop client

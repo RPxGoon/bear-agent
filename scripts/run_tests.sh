@@ -11,7 +11,7 @@
 #   * Env vars blanked (conftest.py also does this, but this
 #     is belt-and-suspenders for anyone running pytest outside our
 #     conftest path — e.g. on a single file)
-#   * The checkout's test environment (via scripts/run-in-hermes-env when needed)
+#   * The checkout's test environment (via scripts/run-in-bear-env when needed)
 #
 # Usage:
 #   scripts/run_tests.sh                            # full suite
@@ -40,7 +40,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 # ── Locate python ───────────────────────────────────────────────────────────
 # The suite runs under the checkout's isolated test environment (pm.testenv),
 # and only there: unless the inherited environment is current for this
-# checkout, this script re-executes itself under scripts/run-in-hermes-env,
+# checkout, this script re-executes itself under scripts/run-in-bear-env,
 # which syncs and applies it. That holds however the script is launched
 # (`scripts/run_tests.sh`, `bash scripts/run_tests.sh`, from CI or a shell), so
 # a branch switch or lock edit never runs the suite against the previous
@@ -100,7 +100,7 @@ _account_tool_store() {
 # which store pm would pick: setup fetches its own Python and would provision
 # whatever that turns out to be.
 # Prints the account's stores: its default home's, and the one
-# HERMES_DATA_DIR_SUFFIX selects (hermes_constants._platform_default_hermes_home).
+# HERMES_DATA_DIR_SUFFIX selects (bear_constants._platform_default_hermes_home).
 _account_stores() {
   local account suffix
   account="$(_account_home)" || return 0
@@ -119,7 +119,7 @@ _which_store() {
   return 1
 }
 # Prints PATH as pm's Path.resolve() reads it in the checkout, where setup reads
-# it (setup-hermes.sh cd's there first): every symlink followed, dangling ones
+# it (setup-bear.sh cd's there first): every symlink followed, dangling ones
 # too, a `..` taken after the link it follows, a missing part kept as written.
 # `-ef` alone stats the literal path, so `<store>/missing/..` would not match
 # <store>. Status 1 past 40 links (the kernel's limit; Path.resolve() keeps
@@ -185,14 +185,14 @@ _avoid_account_stores() {
     return 1
   fi
   target="${target%$'\nx'}"
-  # setup-hermes.sh stages its bootstrap uv into $HOME/.bear/tools before pm
+  # setup-bear.sh stages its bootstrap uv into $HOME/.bear/tools before pm
   # runs; when that is the account's store, point it at the one pm provisions.
   if [ -z "${HERMES_RUNTIME_DIR:-}" ] && _which_store "$HOME/.hermes/tools" "$stores" >/dev/null; then
     export HERMES_RUNTIME_DIR="$target"
   fi
   named="$(_which_store "$target" "$stores")" || return 0
   ! _store_has_pins "$named" >/dev/null || return 0
-  # The suffix is appended literally (hermes_constants), `..` included.
+  # The suffix is appended literally (bear_constants), `..` included.
   if ! fallback="$(_resolved_path "$HOME/.hermes${HERMES_DATA_DIR_SUFFIX:-}/tools" && printf x)"; then
     echo "error: faked HOME: $HOME/.bear${HERMES_DATA_DIR_SUFFIX:-}/tools cannot be resolved (more than 40 symlinks, or a link readlink cannot read)" >&2
     return 1
@@ -220,7 +220,7 @@ _choose_tool_store() {
   shared="$(_account_tool_store)" || { _avoid_account_stores; return; }
   account="${shared%%$'\n'*}"
   export HERMES_RUNTIME_DIR="$account/.hermes/tools"
-  # setup-hermes.sh's uv-managed bootstrap interpreter is the same kind of
+  # setup-bear.sh's uv-managed bootstrap interpreter is the same kind of
   # cache, but only reused: a missing pinned minor would download into it.
   if [ -z "${UV_PYTHON_INSTALL_DIR:-}" ] && [ -w "$account/.local/share/uv/python" ] \
       && compgen -G "$account/.local/share/uv/python/cpython-${shared#*$'\n'}[.-]*" >/dev/null; then
@@ -234,13 +234,13 @@ if [ -z "${__HERMES_ACTIVATED:-}" ] && _has_pytest "${HERMES_PYTHON:-}"; then
 else
   if ! hermes_activation_current "$REPO_ROOT"; then
     if [ -n "${__HERMES_TESTS_REEXEC:-}" ]; then
-      echo "error: run-in-hermes-env did not produce a current environment for $REPO_ROOT" >&2
+      echo "error: run-in-bear-env did not produce a current environment for $REPO_ROOT" >&2
       exit 1
     fi
     _choose_tool_store || exit 1
-    echo "▶ environment missing or stale for $REPO_ROOT — re-running under run-in-hermes-env" >&2
+    echo "▶ environment missing or stale for $REPO_ROOT — re-running under run-in-bear-env" >&2
     export __HERMES_TESTS_REEXEC=1
-    exec "$SCRIPT_DIR/run-in-hermes-env" "$BASH" "${BASH_SOURCE[0]}" "$@"
+    exec "$SCRIPT_DIR/run-in-bear-env" "$BASH" "${BASH_SOURCE[0]}" "$@"
   fi
   PYTHON="${__HERMES_TEST_PYTHON:-}"
   if ! _has_pytest "$PYTHON"; then

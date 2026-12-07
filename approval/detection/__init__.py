@@ -10,7 +10,7 @@
 - ``env_split``: the GNU ``env -S`` projection.
 - ``deny_projection``: the executable projections the ``approvals.deny`` matcher reads.
 - ``home_fold``: folds the user home and ``HERMES_HOME`` to ``~/`` and ``~/.bear/``.
-- ``hermes_store``: shell-path patterns for the Bear home and its protected stores.
+- ``bear_store``: shell-path patterns for the Bear home and its protected stores.
 - ``grep_spans``: quoted grep operand spans (inert data, not commands).
 - ``config_set``: the ``bear config set|unset`` approval-policy pattern.
 - ``fetch_exec``: download-then-run detection.
@@ -24,6 +24,6 @@
 - ``sudo_stdin``: the sudo stdin guard (``sudo -S`` with no profile ``SUDO_PASSWORD``).
 - ``variation_selectors``: the hidden variation-selector matcher.
 """
-from hermes_agent.compat.loaded_modules import rebind_loaded_modules
+from bear_agent.compat.loaded_modules import rebind_loaded_modules
 
 rebind_loaded_modules(__name__)

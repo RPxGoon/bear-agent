@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type * as SessionsApi from '@/api/sessions'
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import type * as GatewayStore from '@/store/gateway'
 import {
   $portalAgentProjects,

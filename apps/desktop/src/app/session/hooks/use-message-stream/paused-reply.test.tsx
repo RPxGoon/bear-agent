@@ -13,7 +13,7 @@ import type { ClientSessionState } from '@/app/types'
 import { createClientSessionState } from '@/lib/chat-runtime'
 import { endReplyPause, isReplyAwaitingContinuation, isReplyPaused, PAUSE_CAP_MS } from '@/store/paused-replies'
 import { $sessions, resolveComposerSessionKey } from '@/store/session'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import { type MessageStreamHarness, renderMessageStream } from './test-harness'
 

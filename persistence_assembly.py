@@ -118,7 +118,7 @@ def profile_scope(profile: Optional[str] = None, *, home: Optional[Path] = None)
     """The scope a target names: an explicit ``home`` first, then a named profile under the default root, then the
     current home. Only a named profile's own home carries its name; any other target is its own root, labelled
     ``default``."""
-    from hermes_constants import get_default_hermes_root, get_hermes_home, named_profile_home, profile_name_for_home
+    from bear_constants import get_default_hermes_root, get_hermes_home, named_profile_home, profile_name_for_home
 
     if home is not None:
         target = Path(home)
@@ -140,7 +140,7 @@ def store_owner_name(profile_dir: Path) -> Optional[str]:
     folder directly under ``<root>/profiles`` with a valid profile name, else None. Never raises: a failure logs at
     debug and answers None."""
     try:
-        from hermes_constants import get_default_hermes_root
+        from bear_constants import get_default_hermes_root
         root = get_default_hermes_root().resolve()
         folder = Path(profile_dir).resolve()
         if folder == root:
@@ -148,18 +148,18 @@ def store_owner_name(profile_dir: Path) -> Optional[str]:
         if folder.parent == root / "profiles" and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", folder.name):
             return folder.name
     except Exception:  # health: allow BLE001 -- an underivable owner is None, never a fabricated one
-        logging.getLogger("hermes_state").debug("own-profile derivation failed", exc_info=True)
+        logging.getLogger("bear_state").debug("own-profile derivation failed", exc_info=True)
     return None
 
 
 def _provider_for_home(home: Path) -> str:
     """The configured ``persistence.provider`` for ``home``: the process config for the current home, the target's own
     ``config.yaml`` for another one. An absent section or file means ``sqlite``."""
-    from hermes_constants import get_hermes_home, hermes_home_key
+    from bear_constants import get_hermes_home, hermes_home_key
 
     section: Any = None
     if hermes_home_key(home) == hermes_home_key(get_hermes_home()):
-        from hermes_cli.config import load_config_readonly
+        from bear_cli.config import load_config_readonly
 
         section = load_config_readonly().get("persistence")
     else:
@@ -295,7 +295,7 @@ def open_store_admin(target: ProfileScope | Path, *, read_only: bool = True,
         scope, path = target, _state_db(target)
         provider = _provider_for_home(scope.profile_dir)
     else:
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
 
         path = Path(target).expanduser().resolve(strict=False)
         scope = profile_scope(home=path.parent)
@@ -319,7 +319,7 @@ def store_home_key(store: Any) -> Optional[str]:
     path = getattr(store, "db_path", None)
     if path is None:
         return None
-    from hermes_constants import hermes_home_key
+    from bear_constants import hermes_home_key
 
     return hermes_home_key(Path(path).parent)
 

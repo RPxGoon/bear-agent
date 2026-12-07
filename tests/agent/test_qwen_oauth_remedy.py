@@ -17,9 +17,9 @@ from agent.primary_auth_fallback import primary_auth_failure_from_exc, primary_a
 from agent.turn_failure_copy import nonretryable_copy
 from agent.turn_recovery import _print_nonretryable_auth_guidance
 from cron.scheduler import _summarize_cron_failure_for_delivery
-from hermes_constants import get_hermes_home
-from hermes_cli import auth_qwen
-from hermes_cli.web_routers.oauth import _build_oauth_catalog
+from bear_constants import get_hermes_home
+from bear_cli import auth_qwen
+from bear_cli.web_routers.oauth import _build_oauth_catalog
 
 REMEDY = "switch to an API-key Qwen provider with `bear model`"
 
@@ -59,12 +59,12 @@ def test_every_qwen_oauth_auth_surface_names_the_switch_provider_remedy():
 
 def test_unpinned_cron_job_on_cron_model_provider_names_the_key_it_reads():
     """``bear model`` writes only ``model.*``; a job inheriting ``cron.model_provider`` keeps it."""
-    import hermes_yaml
+    import bear_yaml
     from cron.scheduler import _load_cron_job_config
-    from hermes_cli.config import set_config_value
+    from bear_cli.config import set_config_value
 
     config = get_hermes_home() / "config.yaml"
-    config.write_text(hermes_yaml.safe_dump({"model": {"provider": "alibaba", "default": "qwen3.7-plus"},
+    config.write_text(bear_yaml.safe_dump({"model": {"provider": "alibaba", "default": "qwen3.7-plus"},
                                              "cron": {"model_provider": "qwen-oauth", "model": "coder-model"}}))
     notice = " ".join(_summarize_cron_failure_for_delivery({"id": "job1", "name": "daily"}, str(_qwen_401())).split())
     assert "`bear config set cron.model_provider <provider>`" in notice, notice
@@ -86,7 +86,7 @@ def _refresh_error(kind: str, tmp_path) -> Exception:
         "rate limited": lambda: patch.object(auth_qwen.httpx, "post", return_value=httpx.Response(
             429, json={"error": "rate_limited"}, request=httpx.Request("POST", "https://chat.qwen.ai"))),
         "network": lambda: patch.object(auth_qwen.httpx, "post", side_effect=httpx.ConnectError("refused")),
-        "missing file": lambda: patch("hermes_cli.auth._qwen_cli_auth_path", return_value=tmp_path / "none.json"),
+        "missing file": lambda: patch("bear_cli.auth._qwen_cli_auth_path", return_value=tmp_path / "none.json"),
     }
     with calls[kind](), pytest.raises(Exception) as excinfo:
         if kind == "missing file":

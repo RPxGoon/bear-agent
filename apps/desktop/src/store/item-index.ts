@@ -41,9 +41,9 @@ import {
   mergeSnapshots,
   sessionMarker
 } from '@/app/artifacts/item-index-snapshot'
-import { getSessionMessages, listAllProfileSessions } from '@/hermes'
+import { getSessionMessages, listAllProfileSessions } from '@/bear'
 import { readJson, readKey, writeJson, writeKey } from '@/lib/storage'
-import type { SessionInfo, SessionMessage } from '@/types/hermes'
+import type { SessionInfo, SessionMessage } from '@/types/bear'
 
 import { $activeConnectionId } from './connections'
 import { $removedSessionIds } from './session-removal'

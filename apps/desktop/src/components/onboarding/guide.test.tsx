@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { setApiRequestConnection, setApiRequestProfile } from '@/api/client'
-import type * as HermesApi from '@/hermes'
+import type * as HermesApi from '@/bear'
 import { enFirstRun } from '@/i18n/en_first_run'
 import { $composerDraft, $freshDraftKey, mainComposerScope, setComposerDraft } from '@/store/composer'
 import { $localModelsEnabled } from '@/store/local-models-flag'
@@ -26,7 +26,7 @@ import { DesktopOnboardingOverlay } from '.'
 
 const transport = vi.hoisted(() => ({ request: vi.fn(), ready: false }))
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   listOAuthProviders: vi.fn(async () => ({ providers: [makeOAuthProvider('nous', 'Nous Portal')] })),
   getGlobalModelOptions: vi.fn(async () => ({ providers: [] }))

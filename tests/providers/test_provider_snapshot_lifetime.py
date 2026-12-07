@@ -27,7 +27,7 @@ _CHILD = textwrap.dedent("""
 
     sys.path.insert(0, sys.argv[1])
     import providers
-    from hermes_constants import get_process_hermes_home
+    from bear_constants import get_process_hermes_home
     from providers import get_provider_profile
     from providers import plugin_reload
 
@@ -59,7 +59,7 @@ _CHILD = textwrap.dedent("""
     for line in sys.stdin:
         command = json.loads(line)
         if command["op"] == "update":
-            from hermes_cli.plugins import PluginManager
+            from bear_cli.plugins import PluginManager
             PluginManager().discover_and_load(force=True)
             after = get_provider_profile("snapshot-demo")
             result = location(after)

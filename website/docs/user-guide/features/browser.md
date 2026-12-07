@@ -538,7 +538,7 @@ For that setup, prefer `chrome-devtools-mcp` through Bear MCP support.
 
 See the MCP guide for the practical setup:
 
-- [Use MCP with Bear](../../guides/use-mcp-with-hermes.md#wsl2-bridge-hermes-in-wsl-to-windows-chrome)
+- [Use MCP with Bear](../../guides/use-mcp-with-bear.md#wsl2-bridge-hermes-in-wsl-to-windows-chrome)
 
 ## Bot Desktop screen
 

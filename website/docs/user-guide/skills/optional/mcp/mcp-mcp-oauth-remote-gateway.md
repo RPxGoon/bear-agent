@@ -21,7 +21,7 @@ Manual OAuth for remote MCP servers on headless gateways.
 | License | MIT |
 | Platforms | linux, macos |
 | Tags | `MCP`, `OAuth`, `PKCE`, `Remote-Deployment` |
-| Related skills | [`hermes-agent`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md), [`mcporter`](../../optional/mcp/mcp-mcporter.md), [`fastmcp`](../../optional/mcp/mcp-fastmcp.md) |
+| Related skills | [`bear-agent`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-bear-agent.md), [`mcporter`](../../optional/mcp/mcp-mcporter.md), [`fastmcp`](../../optional/mcp/mcp-fastmcp.md) |
 
 ## Reference: full SKILL.md
 
@@ -157,7 +157,7 @@ built-in flow won't work.
 ### 2. Find BEAR_HOME and the config path
 
 ```bash
-BEAR_HOME=$(python3 -c 'from hermes_constants import get_hermes_home; print(get_hermes_home())')
+BEAR_HOME=$(python3 -c 'from bear_constants import get_hermes_home; print(get_hermes_home())')
 echo "config: $HERMES_HOME/config.yaml"
 echo "tokens: $HERMES_HOME/mcp-tokens/"
 ```

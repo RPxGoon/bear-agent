@@ -1,4 +1,4 @@
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { sessionPinId } from '@/store/session'
 
 import { sessionRowKey } from './simplified-session-identity'

@@ -1,6 +1,6 @@
 import { findGroupOfPane } from '@/components/pane-shell/tree/model'
 import { $layoutTree, removeTreePane } from '@/components/pane-shell/tree/store'
-import { $botsPaneHosted } from '@/plugins/hermes-bots/bots-pane-host'
+import { $botsPaneHosted } from '@/plugins/bear-bots/bots-pane-host'
 import { modeLayout } from '@/store/interface-mode'
 import { $botsInAgentsPage } from '@/store/shell-policy'
 

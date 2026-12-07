@@ -460,7 +460,7 @@ async def test_redelivered_fire_for_a_slot_already_run_does_not_run_it_again(ada
 
     from cron import jobs
     from cron.scheduler_provider import InProcessCronScheduler
-    from hermes_time import now
+    from bear_time import now
 
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     effect = tmp_path / "effects.txt"

@@ -66,7 +66,7 @@ class FakeHermesGateway {
   removeEventListener() {}
 }
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<Record<string, unknown>>()),
   HermesGateway: FakeHermesGateway,
   setApiRequestConnection: vi.fn()

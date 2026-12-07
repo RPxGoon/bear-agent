@@ -1,6 +1,6 @@
-import type { ProfileScope } from '@/hermes'
+import type { ProfileScope } from '@/bear'
 import { useI18n } from '@/i18n'
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { HermesConfigRecord } from '@/types/bear'
 
 import { FIELD_DESCRIPTIONS } from './constants'
 import { DelegationModelProviderField, type DelegationModelProviderValue } from './delegation-model-provider-field'

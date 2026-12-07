@@ -12,14 +12,14 @@ import {
 import { defaultNewSessionTarget, prepareDefaultNewSession } from '@/app/session/new-session-route'
 import { revealTreePane } from '@/components/pane-shell/tree/store'
 import { setWorkspaceScope } from '@/components/pane-shell/workspace-scope'
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import {
   deleteSession,
   fetchStoredTranscriptAcrossBackends,
   getAllSessionMessages,
   getLatestSessionMessages,
   setSessionArchived
-} from '@/hermes'
+} from '@/bear'
 import { useI18n } from '@/i18n'
 import {
   type ChatMessage,
@@ -133,7 +133,7 @@ import { $archivedSessions } from '@/store/sidebar-archive'
 import { restoreSessionTodosFromSnapshot } from '@/store/todos'
 import { dropTranscriptTail, saveTranscriptTail } from '@/store/transcript-tail-cache'
 import { isWatchWindow } from '@/store/windows'
-import type { SessionCreateResponse, SessionMessagesResponse, SessionResumeResult, UsageStats } from '@/types/hermes'
+import type { SessionCreateResponse, SessionMessagesResponse, SessionResumeResult, UsageStats } from '@/types/bear'
 
 import { navigateToWorkspacePage, NEW_CHAT_ROUTE, sessionRoute, SETTINGS_ROUTE } from '../../../routes'
 import type { ClientSessionState, SidebarNavItem } from '../../../types'
@@ -1011,13 +1011,13 @@ export function useSessionActions({
         //
         // No `hidden` here, in either mode. Only Bot Mode's PLUMBING sessions
         // are born hidden, and each mints its own row: the canonical Bot Chat
-        // (`hermes-bots/canonical-chat.ts`) and group member sessions
-        // (`hermes-bots/group-turns.ts`). Every session this path creates is a
+        // (`bear-bots/canonical-chat.ts`) and group member sessions
+        // (`bear-bots/group-turns.ts`). Every session this path creates is a
         // side chat the user asked for by hand — "New chat with this bot" and
         // the Bot Mode tab-strip "+" / ⌘T — so it is an ordinary conversation
         // in the bot's profile and stays listed, exactly as
         // `apps/desktop/src/AGENTS.md` and the hide sweep's title allow-list
-        // (`hermes-bots/session-sweep.ts`) already promise. Blanket-hiding the
+        // (`bear-bots/session-sweep.ts`) already promise. Blanket-hiding the
         // mode stranded them: unlisted in the Sessions sidebar, skipped by
         // `/resume`, and reachable only while their tab stayed open, since the
         // bot row opens the canonical chat and "Open recent session" reads

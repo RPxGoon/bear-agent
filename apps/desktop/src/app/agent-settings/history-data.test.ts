@@ -16,15 +16,15 @@ vi.mock('@/lib/legacy-session-owner-backfill', () => ({ maybeBackfillLegacySessi
 vi.mock('@/store/transcript-tail', () => ({ recordTranscriptTail: vi.fn() }))
 vi.mock('@/api/client', async importOriginal => ({ ...(await importOriginal<typeof ClientApi>()), hermesApi: vi.fn() }))
 vi.mock('@/store/gateway', () => ({ requestGatewayForAgent: vi.fn() }))
-vi.mock('@/plugins/hermes-bots/group-chat', () => ({ $groupChats: { get: () => plugin.rooms } }))
-vi.mock('@/plugins/hermes-bots/canonical-group-registry', () => ({
+vi.mock('@/plugins/bear-bots/group-chat', () => ({ $groupChats: { get: () => plugin.rooms } }))
+vi.mock('@/plugins/bear-bots/canonical-group-registry', () => ({
   // The key format is the registry's own (`canonical:<connection>:<profile>:<room_id>`), which the
   // Bots roster's disband set is keyed by.
   canonicalGroupKey: (route: { connectionId: string; profile: string }, roomId: string) =>
     `canonical:${encodeURIComponent(route.connectionId)}:${encodeURIComponent(route.profile)}:${roomId}`,
   $disbandedGatewayRooms: { get: () => plugin.disbanded }
 }))
-vi.mock('@/plugins/hermes-bots/canonical-groups', () => ({
+vi.mock('@/plugins/bear-bots/canonical-groups', () => ({
   listCanonicalRooms: vi.fn(async (route: unknown) => {
     plugin.routes.push(route)
 
@@ -37,11 +37,11 @@ vi.mock('@/plugins/hermes-bots/canonical-groups', () => ({
 }))
 
 import { hermesApi, setApiRequestConnection, setApiRequestProfile } from '@/api/client'
-import type { CanonicalRoom } from '@/plugins/hermes-bots/canonical-groups'
-import type { GroupChat, GroupMember } from '@/plugins/hermes-bots/types'
+import type { CanonicalRoom } from '@/plugins/bear-bots/canonical-groups'
+import type { GroupChat, GroupMember } from '@/plugins/bear-bots/types'
 import { requestGatewayForAgent } from '@/store/gateway'
 import { makeSessionInfo } from '@/test/session-info'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import {
   agentGroupChats,

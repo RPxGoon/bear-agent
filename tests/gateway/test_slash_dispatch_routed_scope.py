@@ -13,7 +13,7 @@ from gateway.config import GatewayConfig, Platform
 from gateway.platforms.base import MessageEvent, MessageType
 from gateway.run import GatewayRunner, _profile_runtime_scope
 from gateway.session import SessionSource
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from approval import write_approval as wa
 
 
@@ -64,7 +64,7 @@ async def test_idle_dispatch_runs_table_handlers_under_the_routed_runtime(homes)
 @pytest.mark.asyncio
 async def test_busy_dispatch_binds_the_same_runtime_scope(homes):
     launch, routed = homes
-    from hermes_cli.commands import resolve_command
+    from bear_cli.commands import resolve_command
     seen = {}
 
     async def _probe(_event):

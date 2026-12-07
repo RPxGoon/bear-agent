@@ -24,11 +24,11 @@ def test_is_zeroed_state_db_and_quarantine(tmp_path):
 
 
 def test_the_backend_and_the_backup_share_one_zeroed_file_detector():
-    import hermes_cli.backup
+    import bear_cli.backup
     import sqlite_support
 
-    assert dbfile_module.is_zeroed_sqlite_file is hermes_cli.backup.is_zeroed_sqlite_file
-    assert hermes_cli.backup.is_zeroed_sqlite_file is sqlite_support.is_zeroed_sqlite_file
+    assert dbfile_module.is_zeroed_sqlite_file is bear_cli.backup.is_zeroed_sqlite_file
+    assert bear_cli.backup.is_zeroed_sqlite_file is sqlite_support.is_zeroed_sqlite_file
 
 
 @pytest.mark.skipif(not hasattr(__import__("os"), "mkfifo"), reason="POSIX only")
@@ -40,7 +40,7 @@ def test_is_zeroed_never_probes_special_files(tmp_path):
     """
     import os
 
-    from hermes_cli.backup import is_zeroed_sqlite_file
+    from bear_cli.backup import is_zeroed_sqlite_file
 
     fifo = tmp_path / "state.db"
     os.mkfifo(fifo)
@@ -310,7 +310,7 @@ def test_live_connection_0_byte_not_quarantined_in_process(tmp_path, monkeypatch
     """#97580: A live 0-byte connection tracked in this process must not be
     quarantined by is_zeroed_state_db / a store holder open.
     """
-    from hermes_cli.sqlite_safe_read import connect_tracked
+    from bear_cli.sqlite_safe_read import connect_tracked
 
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     db = tmp_path / "state.db"

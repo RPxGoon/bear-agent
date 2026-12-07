@@ -19,7 +19,7 @@ import { $notifications, clearNotifications } from '@/store/notifications'
 import { endReplyPause, markReplyPaused } from '@/store/paused-replies'
 import { reconcilePendingSubmissions } from '@/store/pending-submissions'
 import { $connection, $sessions, setSessionsLoading } from '@/store/session'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import type { QueueEditState } from '../composer-utils'
 import type { ChatBarProps } from '../types'

@@ -97,7 +97,7 @@ esac
 
 if [ -z "$HERMES_HOME" ]; then
     # The data folder is ~/.bear. A pre-rename ~/.hermes moves there once and stays reachable through a
-    # link at its old name (as hermes_constants.migrate_legacy_home does on every launch).
+    # link at its old name (as bear_constants.migrate_legacy_home does on every launch).
     HERMES_HOME="$HOME/.bear"
     if [ ! -e "$HERMES_HOME" ] && [ -d "$HOME/.hermes" ] && [ ! -L "$HOME/.hermes" ]; then
         mv "$HOME/.hermes" "$HERMES_HOME" && ln -s "$HERMES_HOME" "$HOME/.hermes"
@@ -666,7 +666,7 @@ stage_prerequisites() {
 }
 
 # The update channel this install chose (config.yaml update.installs.<id>.channel,
-# id = sha16 of the canonical install path, as hermes_cli.update_channel keys it).
+# id = sha16 of the canonical install path, as bear_cli.update_channel keys it).
 # Pre-Python reader of the block YAML Bear writes; anything it cannot read prints
 # nothing, which keeps the plain branch behaviour.
 chosen_channel() {
@@ -695,7 +695,7 @@ chosen_channel() {
 }
 
 # Forks and mirrors publish no official releases; they keep following their branch, as
-# hermes_cli.update_channel.default_channel decides.
+# bear_cli.update_channel.default_channel decides.
 is_official_repo() {
     printf '%s' "$1" | tr '[:upper:]' '[:lower:]' \
         | grep -Eq '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)nousresearch/hermes-agent(\.git)?/?$'
@@ -721,7 +721,7 @@ latest_stable_release() {
     fi
     if valid_stable_tag "$tag"; then printf '%s' "$tag"; fi
 }
-# Same shape as hermes_cli.update_channel.STABLE_TAG_RE.
+# Same shape as bear_cli.update_channel.STABLE_TAG_RE.
 valid_stable_tag() {
     printf '%s' "$1" | grep -Eq '^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
 }
@@ -791,7 +791,7 @@ stage_repository() {
         fi
         # No recorded choice: an official checkout tracks stable, as `bear update` does.
         if [ -z "$channel" ]; then
-            # The configured URL, as hermes_cli.update_channel reads it (`remote get-url`
+            # The configured URL, as bear_cli.update_channel reads it (`remote get-url`
             # applies insteadOf rewrites).
             origin="$(git -C "$INSTALL_DIR" config --get remote.origin.url 2>/dev/null)" || origin=""
             release="$(stable_target "$origin")"
@@ -1052,7 +1052,7 @@ bootstrap_python() {
     ensure_uv
     local _py
     # Read packages.python.version by following object names and braces, not
-    # indentation — same pre-Python reader contract as setup-hermes.sh's pin().
+    # indentation — same pre-Python reader contract as setup-bear.sh's pin().
     _py="$(awk -F '"' '
         /^[[:space:]]*("[^"]+"[[:space:]]*:[[:space:]]*)?\{/ { path[++depth] = $2; next }
         /^[[:space:]]*\}[[:space:]]*,?[[:space:]]*$/ { delete path[depth--]; next }
@@ -1173,7 +1173,7 @@ stage_products() {
         args+=(--desktop)
     fi
     (cd "$INSTALL_DIR" && run_logged "Building the hermes command and apps" \
-        "$boot_py" -I -B -X utf8 hermes_cli/source_completion.py "${args[@]}") \
+        "$boot_py" -I -B -X utf8 bear_cli/source_completion.py "${args[@]}") \
         || fail "app products or command publication failed" products_build_failed
     wire_shell_path
     log_success "app products and hermes command ready"

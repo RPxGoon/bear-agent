@@ -1,6 +1,6 @@
 import type { Translations } from '@/i18n'
 import { getRuntimeI18nLocale } from '@/i18n/runtime'
-import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
+import { servedByHermesCloud } from '@/lib/bear-cloud-host'
 import { hostHas } from '@/lib/host-capabilities'
 import { isBrowserHostedDesktop } from '@/lib/platform'
 import { NATIVE_NOTIFICATION_KINDS } from '@/store/native-notifications'

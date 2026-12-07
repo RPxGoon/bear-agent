@@ -22,7 +22,7 @@ from datetime import datetime, timezone, UTC
 from typing import Any, Dict, List, Optional, Union
 
 from agent.redact import redact_derived_text
-from hermes_time import safe_strftime
+from bear_time import safe_strftime
 from persistence import MessageId, RowVisibility
 from persistence.conversation.messages import MessageRecord, MessageStorageState, TranscriptRead, TranscriptRow, TranscriptView
 from persistence.conversation.search import SearchHit, SearchSort
@@ -387,7 +387,7 @@ def _session_link(session_id: str, profile: str | None = None) -> str:
     emits, so it renders as a titled link. The profile segment is omitted when it
     can't be named confidently (a bare id still resolves, just not across profiles)."""
     def _active():
-        from hermes_cli.profiles import get_active_profile_name
+        from bear_cli.profiles import get_active_profile_name
         resolved = get_active_profile_name()
         return "" if resolved == "custom" else resolved
     name = (profile or "").strip() or _quiet(_active, "", "get_active_profile_name failed for session link")
@@ -747,8 +747,8 @@ def _cross_profile_reads_confined() -> bool:
     launch profile's home.
     """
     from agent.secret_scope import serves_routed_profile
-    from hermes_cli.profiles import get_profile_dir
-    from hermes_constants import get_hermes_home, hermes_home_key
+    from bear_cli.profiles import get_profile_dir
+    from bear_constants import get_hermes_home, hermes_home_key
     from approval.context import is_local_interactive_session
     if not serves_routed_profile() or is_local_interactive_session():
         return False
@@ -759,8 +759,8 @@ def _resolve_profile_db(profile: str, handles: ExitStack):
     """Another profile's store opened read-only (safe on a live DB) and closed with *handles*; None = current."""
     if profile is None or not str(profile).strip():
         return None
-    from hermes_cli import profiles as profiles_mod
-    from hermes_constants import get_hermes_home, hermes_home_key
+    from bear_cli import profiles as profiles_mod
+    from bear_constants import get_hermes_home, hermes_home_key
     from persistence_assembly import open_persistence_reader
     canon = profiles_mod.normalize_profile_name(profile)
     profiles_mod.validate_profile_name(canon)
@@ -986,7 +986,7 @@ def session_search(query: str = "", role_filter: str | None = None, limit: int |
                    persistence=None) -> str:
     """Run session search through the ``persistence`` handle, or a reader over ``db``'s file without one, closing
     stores opened here. Positional order is frozen for old callers; new parameters are appended after ``detail``."""
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     from storage_user_copy import format_session_db_unavailable
     from persistence_assembly import open_persistence_reader
     # A raw `@session:<profile>/<id>` link as session_id: ids never contain "/", so

@@ -74,9 +74,9 @@ class TestSessionIsolationKeying:
         _disable_isolation(monkeypatch)
         # The default profile's home stays on the shared "default" key (a named-profile
         # home would take the profile path, so run from a real default root).
-        import hermes_constants
+        import bear_constants
 
-        root = hermes_constants._get_platform_default_hermes_home()  # conftest's per-test native root
+        root = bear_constants._get_platform_default_hermes_home()  # conftest's per-test native root
         root.mkdir(parents=True, exist_ok=True)
         monkeypatch.setenv("HERMES_HOME", str(root))
         assert terminal_tool._resolve_container_task_id("tui:sess-1") == "default"
@@ -145,7 +145,7 @@ class TestRoutedScopeQualification:
 
     def test_colliding_session_id_is_isolated_per_routed_profile(self, monkeypatch, tmp_path):
         from agent import secret_scope
-        from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+        from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
         _enable_isolation(monkeypatch)
         raw = "api-9a5f7809eec0aac1"

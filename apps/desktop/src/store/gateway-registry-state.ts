@@ -1,6 +1,6 @@
 import { atom } from 'nanostores'
 
-import type { HermesGateway } from '@/hermes'
+import type { HermesGateway } from '@/bear'
 import { initialGatewayProfile } from '@/lib/platform'
 import type { RegistryConfig } from '@/store/gateway-registry-config'
 import type { Secondary } from '@/store/gateway-socket-entry'

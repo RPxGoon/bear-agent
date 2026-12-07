@@ -11,7 +11,7 @@ from collections.abc import Iterator
 
 import pytest
 
-from tests._fixtures.hermes_home import HermesHome
+from tests._fixtures.bear_home import HermesHome
 from tests.fakes.fake_llm_provider import FakeLLMServer
 
 

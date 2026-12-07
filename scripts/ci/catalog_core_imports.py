@@ -6,7 +6,7 @@ not on the published plugin API. A core PR that removes or renames such a module
 plugin on the next release, and nothing in this repository's CI sees it (the plugin's code is not here).
 
 ``catalog_core_imports/*.json`` records, per catalog entry at its pinned sha, every Hermes import the
-plugin makes (``hermes_cli.plugin_validate_private_imports.hermes_import_sites``, the parser
+plugin makes (``bear_cli.plugin_validate_private_imports.hermes_import_sites``, the parser
 ``hermes plugins validate`` uses). Two commands:
 
 ``build [NAME ...]``  fetches the ``.py`` files of each entry at its pin (only the entries whose pin
@@ -19,7 +19,8 @@ plugin makes (``hermes_cli.plugin_validate_private_imports.hermes_import_sites``
                       repository, pin and source line. A warning, never a failure: it tells the author
                       which public interface the plugins need before the break ships.
 
-An import resolves when its module exists in the tree (directly or through ``hermes_agent/compat/moves.py``)
+An import resolves when its module exists in the tree (directly or through ``bear_agent/compat/moves.py``
+and ``renamed_roots.py``)
 and, for ``from module import name``, the module defines ``name`` at top level, has a submodule of that
 name, is a name a module ``__getattr__`` can answer (judged by the strings it, its helpers and its lookup
 tables spell), or comes from a star import or a write through ``globals()``. What a still-present name DOES
@@ -52,9 +53,9 @@ COMMENT_DETAIL_CHARS = 30_000
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from hermes_agent.compat.finder import current_name
-from hermes_agent.compat.paths import moves_from_source
-from hermes_cli.plugin_validate_private_imports import (
+from bear_agent.compat.finder import current_name
+from bear_agent.compat.paths import moves_from_source
+from bear_cli.plugin_validate_private_imports import (
     CoreImports,
     ImportBranch,
     ImportChoice,
@@ -188,7 +189,7 @@ def index_entry(entry, work: Path) -> Row:
 
 
 def build(names: list[str], rebuild_all: bool, jobs: int) -> int:
-    from hermes_cli.plugin_catalog import load_catalog
+    from bear_cli.plugin_catalog import load_catalog
 
     catalog = {e.name: e for e in load_catalog(CATALOG)}
     old = read_index()
@@ -222,8 +223,11 @@ class Tree:
         self.files = frozenset(listed)
         self.dirs = frozenset("/".join(parts[:i]) for p in listed for parts in [p.split("/")[:-1]]
                               for i in range(1, len(parts) + 1))
-        path = "hermes_agent/compat/moves.py"
+        path = "bear_agent/compat/moves.py"
         self.moves = moves_from_source(self.read(path)) if path in self.files else {}
+        renamed = "bear_agent/compat/renamed_roots.py"
+        if renamed in self.files:
+            self.moves = {**moves_from_source(self.read(renamed), "RENAMED_ROOTS"), **self.moves}
 
     def _git(self, *args: str) -> str:
         return subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True, timeout=120,
@@ -472,7 +476,7 @@ def report(found: list[Break], catalog: dict, public_api: frozenset) -> str:
              f"that {len(plugins)} pinned catalog plugin{'s' if len(plugins) != 1 else ''} import. Merging it "
              "breaks them for every user on the next release.", "",
              "**Core names the plugins need** (private: needs a public interface; public API: already published in "
-             "hermes_cli/data/plugin_api.json, so removing it breaks the plugin compat contract):", ""]
+             "bear_cli/data/plugin_api.json, so removing it breaks the plugin compat contract):", ""]
     for target in sorted(by_target, key=lambda t: (-len(by_target[t]), t)):
         public = "public API" if is_public_import(sites[target].module, sites[target].name, public_api) else "private"
         users = sorted(by_target[target])
@@ -485,7 +489,7 @@ def report(found: list[Break], catalog: dict, public_api: frozenset) -> str:
         "To keep these plugins working, before or with this change:",
         "1. Give each private name above a public interface: a ctx method, a hook, or a plugin_api.json entry "
         "(plugins/AGENTS.md § Boundary lint), then tell each plugin's maintainer to move to it.",
-        "2. Or keep the old name importable: a moved module gets a key in hermes_agent/compat/moves.py, "
+        "2. Or keep the old name importable: a moved module gets a key in bear_agent/compat/moves.py, "
         "a moved name stays where it was.",
         "",
         "This is a warning: it does not block the merge.",
@@ -519,7 +523,7 @@ def _publish_warning(text: str, found: list[Break]) -> None:
 
 def _public_api(tree: Tree) -> frozenset:
     """``plugin_api.json``'s entries as ``tree`` has them (empty when it has none)."""
-    path = "hermes_cli/data/plugin_api.json"
+    path = "bear_cli/data/plugin_api.json"
     if path not in tree.files:
         return frozenset()
     return frozenset(entry for group in json.loads(tree.read(path))["groups"] for entry in group["entries"])
@@ -527,7 +531,7 @@ def _public_api(tree: Tree) -> frozenset:
 
 def check(base_rev: str, head_rev: str) -> int:
     """Always 0: a break is reported as a warning, never a failure."""
-    from hermes_cli.plugin_catalog import load_catalog
+    from bear_cli.plugin_catalog import load_catalog
 
     index = read_index()
     base = Tree(ROOT, base_rev)

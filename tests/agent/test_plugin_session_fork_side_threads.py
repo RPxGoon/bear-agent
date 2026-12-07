@@ -12,11 +12,11 @@ import json
 import os
 from pathlib import Path
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 
 from agent import side_question_lease
 from agent.side_question_lease import issue_side_question_token
-from hermes_cli.plugin_command_dispatch import invoke_plugin_command
+from bear_cli.plugin_command_dispatch import invoke_plugin_command
 from tests.agent import test_plugin_session_fork as _base
 from tests.agent.test_plugin_session_fork import PLUGIN, _agent, _ctx, _settled, _tool
 
@@ -145,7 +145,7 @@ def test_a_fork_queued_before_its_plugin_unloads_starts_without_the_core_tool_gr
     """The fork's dispatch guard is bound to the plugin load that asked: once it is unloaded the
     operator's ``fork_tools`` grant (still in config.yaml) no longer reaches the queued fork."""
     from agent import review_idle_queue
-    from hermes_cli.plugins import get_pre_tool_call_directive
+    from bear_cli.plugins import get_pre_tool_call_directive
 
     queued: list = []
     monkeypatch.setattr(review_idle_queue, "review_targets_managed_local", lambda agent, cfg: True)
@@ -166,7 +166,7 @@ def test_a_fork_queued_before_its_plugin_unloads_starts_without_the_core_tool_gr
 def test_the_core_tool_grant_resolves_names_in_the_plugins_own_profile(forks, consented, tmp_path):
     """Asked from a thread bound to another profile, ``fork_tools: [terminal]`` is checked against
     THIS profile's tools, where a plugin overrides ``terminal``: the grant names no core tool."""
-    from hermes_constants import hermes_home_key, reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import hermes_home_key, reset_hermes_home_override, set_hermes_home_override
     from tools.registry import registry
 
     own_scope = hermes_home_key()

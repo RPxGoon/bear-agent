@@ -25,7 +25,7 @@ _STATE_DB_GUARD_BYPASS_ENV = "HERMES_STATE_DB_GUARD_BYPASS"
 
 def _real_platform_state_root() -> Optional[Path]:
     """The REAL platform-default Bear root. Avoids ``Path.home()`` /
-    ``hermes_constants`` (tests monkeypatch Path.home to a tempdir); ``expanduser``
+    ``bear_constants`` (tests monkeypatch Path.home to a tempdir); ``expanduser``
     reads HOME/passwd, which the conftest never rewrites."""
     try:
         home = Path(os.path.expanduser("~"))
@@ -34,7 +34,7 @@ def _real_platform_state_root() -> Optional[Path]:
             parent, names = (Path(base) if base else home / "AppData" / "Local"), ("bear", "hermes")
         else:
             parent, names = home, (".bear", ".hermes")
-        # The pre-rename folder until it has been moved (``hermes_constants.migrate_legacy_home``).
+        # The pre-rename folder until it has been moved (``bear_constants.migrate_legacy_home``).
         root = parent / names[0]
         if not root.exists() and (parent / names[1]).is_dir():
             root = parent / names[1]
@@ -144,7 +144,7 @@ def _is_production_state_db(resolved: Path, root: Path) -> bool:
 # teardown in tests/conftest.py (_close_leaked_session_dbs) can close whatever
 # a test forgot to close. Dozens of tests open a store directly and never
 # close it; each instance holds a writer connection plus pooled readers, and a
-# single-process run over tests/hermes_cli/ accumulated 16-25 GB RSS (OOM
+# single-process run over tests/bear_cli/ accumulated 16-25 GB RSS (OOM
 # incident 20260816). The per-file runner masks this in CI; the registry fixes
 # the class at the source instead of patching ~40 test files.
 #

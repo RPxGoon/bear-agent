@@ -4,8 +4,8 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { $routineSelection } from '@/app/routines/routines-store'
-import type * as HermesApi from '@/hermes'
-import type { CronJob } from '@/hermes'
+import type * as HermesApi from '@/bear'
+import type { CronJob } from '@/bear'
 import { $artifactRegistry, upsertArtifact } from '@/store/artifacts'
 import { $clarifyRequests } from '@/store/clarify'
 import { beginCronJobsRequest, commitCronJobsRequest, invalidateCronJobsRequests } from '@/store/cron'
@@ -23,7 +23,7 @@ import {
   setSelectedStoredSessionId,
   setSessions
 } from '@/store/session'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import { OverviewPane } from './overview-pane'
 
@@ -34,7 +34,7 @@ const api = vi.hoisted(() => ({
   resumeCronJob: vi.fn()
 }))
 
-vi.mock('@/hermes', async importOriginal => ({ ...(await importOriginal<typeof HermesApi>()), ...api }))
+vi.mock('@/bear', async importOriginal => ({ ...(await importOriginal<typeof HermesApi>()), ...api }))
 
 const row = (id: string, title: string) =>
   ({ id, title, profile: 'default', last_active: 50, message_count: 3, started_at: 1 }) as SessionInfo

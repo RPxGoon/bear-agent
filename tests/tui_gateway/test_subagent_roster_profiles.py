@@ -91,7 +91,7 @@ def test_child_task_labels_never_cross_profiles_even_with_colliding_session_ids(
     from agent.subagents.child_run import _register_child
     from gateway.runtime_bootstrap import _PURPOSE_CAPABILITIES
     from gateway.session_controls import AuthorityConnection
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     from persistence_assembly import open_persistence, profile_scope, store_home_key
     from tests.fixtures.storage_seed import seed_session
     from tui_gateway import server

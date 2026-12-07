@@ -1,7 +1,7 @@
 import type { ProfileScope } from '@/api/client'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { PathText } from '@/components/ui/path-text'
-import { deleteProfile } from '@/hermes'
+import { deleteProfile } from '@/bear'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { activeGatewayConnectionId, retireLocalProfileGateways } from '@/store/gateway'

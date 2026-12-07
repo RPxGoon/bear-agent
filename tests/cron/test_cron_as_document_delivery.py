@@ -14,7 +14,7 @@ import pytest
 from cron.scheduler import _deliver_result
 from cron.scheduler_delivery_media import _send_media_via_adapter
 from gateway.config import Platform, PlatformConfig
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 
 
 class _Result:
@@ -97,7 +97,7 @@ def test_standalone_lane_passes_force_document(monkeypatch):
         return {"success": True, "platform": "telegram", "chat_id": chat_id, "message_id": 9}
 
     import gateway.platform_registry as reg_mod
-    import hermes_cli.plugins as hp
+    import bear_cli.plugins as hp
 
     if reg_mod.platform_registry.get("telegram") is None:
         hp.discover_plugins()

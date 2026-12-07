@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HermesReadDirResult } from '@/global'
-import type * as HermesModule from '@/hermes'
+import type * as HermesModule from '@/bear'
 import { $previewScriptGrants, grantPreviewScript } from '@/store/plugin-preview-grants'
 
 import { emitGatewayEvent } from './events'
@@ -19,7 +19,7 @@ import {
 // remote mode. The disk scanner must NOT derive the plugin root from it (#66899).
 const getStatus = vi.fn(async () => ({ hermes_home: '/remote/box/.hermes' }))
 
-vi.mock('@/hermes', async importActual => ({
+vi.mock('@/bear', async importActual => ({
   ...(await importActual<typeof HermesModule>()),
   getStatus: () => getStatus()
 }))
@@ -522,7 +522,7 @@ describe('bundled-shadowed disk copies', () => {
       const id = await loadRuntimePlugin(
         'export default { id: "hermes-bots", name: "Bot Mode", register() {} }',
         'hermes-bots',
-        { file: '/local/.hermes/desktop-plugins/hermes-bots/plugin.js' }
+        { file: '/local/.hermes/desktop-plugins/bear-bots/plugin.js' }
       )
 
       // Skipped — the bundled copy stays the only live registration...
@@ -534,7 +534,7 @@ describe('bundled-shadowed disk copies', () => {
       expect($pluginRecords.get()['hermes-bots:disk-shadowed']).toMatchObject({
         kind: 'disk',
         status: 'disabled',
-        file: '/local/.hermes/desktop-plugins/hermes-bots/plugin.js'
+        file: '/local/.hermes/desktop-plugins/bear-bots/plugin.js'
       })
     } finally {
       createObjectURL.mockRestore()

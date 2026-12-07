@@ -16,8 +16,8 @@ from agent.image_gen_provider import DEFAULT_ASPECT_RATIO, resolve_aspect_ratio,
 from plugins.image_gen._common import (
     StaticImageGenProvider, catalog_rows, collect_source_images, error_factory,
     load_image_gen_config, materialize_image, post_json)
-from hermes_cli.auth_xai import resolve_xai_http_credentials
-from hermes_cli.version_info import hermes_user_agent
+from bear_cli.auth_xai import resolve_xai_http_credentials
+from bear_cli.version_info import hermes_user_agent
 from .storage import (
     build_xai_storage_options, maybe_mark_xai_storage_notice_seen, read_xai_imagine_storage_config,
     xai_storage_notice_text)
@@ -95,7 +95,7 @@ def _fetch_live_models(creds: Optional[dict[str, Any]] = None) -> dict[str, dict
 def _live_models() -> dict[str, dict[str, Any]]:
     """Cached live catalog (``{}`` when unreachable)."""
     global _LIVE_CACHE
-    from hermes_constants import get_hermes_home_override
+    from bear_constants import get_hermes_home_override
 
     if get_hermes_home_override() is None:
         if _LIVE_CACHE is not None and time.monotonic() - _LIVE_CACHE[1] < _LIVE_CACHE_TTL:

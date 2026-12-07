@@ -40,7 +40,7 @@ from pathlib import Path
 
 import pytest
 
-from hermes_constants import (
+from bear_constants import (
     reset_hermes_home_override,
     set_hermes_home_override,
 )
@@ -169,7 +169,7 @@ def _exercise_session_db(tripwire: ProfileTripwire) -> None:
 
 def _exercise_config_save(tripwire: ProfileTripwire) -> None:
     """save_config()/load_config() while a profile is active (#92662, #89190)."""
-    from hermes_cli.config import load_config, save_config
+    from bear_cli.config import load_config, save_config
 
     cfg = load_config()
     cfg["model"] = "testprof-model"  # bare-string alias form is canonical

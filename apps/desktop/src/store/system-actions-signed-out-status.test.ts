@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type * as HermesApi from '@/hermes'
+import type * as HermesApi from '@/bear'
 
 const getStatus = vi.fn()
 const hermesApi = vi.fn()
 const confirm = vi.fn()
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   getStatus: () => getStatus(),
   hermesApi: (request: unknown) => hermesApi(request)

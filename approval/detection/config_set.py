@@ -1,7 +1,7 @@
 """`bear config set|unset` approval-policy invocation pattern for :mod:`approval.detection.patterns`."""
 
 # Top-level `bear` flags that consume a SEPARATE word (`--profile work`): the value-taking subset
-# of `hermes_cli._parser.top_level_value_flag_sets`, so `bear --profile work config set ...` does
+# of `bear_cli._parser.top_level_value_flag_sets`, so `bear --profile work config set ...` does
 # not read "work" as the subcommand. Any other flag is a bare token (`--json`, `--flag=value`).
 _HERMES_TOP_LEVEL_VALUE_FLAGS = (
     r'(?:--profile|-p|--config|--model|-m|--provider|--reasoning|--toolsets|-t'
@@ -19,11 +19,11 @@ _SHELL_WORD = r'''(?:[^\s'"]++|'[^']*+'|"[^"]*+")*+'''
 # nested `(?:\s+...)*` backtracked exponentially on long flag runs (0.34s at 30 flags).
 _HERMES_CONFIG_SET_APPROVAL_POLICY = (
     # The program: the `bear` launcher or the `hermes` binary it wraps (or the macOS `ai.hermes`), or the module form
-    # `python -m hermes_cli.main` that the updater and the cron lifecycle guard invoke.
+    # `python -m bear_cli.main` that the updater and the cron lifecycle guard invoke.
     # Optional leading `VAR=value` assignments (`HERMES_HOME=... bear config set ...`).
     r'(?>(?:\w++=' + _SHELL_WORD + r'[ \t]+)*)'
     r'(?:(?:(?:[a-z]:)?[^\s:]*?/)?(?:(?:ai\.)?hermes|bear)(?:\.exe|\.cmd)?\b'
-    r'|(?:(?:[a-z]:)?[^\s:]*?/)?python[0-9.]*(?:\.exe)?\b[ \t]+(?:-[^\s]+[ \t]+)*?-m[ \t]*hermes_cli\.main\b)'
+    r'|(?:(?:[a-z]:)?[^\s:]*?/)?python[0-9.]*(?:\.exe)?\b[ \t]+(?:-[^\s]+[ \t]+)*?-m[ \t]*bear_cli\.main\b)'
     r'(?>(?:[ \t]+(?:' + _HERMES_TOP_LEVEL_VALUE_FLAGS + r'[ \t]+[^\s]++'
     r'|--?[\w-]++(?:=[^\s]++)?))*)'  # global options before the subcommand
     r'[ \t]+config(?>(?:[ \t]+' + _HERMES_PROFILE_OPTION + r')*)'  # `-p` also parses after a subcommand

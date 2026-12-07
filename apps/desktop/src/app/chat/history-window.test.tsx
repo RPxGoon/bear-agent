@@ -8,7 +8,7 @@ import { type TranscriptWindowValue, useTranscriptWindow } from '@/components/as
 import type { ChatMessage } from '@/lib/chat-messages'
 import { coalesceToolOnlyAssistants, createToolMergeCache } from '@/lib/chat-runtime'
 import { $transcriptTailBySessionId } from '@/store/transcript-tail'
-import type { SessionMessage } from '@/types/hermes'
+import type { SessionMessage } from '@/types/bear'
 
 import { PRIMARY_SESSION_VIEW, SessionViewProvider } from './session-view'
 

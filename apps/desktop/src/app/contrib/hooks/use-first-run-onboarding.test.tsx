@@ -65,7 +65,7 @@ function makeConnection(mode: 'local' | 'remote', connectionId?: string, profile
   }
 }
 
-vi.mock('@/hermes', async importOriginal => {
+vi.mock('@/bear', async importOriginal => {
   const actual = await importOriginal<Record<string, unknown>>()
 
   return {

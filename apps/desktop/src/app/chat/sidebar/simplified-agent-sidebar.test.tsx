@@ -14,11 +14,11 @@ import { $treeDragging, SESSION_TILE_DRAG } from '@/components/pane-shell/tree/s
 import { SidebarProvider } from '@/components/ui/sidebar'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import { $pluginRecords } from '@/contrib/plugins-store'
-import { $openBotChat, $pendingBotOpen } from '@/plugins/hermes-bots/bot-state'
-import { $botMeta, $lastRoster } from '@/plugins/hermes-bots/data'
-import { $groupChats } from '@/plugins/hermes-bots/group-chat'
-import { botsText } from '@/plugins/hermes-bots/i18n'
-import { openRosterBot } from '@/plugins/hermes-bots/roster-actions'
+import { $openBotChat, $pendingBotOpen } from '@/plugins/bear-bots/bot-state'
+import { $botMeta, $lastRoster } from '@/plugins/bear-bots/data'
+import { $groupChats } from '@/plugins/bear-bots/group-chat'
+import { botsText } from '@/plugins/bear-bots/i18n'
+import { openRosterBot } from '@/plugins/bear-bots/roster-actions'
 import {
   $hiddenSidebarAgents,
   $hiddenSidebarAgentsExpanded,
@@ -77,11 +77,11 @@ import { PortalSidebar } from './portal/portal-sidebar'
 import { $sessionListPinDragging } from './reorderable-list'
 import { $simplifiedPinnedRows } from './use-simplified-pin-writes'
 
-vi.mock('@/plugins/hermes-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
-vi.mock('@/plugins/hermes-bots/create-dialog', () => ({ CreateGroupChatDialog: () => <div role="dialog" /> }))
+vi.mock('@/plugins/bear-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
+vi.mock('@/plugins/bear-bots/create-dialog', () => ({ CreateGroupChatDialog: () => <div role="dialog" /> }))
 // Bot Mode's copy hook reads the plugin runtime, which this harness never boots: bind it to the
 // bundles directly, as the other Bot Mode component tests do (botsText()).
-vi.mock('@/plugins/hermes-bots/i18n', async original => (await import('@/test/bots-screen-mocks')).botsI18nMock(original))
+vi.mock('@/plugins/bear-bots/i18n', async original => (await import('@/test/bots-screen-mocks')).botsI18nMock(original))
 
 vi.mock('@/store/profile', async importOriginal => ({
   ...(await importOriginal<typeof ProfileModule>()),

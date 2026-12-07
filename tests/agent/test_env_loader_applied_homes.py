@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from hermes_cli import env_loader
-from hermes_constants import hermes_home_key
+from bear_cli import env_loader
+from bear_constants import hermes_home_key
 
 
 @pytest.fixture(autouse=True)

@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { HermesGateway } from '@/hermes'
+import type { HermesGateway } from '@/bear'
 import type * as GatewayStore from '@/store/gateway'
 import { $liveWorkRoster, $liveWorkRosterRoutes } from '@/store/live-work-roster'
 import type * as SessionStore from '@/store/session'

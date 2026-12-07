@@ -24,7 +24,7 @@ from agent.checkpoints.manager import (
 from agent.checkpoints.maintenance import (
     clear_all, clear_legacy, maybe_auto_prune_checkpoints, prune_checkpoints, store_status,
 )
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 
 
 # =========================================================================
@@ -1170,7 +1170,7 @@ class TestPruneCheckpointsOrphanAllowlist:
         the human is "answering" the prompt. Only the previewed orphan may
         be deleted.
         """
-        import hermes_cli.checkpoints as checkpoints_cli
+        import bear_cli.checkpoints as checkpoints_cli
 
         base = get_hermes_home() / "checkpoints"
 
@@ -1207,7 +1207,7 @@ class TestPruneSweepsTmpPackDebris:
 
     def test_sweeps_debris_even_when_no_ref_moved(self, checkpoint_base, tmp_path, monkeypatch):
         import agent.checkpoints.manager as cm
-        monkeypatch.setattr("hermes_cli.gitlock._git_proc_running", lambda: False)
+        monkeypatch.setattr("bear_cli.gitlock._git_proc_running", lambda: False)
         work = tmp_path / "proj"
         work.mkdir()
         (work / "f").write_text("f")

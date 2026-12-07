@@ -5,7 +5,7 @@ import type {
   ToolsetConfig,
   ToolsetInfo,
   ToolsetModelsResponse
-} from '@/types/hermes'
+} from '@/types/bear'
 
 import { capabilityScoped, type ProfileScope } from './client'
 

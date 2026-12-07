@@ -6,7 +6,7 @@ import { isTodoToolName, parseTodos } from '@/lib/todos'
 import { effectiveToolCall } from '@/lib/tool-media-renderers'
 import { isCardToolName } from '@/lib/tool-render-class'
 import type { ToolResultMetadata } from '@/lib/tool-result-metadata'
-import type { SessionMessage, StoredToolCallLabels } from '@/types/hermes'
+import type { SessionMessage, StoredToolCallLabels } from '@/types/bear'
 
 import type { ChatMessage, ChatMessagePart, GatewayEventPayload } from './types'
 

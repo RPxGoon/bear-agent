@@ -15,8 +15,8 @@ import time
 
 import pytest
 
-import hermes_cli.auth as auth_mod
-from hermes_cli.auth import AuthError
+import bear_cli.auth as auth_mod
+from bear_cli.auth import AuthError
 
 
 def _jwt(expires_in: float) -> str:
@@ -69,8 +69,8 @@ def test_a_failed_save_does_not_make_the_sync_replay_the_spent_token(tmp_path, m
     (profile / "auth.json").write_text(json.dumps({"version": 1, "credential_pool": {}}), encoding="utf-8")
     monkeypatch.setenv("HOME", str(tmp_path / "fakehome"))
     monkeypatch.setenv("HERMES_HOME", str(profile))
-    import hermes_constants
-    monkeypatch.setattr(hermes_constants, "_default_hermes_root_memo", None)
+    import bear_constants
+    monkeypatch.setattr(bear_constants, "_default_hermes_root_memo", None)
     monkeypatch.setattr(auth_mod, "_global_auth_store_cache", None)
     posted: list[str] = []
 

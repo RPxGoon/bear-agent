@@ -30,7 +30,7 @@ def plugin_data_dir(name: str) -> Path:
 
     Raises ``FileNotFoundError`` when the active named profile was deleted or renamed (a session
     still bound to it) instead of recreating that profile's home."""
-    from hermes_constants import get_hermes_home, mkdir_under_hermes_home
+    from bear_constants import get_hermes_home, mkdir_under_hermes_home
     return mkdir_under_hermes_home(get_hermes_home() / "plugin-data" / _validate_name(name))
 
 
@@ -39,7 +39,7 @@ def plugin_db(name: str, filename: str = "data.db") -> sqlite3.Connection:
     ``check_same_thread=False`` for the threaded FastAPI/tool env — caller owns transactions."""
     if Path(filename).name != filename or not filename:
         raise ValueError(f"invalid plugin db filename: {filename!r}")
-    from hermes_cli.sqlite_util import open_db
+    from bear_cli.sqlite_util import open_db
 
     # WAL via the shared fallback helper: network filesystems degrade to DELETE and WAL-reset-bug
     # builds never enable it, instead of every plugin DB bypassing those rules with a raw PRAGMA.

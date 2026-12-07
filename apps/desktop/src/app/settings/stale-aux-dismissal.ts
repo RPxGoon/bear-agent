@@ -1,5 +1,5 @@
-import type { ProfileScope, StaleAuxAssignment } from '@/hermes'
-import { getApiRequestProfile, profileScopeKey } from '@/hermes'
+import type { ProfileScope, StaleAuxAssignment } from '@/bear'
+import { getApiRequestProfile, profileScopeKey } from '@/bear'
 import { readKey, writeKey } from '@/lib/storage'
 
 // Acknowledged stale-aux banner. The warning exists to catch a forgotten pin

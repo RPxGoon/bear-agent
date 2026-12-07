@@ -1,6 +1,6 @@
 """Cron calls for plugins: schedule one named job, and read where cron delivers a job's output.
 
-Published as a whole module (``hermes_cli/data/plugin_api.json``), so a dashboard route or a
+Published as a whole module (``bear_cli/data/plugin_api.json``), so a dashboard route or a
 standalone process without a ``ctx`` can use it too. Each function uses the scheduler's own job
 and delivery logic. Guide: plugins/index.md § Schedule a job once and read where cron
 delivers it.
@@ -57,7 +57,7 @@ def _expanded(home: _Optional[str | _Path]) -> _Optional[_Path]:
     the existence check, the profile bind and the cron store all name one directory."""
     if home is None:
         return None
-    from hermes_constants import _expand_hermes_home
+    from bear_constants import _expand_hermes_home
     return _expand_hermes_home(str(home))
 
 

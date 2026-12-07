@@ -53,7 +53,7 @@ def _model_history(store, tip) -> list:
 def _status(authority, ref, live, policy, agent, arg) -> str:
     """``tui_gateway/methods_session.py`` ``session.status`` on main, for the owner's session."""
     from gateway.run import _profile_runtime_scope
-    from hermes_cli.status_report import build_status_fields, egress_status_lines, status_lines
+    from bear_cli.status_report import build_status_fields, egress_status_lines, status_lines
     from tui_gateway import server
     stored = _stored_id(authority, ref)
     row = {}
@@ -67,7 +67,7 @@ def _status(authority, ref, live, policy, agent, arg) -> str:
         tokens=getattr(agent, 'session_total_tokens', 0) if agent is not None else None,
         agent_running=running, home=authority.profile_id)
     if fields['provider'] == 'custom':  # the adapter's billing class: show the entry the session runs on
-        from hermes_cli.runtime_provider_custom import session_provider_identity
+        from bear_cli.runtime_provider_custom import session_provider_identity
         with _profile_runtime_scope(Path(authority.profile_id)):
             fields['provider'] = session_provider_identity('custom', getattr(agent, 'requested_provider', None),
                 getattr(agent, 'base_url', None) or policy.base_url, fields['model'])
@@ -258,7 +258,7 @@ def _idle_lookup(config: dict, model, row=None) -> int:
     from agent.model_metadata import get_model_context_length
     from agent.model_metadata_http import offline
     from gateway.session_mutation_compress import _configured_context_length
-    from hermes_cli.config import get_compatible_custom_providers
+    from bear_cli.config import get_compatible_custom_providers
     model = str(model or '')
     if not model:
         return 0
@@ -292,9 +292,9 @@ def _provider_url(provider: str, config: dict) -> str:
     """The endpoint *provider* routes to, from config and the provider tables (no credential read): a
     session switched to a named endpoint persists only the provider name. OpenRouter is the one built-in
     the registry leaves out."""
-    from hermes_cli.auth import PROVIDER_REGISTRY
-    from hermes_cli.runtime_provider_custom import _entry_url, _get_named_custom_provider
-    from hermes_constants import OPENROUTER_BASE_URL
+    from bear_cli.auth import PROVIDER_REGISTRY
+    from bear_cli.runtime_provider_custom import _entry_url, _get_named_custom_provider
+    from bear_constants import OPENROUTER_BASE_URL
     if not provider:
         return ''
     entry = _get_named_custom_provider(provider, config=config, resolve_credentials=False)

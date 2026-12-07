@@ -10,7 +10,7 @@ import type {
   SessionMessageResponse,
   SessionMessagesResponse,
   SessionSearchResponse
-} from '@/types/hermes'
+} from '@/types/bear'
 
 import {
   createSessionMutationClient,

@@ -9,7 +9,7 @@ import { rehydrateLiveSessionStatuses } from '@/app/contrib/hooks/use-background
 import { useMessageStream } from '@/app/session/hooks/use-message-stream'
 import { useSessionStateCache } from '@/app/session/hooks/use-session-state-cache'
 import { PendingApprovalStack } from '@/components/assistant-ui/tool/approval'
-import type { HermesGateway } from '@/hermes'
+import type { HermesGateway } from '@/bear'
 import { $gateway } from '@/store/gateway'
 import { respondToApprovalAction } from '@/store/native-notifications'
 import { $profileDotStateByScope, profileDotSummaryFor } from '@/store/profile-dot-state'
@@ -25,7 +25,7 @@ import {
   recordSessionEventScope
 } from '@/store/session-states'
 import { stubMenuDomApis, stubResizeObserver } from '@/test/jsdom'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 // A folder or site card outlives the turn that raised it. The chat it belongs to is marked as
 // waiting for an answer for as long as the card is parked, and no longer: in the sidebar, on the

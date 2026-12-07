@@ -238,7 +238,7 @@ def _reply_row_committed(captured) -> bool:
 def full_disk_notice(authority, captured):
     """What the full disk cost this reply. Only the settlement write is known to have failed: the
     agent's own flush may already have committed the reply's transcript row."""
-    from hermes_constants import display_hermes_home
+    from bear_constants import display_hermes_home
     home = display_hermes_home(authority_persistence(authority).scope.profile_dir)
     if _reply_row_committed(captured):
         return (f'The disk holding {home} is full, so Bear could not record how this turn ended. '

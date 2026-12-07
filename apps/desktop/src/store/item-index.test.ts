@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ITEM_INDEX_VERSION } from '@/app/artifacts/item-index-snapshot'
 import type { HermesConnection } from '@/global'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import {
   $itemIndex,
@@ -21,8 +21,8 @@ import { $removedSessionIds } from './session-removal'
 const listAllProfileSessions = vi.fn()
 const getSessionMessages = vi.fn()
 
-vi.mock('@/hermes', async () => ({
-  ...(await vi.importActual('@/hermes')),
+vi.mock('@/bear', async () => ({
+  ...(await vi.importActual('@/bear')),
   listAllProfileSessions: (...args: unknown[]) => listAllProfileSessions(...args),
   getSessionMessages: (...args: unknown[]) => getSessionMessages(...args)
 }))

@@ -1,4 +1,4 @@
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import type { AgentChatOrder } from '@/store/agent-sidebar-preferences'
 import { sessionPinId } from '@/store/session'
 

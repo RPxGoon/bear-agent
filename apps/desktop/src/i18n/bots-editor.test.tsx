@@ -6,11 +6,11 @@ import { afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { I18nProvider, useI18n } from '@/i18n'
 import type { I18nContextValue } from '@/i18n'
 import { registerPluginLocales } from '@/i18n/plugin-i18n'
-import { $imagenAvailable } from '@/plugins/hermes-bots/avatar-image'
-import { CreateAgentDialog } from '@/plugins/hermes-bots/create-dialog'
-import { EditProfileDialog } from '@/plugins/hermes-bots/edit-profile-dialog'
-import { BOTS_LOCALES } from '@/plugins/hermes-bots/i18n'
-import { translateBotsIn } from '@/plugins/hermes-bots/i18n-test-helper'
+import { $imagenAvailable } from '@/plugins/bear-bots/avatar-image'
+import { CreateAgentDialog } from '@/plugins/bear-bots/create-dialog'
+import { EditProfileDialog } from '@/plugins/bear-bots/edit-profile-dialog'
+import { BOTS_LOCALES } from '@/plugins/bear-bots/i18n'
+import { translateBotsIn } from '@/plugins/bear-bots/i18n-test-helper'
 
 const mocks = vi.hoisted(() => ({
   request: vi.fn(async (_method: string) => ({ skills: [], toolsets: [], mcp_servers: [] })),

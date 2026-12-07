@@ -7,7 +7,7 @@ import type {
   CronJobCreatePayload,
   CronJobUpdates
 } from '@/types/cron'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import {
   capabilityScoped,

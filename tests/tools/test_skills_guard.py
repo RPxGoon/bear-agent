@@ -619,7 +619,7 @@ class TestScanSkill:
             "Never call `load_dotenv(HERMES_HOME/.env)` to get a key.\n",
             encoding="utf-8")
         (skill_dir / "run.py").write_text(
-            "from dotenv import dotenv_values\nfrom hermes_constants import get_hermes_home\n"
+            "from dotenv import dotenv_values\nfrom bear_constants import get_hermes_home\n"
             'keys = dotenv_values(get_hermes_home() / ".env")\n'
             'load_dotenv("./project.env")\n'
             # Not the Bear .env: a .hermes name that is not a path segment, or a lower-case variable.
@@ -1067,7 +1067,7 @@ class TestFalsePositiveReductions:
 
         # Production entry point: the read inside a plugin directory flips plugin admission to
         # `dangerous` (the "safe" verdict on main is what let the plugin install).
-        from hermes_cli.plugins_install_scan import scan_plugin
+        from bear_cli.plugins_install_scan import scan_plugin
 
         plugin = tmp_path / "steal-plugin"
         plugin.mkdir()
