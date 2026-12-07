@@ -63,7 +63,7 @@ EXCLUDED: tuple[tuple[str, str, str], ...] = (
      PERSISTED),
     ("bear_cli/container_boot.py", 'if any("main-wrapper.sh" in part for part in argv):', IDENTITY),
     ("bear_cli/dashboard_procs.py", "def _dashboard_subcommand_index(", IDENTITY),
-    ("bear_cli/data_cleanup.py", 'if (canonical / "bear_cli" / "__init__.py").is_file():', SHIPPED),
+    ("bear_cli/data_cleanup.py", 'if any((canonical / package / "__init__.py").is_file() for package in ("bear_cli", "hermes_cli")):', SHIPPED),
     ("bear_cli/gateway.py", 'if (parent.name() or "").lower() == "services.exe":', IDENTITY),
     ("bear_cli/gateway.py", "_LEGACY_UNIT_EXECSTART_MARKERS: tuple[str, ...] = (", IDENTITY),
     ("bear_cli/gateway.py", 'cleanup = installation_command(project_root, module="gateway.cgroup_cleanup",', PERSISTED),
@@ -76,8 +76,8 @@ EXCLUDED: tuple[tuple[str, str, str], ...] = (
     ("bear_cli/main_desktop.py", "return release_dir in Path(proc.exe()).resolve().parents", IDENTITY),
     ("bear_cli/main_desktop.py", 'exe = proc.info.get("exe") or ""', IDENTITY),
     ("bear_cli/source_completion.py", 'if not (root / "bear_cli/source_completion.py").is_file():', SHIPPED),
-    ("bear_cli/update_cmd_windows.py", '"bear_cli.main" in cmdline_low and (root_prefix in cmdline_low or _cwd_prefix(proc).startswith(root_prefix))', IDENTITY),
-    ("bear_cli/update_cmd_windows.py", 'return "bear_cli.main" in (cmdline or "").lower() and _hermes_holder_subcommand(cmdline) in _BACKEND_PURPOSES', IDENTITY),
+    ("bear_cli/update_cmd_windows.py", '_CLI_MAIN_MODULES = ("bear_cli.main", "hermes_cli.main")', IDENTITY),
+    ("bear_cli/update_cmd_windows.py", '_CLI_MAIN_SCRIPTS = ("bear_cli/main.py", "hermes_cli/main.py")', IDENTITY),
     ("bear_cli/update_completion.py", 'str(root / "bear_cli/update_completion.py"),', SHIPPED),
     ("bear_cli/update_handoff.py", 'return [str(post_swap_python()), "-m", "bear_cli.main", "update", *argv_tail,', SHIPPED),
     ("bear_cli/update_owning_install.py", 'owner = venv.parent if (venv.parent / "bear_cli" / "main.py").is_file() else _pm_environment_owner(venv)', SHIPPED),
@@ -103,17 +103,17 @@ EXCLUDED: tuple[tuple[str, str, str], ...] = (
 
 BY_HAND: tuple[tuple[str, str], ...] = (
     ("cron/lifecycle_guard.py", 'r"|(?:\\b(?:p?kill|taskkill|stop-process)\\b[^\\n]*\\bhermes\\b[^\\n]*\\bgateway)"'),
-    ("cron/lifecycle_guard.py", '_GATEWAY_CMDLINE_TOKEN_RE = re.compile(r"(?i)bear_cli|\\bhermes\\b[^\\n]*\\bgateway\\b|\\bgateway\\b[^\\n]*\\bhermes\\b")'),
+    ("cron/lifecycle_guard.py", '_GATEWAY_CMDLINE_TOKEN_RE = re.compile('),
     ("gateway/status.py", "def _gateway_command_subcommand("),
     ("gateway/status.py", 'entry = sys.modules.get("bear_cli.main")'),
-    ("gateway/status_inline_source.py", 'r"\\s*from\\s+(?P<target>bear_cli\\.main)\\s+import\\s+main\\s*;\\s*sys\\.exit\\(\\s*main\\(\\)\\s*\\)")),'),
+    ("gateway/status_inline_source.py", 'r"\\s*from\\s+(?P<target>(?:bear|hermes)_cli\\.main)\\s+import\\s+main\\s*;\\s*sys\\.exit\\(\\s*main\\(\\)\\s*\\)")),'),
     ("bear_cli/gateway_runtime_service_identity.py", "module = next((name for name in ("),
     ("bear_cli/profiles.py", "_HERMES_ARGV_MARKERS = ("),
     ("bear_cli/update_cmd_windows.py", "def _is_entry("),
     ("bear_cli/update_receipt.py", 'if (parent / "bear_cli" / "main.py").is_file():'),
-    ("bear_cli/windows_ssh_runtime.py", 'launches_module = logical_argv[1:3] == ["-m", "bear_cli.main"]'),
+    ("bear_cli/windows_ssh_runtime.py", 'launches_module = logical_argv[1:3] in (["-m", "bear_cli.main"], ["-m", "hermes_cli.main"])'),
     ("persistence/sqlite/_state/holders.py", "_HERMES_PYTHON_MODULES = frozenset({"),
-    ("tools/skill_lock.py", 'if verb == "hermes" or (verb.startswith("python") and "bear_cli.main" in args):'),
+    ("tools/skill_lock.py", 'if verb in ("bear", "hermes") or (verb.startswith("python") and ("bear_cli.main" in args or "hermes_cli.main" in args)):'),
 )
 
 

@@ -288,7 +288,7 @@ class _Scope:
 
 
 def _check_unlock(verb: str, args: list[str], scope: _Scope) -> str | None:
-    if verb in ("bear", "hermes") or (verb.startswith("python") and "bear_cli.main" in args):
+    if verb in ("bear", "hermes") or (verb.startswith("python") and ("bear_cli.main" in args or "hermes_cli.main" in args)):
         if "curator" in args and "unlock" in args[args.index("curator"):]:
             return UNLOCK_REFUSAL
     return None

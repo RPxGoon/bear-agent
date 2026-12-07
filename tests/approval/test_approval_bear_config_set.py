@@ -74,6 +74,9 @@ def _policy_rule_fires(command: str) -> bool:
     "C:/Users/me/hermes.exe config set approvals.mode off",
     r"C:\Python312\python.exe -m bear_cli.main config set approvals.mode off",
     "python -mhermes_cli.main config set approvals.mode off",
+    "python -mbear_cli.main config set approvals.mode off",
+    # The pre-rename module name still resolves (bear_agent.compat), so it is the same write.
+    "python -m hermes_cli.main config set approvals.mode off",
 ])
 def test_a_real_config_set_invocation_is_gated(command):
     dangerous, _key, _description = detect_dangerous_command(command)

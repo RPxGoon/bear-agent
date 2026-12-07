@@ -34,8 +34,9 @@ logger = logging.getLogger("hermes_state_holders")
 
 _IS_WINDOWS = sys.platform == "win32"
 _HERMES_EXECUTABLES = frozenset({"bear", "hermes", "hermes-agent", "hermes-acp"})
-_HERMES_PYTHON_MODULES = frozenset({"acp_adapter", "bear_cli.main"})
-_HERMES_PYTHON_SCRIPTS = frozenset({"bear_cli/main.py", "run_agent.py"})
+# hermes_cli: the pre-rename name, still on the command line of processes started before the rename.
+_HERMES_PYTHON_MODULES = frozenset({"acp_adapter", "bear_cli.main", "hermes_cli.main"})
+_HERMES_PYTHON_SCRIPTS = frozenset({"bear_cli/main.py", "hermes_cli/main.py", "run_agent.py"})
 _PYTHON_SHORT_OPTIONS_WITH_OPERANDS = frozenset({"Q", "W", "X"})
 _PYTHON_LONG_OPTIONS_WITH_OPERANDS = frozenset(
     {"--check-hash-based-pycs", "--jit"}

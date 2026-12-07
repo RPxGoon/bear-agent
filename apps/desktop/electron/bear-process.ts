@@ -66,7 +66,10 @@ export function commandLineIsHermesRuntime(raw: string): boolean {
   const hasModuleEntry = tokens.some(token => {
     const lower = token.toLowerCase()
 
-    return lower === 'bear_cli.main' || lower === 'bear_cli/main.py' || lower.endsWith('/bear_cli/main.py')
+    // hermes_cli: the pre-rename name, still carried by gateways started before the rename.
+    return ['bear_cli', 'hermes_cli'].some(
+      pkg => lower === `${pkg}.main` || lower === `${pkg}/main.py` || lower.endsWith(`/${pkg}/main.py`)
+    )
   })
 
   return hasModuleEntry && tokensNameGatewaySubcommand(tokens)

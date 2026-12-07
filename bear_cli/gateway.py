@@ -2477,6 +2477,8 @@ _LEGACY_SERVICE_NAMES: tuple[str, ...] = ("hermes.service",)
 _LEGACY_UNIT_EXECSTART_MARKERS: tuple[str, ...] = (
     "bear_cli.main gateway",
     "bear_cli/main.py gateway",
+    "hermes_cli.main gateway",  # a Hermes install's unit, and units written before the rename
+    "hermes_cli/main.py gateway",
     "gateway/run.py",
     " bear gateway ",
     "/hermes gateway ",

@@ -161,7 +161,7 @@ def plan_data_removal(home: Path, project: Path, userdata: Path | None = None) -
             raise ValueError(str(exc)) from exc
     # The canonical source installation may coexist with the invoking package.
     canonical = home / "hermes-agent"
-    if (canonical / "bear_cli" / "__init__.py").is_file():
+    if any((canonical / package / "__init__.py").is_file() for package in ("bear_cli", "hermes_cli")):  # hermes_cli: pre-rename
         protected.add(canonical)
     remove: list[Path] = []
     keep: set[Path] = set()

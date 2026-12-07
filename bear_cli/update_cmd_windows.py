@@ -22,6 +22,9 @@ from bear_cli.update_cmd_common import _best_effort
 logger = logging.getLogger("bear_cli.update_cmd")  # log-record parity with the origin module
 
 _BACKEND_PURPOSES = ("serve", "dashboard")
+# The CLI entry under its current and pre-rename names: holders started before the rename carry hermes_cli.
+_CLI_MAIN_MODULES = ("bear_cli.main", "hermes_cli.main")
+_CLI_MAIN_SCRIPTS = ("bear_cli/main.py", "hermes_cli/main.py")
 
 
 def _try_call(fn, log_message: str, *log_args, default=None):
@@ -195,7 +198,8 @@ def _detect_venv_python_processes(*, exclude_pids: set[int] | None = None) -> li
         # Fallback: uv/base-interpreter trampolines have an exe OUTSIDE the venv yet hold
         # its .pyd files — match cmdline (venv path, or `-m bear_cli.main` + root/cwd).
         if in_venv or venv_prefix in cmdline_low or (
-            "bear_cli.main" in cmdline_low and (root_prefix in cmdline_low or _cwd_prefix(proc).startswith(root_prefix))
+            any(m in cmdline_low for m in _CLI_MAIN_MODULES)
+            and (root_prefix in cmdline_low or _cwd_prefix(proc).startswith(root_prefix))
         ):
             matches.append((int(pid), name, cmdline_raw))
     return matches
@@ -268,8 +272,8 @@ def _hermes_holder_subcommand(cmdline: str) -> str | None:
 
     def _is_entry(i: int, token: str) -> bool:
         low = token.lower().strip("\"'").replace("\\", "/")
-        return (low.endswith("bear_cli.main") and i > 0 and tokens[i - 1] == "-m") or (
-            low.rsplit("/", 1)[-1] in ("bear", "bear.exe", "hermes", "hermes.exe")) or low.endswith("bear_cli/main.py")
+        return (low.endswith(_CLI_MAIN_MODULES) and i > 0 and tokens[i - 1] == "-m") or (
+            low.rsplit("/", 1)[-1] in ("bear", "bear.exe", "hermes", "hermes.exe")) or low.endswith(_CLI_MAIN_SCRIPTS)
 
     entry_idx = next((i for i, token in enumerate(tokens) if _is_entry(i, token)), None)
     if entry_idx is None:
@@ -640,7 +644,7 @@ def _looks_like_desktop_control_plane(cmdline: str) -> bool:
     A cmdline whose subcommand cannot be determined is NOT a control plane — callers must not guess
     ownership. See #90778, #91869.
     """
-    return "bear_cli.main" in (cmdline or "").lower() and _hermes_holder_subcommand(cmdline) in _BACKEND_PURPOSES
+    return any(m in (cmdline or "").lower() for m in _CLI_MAIN_MODULES) and _hermes_holder_subcommand(cmdline) in _BACKEND_PURPOSES
 
 
 def _desktop_owns_gateway_lifecycle() -> bool:

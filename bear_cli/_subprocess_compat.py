@@ -766,12 +766,12 @@ def _process_start_time(pid: int) -> int | None:
 
 
 def _text_names_hermes(text: str) -> bool:
-    r"""True when *text* names Hermes at a path-segment / token boundary.
+    r"""True when *text* names Bear (or Hermes, its pre-rename name) at a path-segment / token boundary.
 
     A bare ``"hermes" in text`` substring test would also match unrelated processes whose paths
     merely contain the letters (``...\shermesa\...``) — the false-positive class this prevents.
     """
-    return any(token.startswith(("hermes", ".hermes"))
+    return any(token.startswith(("hermes", ".hermes", ".bear", "bear_cli", "bear-agent")) or token in ("bear", "bear.exe")
                for token in re.split(r"[\\/\s=,;\"']+", text.lower()))
 
 

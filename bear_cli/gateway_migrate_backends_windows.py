@@ -87,8 +87,8 @@ def _entry_index(argv: list[str]) -> Optional[int]:
     """Index of the ``bear`` / ``hermes.exe`` / ``bear_cli.main`` entry token, or None."""
     for i, token in enumerate(argv):
         low = token.strip("\"'").replace("\\", "/").lower()
-        if low.rsplit("/", 1)[-1] in ("bear", "bear.exe", "hermes", "hermes.exe") or low.endswith("bear_cli.main") \
-                or low.endswith("bear_cli/main.py"):
+        if low.rsplit("/", 1)[-1] in ("bear", "bear.exe", "hermes", "hermes.exe") \
+                or low.endswith(("bear_cli.main", "hermes_cli.main", "bear_cli/main.py", "hermes_cli/main.py")):
             return i
     return None
 
@@ -105,7 +105,7 @@ def _install(argv: list[str]) -> Optional[str]:
     i = _entry_index(argv)
     if i is None:
         return None
-    token = argv[i] if not argv[i].strip("\"'").lower().endswith("bear_cli.main") else argv[0]
+    token = argv[i] if not argv[i].strip("\"'").lower().endswith(("bear_cli.main", "hermes_cli.main")) else argv[0]
     path = token.strip("\"'").replace("/", "\\").lower()
     return path if "\\" in path else None
 

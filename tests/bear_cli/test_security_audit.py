@@ -115,7 +115,7 @@ class TestVenvDiscovery:
 
     def test_placeholder_agent_version_resolves_to_running_release(self, monkeypatch):
         versions = self._versions(monkeypatch, "0.21.5")
-        assert versions["bear_agent"] == "0.21.5"
+        assert versions["hermes_agent"] == "0.21.5"
         assert versions["requests"] == "0.0.0"  # only the agent's own placeholder is rewritten
 
     def test_unknown_release_skips_placeholder(self, monkeypatch):

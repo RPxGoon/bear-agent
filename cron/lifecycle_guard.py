@@ -101,7 +101,7 @@ _KILL_VERB_RE = re.compile(r"(?i)\b(?:kill|taskkill|stop-process)\b")
 # (`python -m bear_cli.main gateway run` / `bear gateway run`) only through its own tokens;
 # an unrelated script that merely contains "hermes" (`hermes-polis/run.sh`, `my_hermes_bot.py`)
 # cannot match it. Same hermes+gateway pairing as Branch D, plus the module path.
-_GATEWAY_CMDLINE_TOKEN_RE = re.compile(r"(?i)bear_cli|\b(?:hermes|bear)\b[^\n]*\bgateway\b|\bgateway\b[^\n]*\b(?:hermes|bear)\b")
+_GATEWAY_CMDLINE_TOKEN_RE = re.compile(r"(?i)(?:bear|hermes)_cli|\b(?:hermes|bear)\b[^\n]*\bgateway\b|\bgateway\b[^\n]*\b(?:hermes|bear)\b")
 # Rejection text for Branch E, shared by every tool surface that runs the guard so the agent is
 # pointed at the ownership-scoped route (proc_* id / explicit PID) rather than the shell.
 HOST_INTERPRETER_KILL_REJECTION = (

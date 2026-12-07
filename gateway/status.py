@@ -589,7 +589,10 @@ def _gateway_command_subcommand(command: str | None) -> str | None:
     if any(b in ("hermes-gateway", "hermes-gateway.exe") for b in basenames):
         return "run"
     joined = " ".join(tokens)
-    if "bear_cli.main" not in joined and "bear_cli/main.py" not in joined and cli_launcher_names().isdisjoint(basenames):
+    # `hermes_cli` is the pre-rename name: gateways started before the rename, and Hermes installs
+    # running beside Bear, still carry it.
+    if not any(m in joined for m in ("bear_cli.main", "bear_cli/main.py", "hermes_cli.main", "hermes_cli/main.py")) \
+            and cli_launcher_names().isdisjoint(basenames):
         return None
     # Drop --profile X / -p X / --profile=X / -p=X (consumes a VALUE of "gateway" too).
     filtered = [t for i, t in enumerate(tokens) if t not in ("--profile", "-p")

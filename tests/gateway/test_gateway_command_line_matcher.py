@@ -44,6 +44,10 @@ ACCEPT = [
     r'"C:\Program Files\Hermes\hermes-gateway.exe"',
     r'"C:\Program Files\Hermes\gateway\run.py" run',
     r'"C:\Program Files\Py\pythonw.exe" -m bear_cli.main gateway run',
+    # The pre-rename module name: a gateway started before the rename, or a Hermes install's gateway
+    # running beside Bear, is still a gateway to stop before another one takes the bot token.
+    "python -m hermes_cli.main gateway run",
+    "python hermes_cli/main.py --profile work gateway run",
 ]
 
 REJECT = [
