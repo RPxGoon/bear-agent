@@ -218,7 +218,7 @@ class TestIterBackupFiles:
 
         Before the walks were unified, the automatic pre-update path pruned
         ``hermes-agent`` at ANY depth, silently dropping nested skill dirs
-        like ``skills/autonomous-ai-agents/bear-agent/`` that the manual
+        like ``skills/autonomous-ai-agents/hermes-agent/`` that the manual
         path preserved. One shared iterator makes that drift impossible;
         this test pins the contract."""
         from bear_cli.backup import _iter_backup_files
@@ -240,7 +240,7 @@ class TestIterBackupFiles:
         out_path = tmp_path / "out.zip"
         selected = {str(rel) for _, rel in _iter_backup_files(root, out_path)}
 
-        rel_nested = str(Path("skills/autonomous-ai-agents/bear-agent/SKILL.md"))
+        rel_nested = str(Path("skills/autonomous-ai-agents/hermes-agent/SKILL.md"))
         assert rel_nested in selected
         assert str(Path("models/big.gguf")) not in selected
         assert not any(s.startswith("hermes-agent") for s in selected)
