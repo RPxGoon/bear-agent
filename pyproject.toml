@@ -627,7 +627,7 @@ update-startup-files = [
   "bear_cli/main.py", "bear_cli/config.py", "bear_cli/__init__.py",
   "bear_cli/web_server.py", "cli.py", "run_agent.py", "model_tools.py", "toolsets.py", "tools/toolsets.py",
   "bear_constants.py", "bear_agent/__init__.py", "bear_agent/compat/__init__.py",
-  "bear_agent/compat/finder.py", "bear_agent/compat/moves.py",
+  "bear_agent/compat/finder.py", "bear_agent/compat/moves.py", "bear_agent/compat/renamed_roots.py",
 ]
 
 # Per-extra platform gates (settled 2026-09-02): an extra listed here is

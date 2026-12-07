@@ -47,9 +47,9 @@ def _generation(project):
 def _pm_source(project, home):
     root = Path(__file__).resolve().parents[2]
     for relative in (
-        "hermes", "bear_bootstrap.py", "bear_constants.py", "bear_cli/__init__.py",
+        "bear", "bear_bootstrap.py", "bear_constants.py", "bear_cli/__init__.py",
         "bear_agent/__init__.py", "bear_agent/compat/__init__.py", "bear_agent/compat/finder.py",
-        "bear_agent/compat/moves.py",
+        "bear_agent/compat/moves.py", "bear_agent/compat/renamed_roots.py",
         "pm/environments.py", "pm/filesystem.py", "bear_cli/runtime_state.py",
         "bear_cli/_early_recovery.py", "bear_cli/_parser.py",
         "bear_cli/venv_sync.py", "bear_cli/steward.py", "bear_cli/stderr_timestamp.py",
@@ -207,8 +207,8 @@ def _bundled_tree(tmp_path, monkeypatch, *, app_dir: Path | None = None, cli_nam
     payload_root = (app_dir or (tmp_path / "Applications" / "Bear Agent Canary.app" / "Contents" / "Resources")) / "agent-payload"
     project = payload_root / "hermes-agent"
     project.mkdir(parents=True)
-    (project / "hermes").write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
-    (project / "hermes").chmod(0o755)
+    (project / "bear").write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+    (project / "bear").chmod(0o755)
     bin_dir = payload_root / "bin"
     bin_dir.mkdir(parents=True)
     launcher = bin_dir / cli_name

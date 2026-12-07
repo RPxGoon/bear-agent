@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOT_FILES = (
     "bear_bootstrap.py", "bear_constants.py", "bear_cli/__init__.py", "bear_cli/_launchers.py",
     "bear_agent/__init__.py", "bear_agent/compat/__init__.py", "bear_agent/compat/finder.py",
-    "bear_agent/compat/moves.py",
+    "bear_agent/compat/moves.py", "bear_agent/compat/renamed_roots.py",
     "pm/environments.py", "pm/filesystem.py", "pm/paths.py", "bear_cli/runtime_state.py",
     "bear_cli/_early_recovery.py", "bear_cli/_parser.py",
     "bear_cli/venv_sync.py", "bear_cli/steward.py",

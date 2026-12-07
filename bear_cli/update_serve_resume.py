@@ -29,7 +29,7 @@ def main(context: Path, result: Path) -> int:
                     or type(port) is not int or not 0 < port <= 65535):
                 skipped += 1
                 continue
-            command = [sys.executable, str(root / "hermes")]
+            command = [sys.executable, str(root / "bear")]
             profile = entry.get("profile")
             if profile and profile != "default":
                 command += ["--profile", str(profile)]

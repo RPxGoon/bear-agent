@@ -28,7 +28,7 @@ SOURCE = Path(__file__).resolve().parents[2]
 # What a minted launcher imports before the application entry.
 BOOT = ("bear_bootstrap.py", "bear_constants.py", "bear_cli/__init__.py", "bear_cli/_launchers.py",
         "bear_agent/__init__.py", "bear_agent/compat/__init__.py", "bear_agent/compat/finder.py",
-        "bear_agent/compat/moves.py",
+        "bear_agent/compat/moves.py", "bear_agent/compat/renamed_roots.py",
         "bear_cli/_early_recovery.py", "bear_cli/_parser.py", "bear_cli/runtime_state.py",
         "bear_cli/venv_sync.py", "bear_cli/steward.py", "bear_cli/stderr_timestamp.py",
         "bear_cli/update_lock.py", "bear_cli/update_custody.py", "pm/environments.py",

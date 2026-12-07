@@ -359,8 +359,8 @@ def test_serve_resume_child_reuses_respawn_without_updater_or_supervisors(tmp_pa
     assert json.loads(result_path.read_text()) == {"serves_handled": True}
     commands = json.loads((home / "commands.json").read_text())
     assert commands == [
-        [sys.executable, str(root / "hermes"), "serve", "--host", "127.0.0.1", "--port", "8119"],
-        [sys.executable, str(root / "hermes"), "--profile", "ops team 日本", "dashboard",
+        [sys.executable, str(root / "bear"), "serve", "--host", "127.0.0.1", "--port", "8119"],
+        [sys.executable, str(root / "bear"), "--profile", "ops team 日本", "dashboard",
          "--host", "::1", "--port", "8120", "--no-open"],
     ]
     assert ("probe spawn failed" in result.stdout) is spawn_fails

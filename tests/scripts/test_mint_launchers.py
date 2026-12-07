@@ -68,7 +68,7 @@ def payload_tree(tmp_path: Path):
     # Exercise the real bootstrap before the fixture entry point.
     for relative in ("bear_bootstrap.py", "bear_constants.py", "bear_cli/__init__.py",
                      "bear_agent/__init__.py", "bear_agent/compat/__init__.py",
-                     "bear_agent/compat/finder.py", "bear_agent/compat/moves.py",
+                     "bear_agent/compat/finder.py", "bear_agent/compat/moves.py", "bear_agent/compat/renamed_roots.py",
                      "pm/environments.py", "pm/filesystem.py", "bear_cli/runtime_state.py",
                      "bear_cli/_early_recovery.py", "bear_cli/_parser.py",
                      # prepare_launch returns early for a fixture repo (no .git), but the bootstrap

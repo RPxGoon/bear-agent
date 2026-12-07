@@ -884,6 +884,7 @@ _LEGACY_PROFILE_SETTERS = frozenset({
     # The old module name still imports (a generated file forwards it), so a call through it is still a setter call.
     "tools.terminal_scope.set_terminal_scope",
     "tools.terminal_scope.install_profile_terminal_scope",
+    "hermes_constants.set_hermes_home_override",  # the pre-rename name, forwarded by bear_agent/compat
 })
 
 
