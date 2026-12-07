@@ -30,7 +30,7 @@ def main():
     from tools.kanban_tools import _handle_create
     from bear_cli.kanban_decompose import _apply_fanout, _Routing
     graph = importlib.import_module("bear_cli.kanban_db_graph") if (args.repo / "bear_cli/kanban_db_graph.py").exists() else kb
-    decompose = graph.decompose_triage_task
+    decompose = graph.decompose_triage_task  # ty: ignore[missing-union-attribute]  # older trees keep it in kanban_db
     specs = [{"title": "work", "assignee": "default"}]
     with kbc.connect_closing() as conn:
         parent = kb.create_task(conn, title="prerequisite", tenant="business-a")

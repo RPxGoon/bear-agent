@@ -86,7 +86,7 @@ def _pin_environment() -> None:
     sys.platform = "linux"  # skills index ``platforms:`` gate
 
     import bear_time
-    bear_time.now = lambda: FIXED_NOW  # type: ignore[assignment]
+    bear_time.now = lambda: FIXED_NOW  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
     # Every registered tool counts as available, as on a fully configured install: check_fns
     # read credentials, binaries and the tool store, which vary by host and would hide schemas.
     import tools.registry as registry_module
