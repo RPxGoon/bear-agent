@@ -277,7 +277,7 @@ class TestRuntimeFtsRebuild:
         # PID 222's cmdline is world-readable and looks like Bear
         cmdline_path = proc_root / "222" / "cmdline"
         cmdline_path.write_bytes(
-            b"python3\x00-m\x00hermes_cli.main\x00chat\x00"
+            b"python3\x00-m\x00bear_cli.main\x00chat\x00"
         )
 
         monkeypatch.setattr(state_holders.os, "getpid", lambda: 111)
