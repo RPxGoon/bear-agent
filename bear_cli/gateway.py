@@ -2475,10 +2475,8 @@ _LEGACY_SERVICE_NAMES: tuple[str, ...] = ("hermes.service",)
 
 # ExecStart markers identifying a unit as running our gateway; a legacy unit is flagged only if one matches.
 _LEGACY_UNIT_EXECSTART_MARKERS: tuple[str, ...] = (
-    "bear_cli.main gateway",
-    "bear_cli/main.py gateway",
-    "hermes_cli.main gateway",  # a Hermes install's unit, and units written before the rename
-    "hermes_cli/main.py gateway",
+    "bear_cli.main gateway", "hermes_cli.main gateway",  # hermes_cli: a Hermes install's unit, or one from before the rename
+    "bear_cli/main.py gateway", "hermes_cli/main.py gateway",
     "gateway/run.py",
     " bear gateway ",
     "/hermes gateway ",
