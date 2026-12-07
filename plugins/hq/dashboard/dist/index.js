@@ -969,7 +969,8 @@
         t ? h(React.Fragment, null,
           h("h3", { style: { marginTop: 6 } }, t.title),
           w.state === "blocked" && blockReason(detail) ? h("div", { className: "txt", style: { color: "#fdba74" } }, `“${blockReason(detail)}”`) : null,
-          t.latest_summary ? h("div", { className: "txt" }, t.latest_summary) : t.body ? h("div", { className: "txt" }, clip(t.body, 600)) : null,
+          t.latest_summary && !(w.state === "blocked" && (t.latest_summary || "").trim() === (blockReason(detail) || "").trim())
+            ? h("div", { className: "txt" }, t.latest_summary) : t.body ? h("div", { className: "txt" }, clip(t.body, 600)) : null,
           h("div", { className: "bhq-kv" },
             h("span", null, "task ", h("b", null, t.id)),
             w.run && w.run.last_heartbeat_at ? h("span", null, "heartbeat ", h("b", null, ago(w.run.last_heartbeat_at))) : null,
