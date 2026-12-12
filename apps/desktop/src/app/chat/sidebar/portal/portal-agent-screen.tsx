@@ -4,17 +4,17 @@ import { useMemo, useRef } from 'react'
 
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { RowButton } from '@/components/ui/row-button'
-import { $lastRoster } from '@/plugins/hermes-bots/data'
-import { botsText, useBots } from '@/plugins/hermes-bots/i18n'
-import { ScreenHero } from '@/plugins/hermes-bots/screen-hero'
-import { openBotScreen } from '@/plugins/hermes-bots/screen-open'
+import { $lastRoster } from '@/plugins/bear-bots/data'
+import { botsText, useBots } from '@/plugins/bear-bots/i18n'
+import { ScreenHero } from '@/plugins/bear-bots/screen-hero'
+import { openBotScreen } from '@/plugins/bear-bots/screen-open'
 import {
   type PortalTone,
   screenBotOwnFirst,
   screenTonePhrase,
   useScreenPortalState
-} from '@/plugins/hermes-bots/screen-portal'
-import type { RosterRow } from '@/plugins/hermes-bots/types'
+} from '@/plugins/bear-bots/screen-portal'
+import type { RosterRow } from '@/plugins/bear-bots/types'
 import { notifyError } from '@/store/notifications'
 
 import { useBotModeLoaded } from '../simplified-bot-chat-row'

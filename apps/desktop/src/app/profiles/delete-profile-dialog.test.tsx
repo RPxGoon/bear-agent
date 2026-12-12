@@ -2,8 +2,8 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import type { HermesConnection } from '@/global'
-import type * as HermesApi from '@/hermes'
-import { deleteProfile } from '@/hermes'
+import type * as HermesApi from '@/bear'
+import { deleteProfile } from '@/bear'
 import type * as GatewayStore from '@/store/gateway'
 import { retireLocalProfileGateways } from '@/store/gateway'
 import { $activeGatewayProfile } from '@/store/profile'
@@ -12,7 +12,7 @@ import { $sessionTiles, openSessionTile } from '@/store/session-states'
 
 import { DeleteProfileDialog } from './delete-profile-dialog'
 
-vi.mock('@/hermes', async importOriginal => ({ ...(await importOriginal<typeof HermesApi>()), deleteProfile: vi.fn() }))
+vi.mock('@/bear', async importOriginal => ({ ...(await importOriginal<typeof HermesApi>()), deleteProfile: vi.fn() }))
 vi.mock('@/store/gateway', async importOriginal => ({
   ...(await importOriginal<typeof GatewayStore>()),
   retireLocalProfileGateways: vi.fn()

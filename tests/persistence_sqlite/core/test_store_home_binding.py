@@ -9,8 +9,8 @@ import pytest
 
 import session_retention
 from agent.runtime_scope import bind_state, scope_for_profile
-from hermes_constants import get_hermes_home
-from hermes_scope import current_scope
+from bear_constants import get_hermes_home
+from bear_scope import current_scope
 from persistence.sqlite._backend import _home_bound
 
 
@@ -49,7 +49,7 @@ def test_the_delete_hook_runs_under_the_stores_whole_profile_and_restores_the_ca
     def _invoke(name, **payload):
         seen.append((name, payload["profile"], str(get_hermes_home()), current_scope()))
 
-    monkeypatch.setattr("hermes_cli.lifecycle.invoke_hook", _invoke)
+    monkeypatch.setattr("bear_cli.lifecycle.invoke_hook", _invoke)
     session_retention.emit_session_deleted(store_home, ["s1"], reason="delete")
     assert len(seen) == 1
     name, profile, home, during = seen[0]

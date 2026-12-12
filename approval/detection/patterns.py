@@ -27,7 +27,7 @@ from approval.detection.fetch_exec import (
     heredoc_scan_sources,
 )
 from approval.detection.grep_spans import _grep_safe_detection_variant, _quoted_grep_pattern_spans  # re-exported
-from approval.detection.hermes_store import _HERMES_HOME_BARE, _HERMES_STORE_FILE, _HERMES_STORE_PATH, _HERMES_STORE_ROOT
+from approval.detection.bear_store import _HERMES_HOME_BARE, _HERMES_STORE_FILE, _HERMES_STORE_PATH, _HERMES_STORE_ROOT
 from approval.detection.home_fold import _rewrite_resolved_hermes_home, _rewrite_resolved_user_home
 from approval.detection.shell_tokens import _shell_tokens_with_spans
 from approval.detection.windows_hardline import whatif_preview_is_real, windows_hardline_patterns, windows_whatif_strict_patterns

@@ -231,7 +231,7 @@ async fn download(kind: ScriptKind, commit_or_ref: &str, dest_path: &Path) -> Re
         .build()
         .context("building download client")?
         .get(&url)
-        .header("User-Agent", "hermes-setup/0.0.1")
+        .header("User-Agent", "bear-setup/0.0.1")
         .send()
         .await
         .with_context(|| format!("GET {url}"))?;

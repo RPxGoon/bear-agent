@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type * as Bear from '@/hermes'
+import type * as Bear from '@/bear'
 
 // Radix Select calls scrollIntoView / pointer-capture APIs jsdom lacks.
 beforeAll(() => {
@@ -13,7 +13,7 @@ beforeAll(() => {
 
 const getGlobalModelOptions = vi.fn()
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof Bear>()),
   getGlobalModelOptions: () => getGlobalModelOptions()
 }))

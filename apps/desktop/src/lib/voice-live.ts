@@ -1,5 +1,5 @@
 import { type OwnerScope, ownerScoped, profileScoped } from '@/api/client'
-import { hermesApi } from '@/hermes'
+import { hermesApi } from '@/bear'
 
 /**
  * GPT-Live voice chat: the full-duplex voice frontend that DELEGATES to Bear.

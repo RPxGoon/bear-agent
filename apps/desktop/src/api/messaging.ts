@@ -11,7 +11,7 @@ import type {
   TelegramOnboardingApplyResponse,
   TelegramOnboardingStartResponse,
   TelegramOnboardingStatusResponse
-} from '@/types/hermes'
+} from '@/types/bear'
 import type {
   WebhookCreatePayload,
   WebhookCreateResponse,

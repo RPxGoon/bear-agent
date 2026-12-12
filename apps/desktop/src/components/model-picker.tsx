@@ -34,9 +34,9 @@ import {
   useLocalModelsStatus,
   useLocalRuntimeJobs
 } from '@/store/local-runtime-jobs'
-import type { LocalModelLoadProgress, LocalRuntimeJob } from '@/types/hermes'
+import type { LocalModelLoadProgress, LocalRuntimeJob } from '@/types/bear'
 
-import type { HermesGateway } from '../hermes'
+import type { HermesGateway } from '../bear'
 import { startManualOnboarding } from '../store/onboarding'
 
 import { InlineNotice } from './notifications'

@@ -14,10 +14,10 @@ vi.mock('@hermes/plugin-sdk', () => ({
         BOTS_LOCALES[active.locale as keyof typeof TRANSLATIONS]
       )
 }))
-vi.mock('../plugins/hermes-bots/shared', () => ({ getPluginCtx: () => null }))
+vi.mock('../plugins/bear-bots/shared', () => ({ getPluginCtx: () => null }))
 
-import { useCanonicalGroupLabels } from '../plugins/hermes-bots/canonical-group-labels'
-import { BOTS_LOCALES } from '../plugins/hermes-bots/i18n'
+import { useCanonicalGroupLabels } from '../plugins/bear-bots/canonical-group-labels'
+import { BOTS_LOCALES } from '../plugins/bear-bots/i18n'
 
 import { TRANSLATIONS } from './catalog'
 

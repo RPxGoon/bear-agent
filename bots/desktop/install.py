@@ -25,7 +25,7 @@ from pathlib import Path
 import time
 from typing import Callable, Optional
 
-from hermes_constants import hermes_home_key
+from bear_constants import hermes_home_key
 from bots.desktop import runtime
 
 logger = logging.getLogger(__name__)

@@ -17,8 +17,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Optional
 
-from hermes_cli.process_identity import is_owner_death_supervisor, release_process_groups
-from hermes_constants import get_hermes_home
+from bear_cli.process_identity import is_owner_death_supervisor, release_process_groups
+from bear_constants import get_hermes_home
 from tools.context import is_interrupted
 from tools.mcp.models import ServerSpec
 from tools.mcp.models import (
@@ -391,7 +391,7 @@ def _reregister_orphaned_adopters() -> None:
     if not pending:
         return
     from agent.secret_scope import build_profile_secret_scope, reset_secret_scope, set_secret_scope
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
     from tools.mcp import manager as _discovery  # health: allow PLC0415 -- avoid runtime<->manager cycle
     from tools.mcp.transport import _load_mcp_config
 

@@ -18,7 +18,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from hermes_agent.compat.paths import current_path
+from bear_agent.compat.paths import current_path
 from scripts.ci.pnpm_lock import section_keys
 from scripts.ci.setup_toolchain import current_target, file_commands
 
@@ -51,15 +51,15 @@ _INPUT_FILES = (
     # inside functions. A new late import of such a module must be added here by hand.
     "scripts/releases/versioning.py", "scripts/releases/semver.py",
     "scripts/releases/bundle_env.py", "scripts/releases/commit_build.py", "scripts/termux/deb_version.py",
-    "hermes_cli/__init__.py", "hermes_cli/release_channels.py", "hermes_cli/update_channel.py",
-    "hermes_cli/runtime_state.py", "hermes_constants.py", "hermes_platform/__init__.py",
-    "hermes_platform/resolver/__init__.py", "hermes_platform/resolver/base.py",
-    "hermes_platform/resolver/core.py", "hermes_platform/resolver/known_dirs.py", "hermes_agent/__init__.py",
+    "bear_cli/__init__.py", "bear_cli/release_channels.py", "bear_cli/update_channel.py",
+    "bear_cli/runtime_state.py", "bear_constants.py", "bear_platform/__init__.py",
+    "bear_platform/resolver/__init__.py", "bear_platform/resolver/base.py",
+    "bear_platform/resolver/core.py", "bear_platform/resolver/known_dirs.py", "bear_agent/__init__.py",
 )
 # Python packages preparation owns (or, for pm/, depends on throughout): keyed whole, so a new
 # module or a new late import inside them needs no list edit.
 _INPUT_GLOBS = ("pm/*.py", "scripts/bundles/*.py", "scripts/build/*.py", "apps/desktop/scripts/*.py",
-                "hermes_agent/compat/*.py")
+                "bear_agent/compat/*.py")
 
 
 def input_files(source: Path, importers: list[str]) -> list[str]:

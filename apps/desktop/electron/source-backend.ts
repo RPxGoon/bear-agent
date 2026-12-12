@@ -29,7 +29,7 @@ interface SourceOptions {
    *
    *  - 'reject' (default) — an unproven runtime is not runnable. Keeps
    *    `isSourceRuntimeUsable()` strict so `chooseUpdaterArgs()` picks `--repair`
-   *    for unproven pairs (`windows-hermes-path.ts`: only a runnable pair may
+   *    for unproven pairs (`windows-bear-path.ts`: only a runnable pair may
    *    use `--update`).
    *  - 'accept' — the boot rung, where the only alternative is the first-run setup
    *    card. Presence beats a probe that never ran, so a stalled machine must not be
@@ -46,7 +46,7 @@ export async function resolveSourceInstallationBackend(
   args: string[],
   options: SourceOptions & { hermesHome?: string } = {}
 ): Promise<SourceBackend | null> {
-  if (!existsSync(path.join(root, 'hermes_cli', 'main.py'))) {
+  if (!existsSync(path.join(root, 'bear_cli', 'main.py'))) {
     return null
   }
 
@@ -134,7 +134,7 @@ export function createSourcePythonBackend(
     kind: 'python',
     label: `Bear source at ${root}`,
     command,
-    args: ['-m', 'hermes_cli.main', ...args],
+    args: ['-m', 'bear_cli.main', ...args],
     // The backend runs in the user's workspace cwd, and the selected
     // interpreter need not have this checkout installed: name it explicitly.
     // (The scrubbed inherited value could point at another checkout.)

@@ -9,7 +9,7 @@ import {
   saveMcpServerEnabled,
   saveMcpServers,
   saveMcpServerTools
-} from '@/hermes'
+} from '@/bear'
 import { useI18n } from '@/i18n'
 import { completeMcpOAuth } from '@/lib/mcp-oauth-host'
 import { probeCache, probeKey } from '@/lib/mcp-probe-cache'
@@ -20,7 +20,7 @@ import { queryClient } from '@/lib/query-client'
 import { notify, notifyError } from '@/store/notifications'
 import { $activeGatewayProfile, normalizeProfileKey } from '@/store/profile'
 import { $activeSessionId } from '@/store/session'
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { HermesConfigRecord } from '@/types/bear'
 
 import { hermesConfigCacheWriter, useHermesConfigRecord } from '../../hooks/use-config-record'
 import { useOnProfileSwitch } from '../../hooks/use-on-profile-switch'

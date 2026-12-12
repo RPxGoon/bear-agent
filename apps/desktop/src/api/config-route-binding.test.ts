@@ -8,8 +8,8 @@ import {
   saveHermesConfig,
   setApiRequestConnection,
   setApiRequestProfile
-} from '@/hermes'
-import type { HermesConfigRecord } from '@/types/hermes'
+} from '@/bear'
+import type { HermesConfigRecord } from '@/types/bear'
 
 describe('config read/write route binding', () => {
   let api: ReturnType<typeof vi.fn>

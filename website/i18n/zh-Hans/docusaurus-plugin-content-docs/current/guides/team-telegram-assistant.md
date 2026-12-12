@@ -291,7 +291,7 @@ display:
 
 通过编辑 `~/.bear/SOUL.md` 自定义机器人的沟通方式：
 
-完整指南请参阅[在 Bear 中使用 SOUL.md](./use-soul-with-hermes.md)。
+完整指南请参阅[在 Bear 中使用 SOUL.md](./use-soul-with-bear.md)。
 
 ```markdown
 # Soul

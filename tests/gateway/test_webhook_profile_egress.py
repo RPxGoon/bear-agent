@@ -15,7 +15,7 @@ from gateway.config import GatewayConfig, HomeChannel, Platform, PlatformConfig
 from gateway.platforms.api_server import APIServerAdapter, _api_request_profile
 from gateway.platforms.base import SendResult
 from gateway.platforms.webhook import WebhookAdapter
-from hermes_cli.left_core_migration import LEFT_CORE
+from bear_cli.left_core_migration import LEFT_CORE
 
 
 class _Runner(GatewayAuthorizationMixin):
@@ -45,8 +45,8 @@ def profile_homes(tmp_path, monkeypatch):
     sec = home / "profiles" / "sec"
     sec.mkdir(parents=True)
     monkeypatch.setenv("HERMES_HOME", str(home))
-    monkeypatch.setattr("hermes_cli.profiles._get_default_hermes_home", lambda: home)
-    monkeypatch.setattr("hermes_cli.profiles._get_profiles_root", lambda: home / "profiles")
+    monkeypatch.setattr("bear_cli.profiles._get_default_hermes_home", lambda: home)
+    monkeypatch.setattr("bear_cli.profiles._get_profiles_root", lambda: home / "profiles")
     (sec / "config.yaml").write_text(
         "gateway:\n  multiplex_profiles: true\nplatforms:\n  slack:\n    enabled: true\n"
         "    home_channel:\n      platform: slack\n      chat_id: SEC-HOME\n")
@@ -172,7 +172,7 @@ async def test_retained_destination_keeps_profile_and_freezes_its_home(profile_h
     delivery = snapshot_destination(adapter, {"deliver": "slack", "deliver_extra": {}, "profile": "sec"})
     assert delivery == {"deliver": "slack", "deliver_extra": {"chat_id": "SEC-HOME"}, "profile": "sec"}
     adapter._delivery_info["retained"] = delivery
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     (get_hermes_home() / "profiles" / "sec" / "config.yaml").write_text("platforms: {}\n")
     result = await adapter.send("retained", "answer")
     assert result.success
@@ -184,7 +184,7 @@ async def test_retained_destination_keeps_profile_and_freezes_its_home(profile_h
 
 
 def test_destination_missing_profile_home_does_not_borrow_default(profile_homes):
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     from persistence.core.errors import AuthorityRefusal
     from gateway.platforms.webhook_delivery import snapshot_destination, validate_destination
 

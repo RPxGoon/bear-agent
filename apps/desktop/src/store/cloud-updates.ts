@@ -12,7 +12,7 @@ import { isHermesCloudUrl } from '@hermes/shared'
 import { computed } from 'nanostores'
 
 import type { HermesConnection } from '@/global'
-import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
+import { servedByHermesCloud } from '@/lib/bear-cloud-host'
 import type { UpdateTarget } from '@/lib/update-copy'
 import { $connection } from '@/store/session'
 

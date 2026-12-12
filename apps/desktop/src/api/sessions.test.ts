@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { deferred } from '@/test/deferred'
 import { makeSessionInfo } from '@/test/session-info'
 

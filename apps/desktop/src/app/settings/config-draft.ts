@@ -1,7 +1,7 @@
 import { createContext, type RefObject } from 'react'
 
-import type { ProfileScope } from '@/hermes'
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { ProfileScope } from '@/bear'
+import type { HermesConfigRecord } from '@/types/bear'
 
 export interface ConfigSettingsDraft {
   config: HermesConfigRecord

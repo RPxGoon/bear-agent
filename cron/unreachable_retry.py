@@ -28,7 +28,7 @@ from typing import Any, Dict, Optional
 
 from cron import extra_fire
 from cron.constants import is_recurring
-from hermes_time import now as _hermes_now
+from bear_time import now as _hermes_now
 
 logger = logging.getLogger("cron.scheduler")
 
@@ -61,7 +61,7 @@ def retry_enabled(cfg: Optional[dict] = None) -> bool:
     model calls were made)."""
     if cfg is None:
         try:
-            from hermes_cli.config import load_config
+            from bear_cli.config import load_config
 
             cfg = load_config() or {}
         except Exception:  # config unreadable — keep the reliability default

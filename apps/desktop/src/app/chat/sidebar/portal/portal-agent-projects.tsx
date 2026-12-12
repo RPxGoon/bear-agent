@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Tip } from '@/components/ui/tooltip'
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { useI18n } from '@/i18n'
 import { ChevronRight, MoreVertical, Pencil, Plus, Trash2 } from '@/lib/icons'
 import { useStoreSelector } from '@/lib/use-session-slice'

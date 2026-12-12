@@ -28,7 +28,7 @@ async def test_startup_and_watcher_hash_signatures_off_the_event_loop(tmp_path, 
         return real(profile_home)
 
     monkeypatch.setattr(reconcile_mod, 'profile_serve_signature', spy)
-    with patch('hermes_cli.profiles.get_active_profile_name', return_value='default'):
+    with patch('bear_cli.profiles.get_active_profile_name', return_value='default'):
         await runner._start_secondary_profile_adapters()
         at_startup = len(seen)
         await runner.reconcile_served_profiles(reason='watcher')
@@ -54,7 +54,7 @@ async def test_startup_ledger_replay_runs_off_the_event_loop(tmp_path, monkeypat
     loop_thread = threading.get_ident()
     seen = []
     monkeypatch.setattr(background, 'restore_undelivered_completions', lambda _q: seen.append(threading.get_ident()) or 0)
-    with patch('hermes_cli.profiles.get_active_profile_name', return_value='default'):
+    with patch('bear_cli.profiles.get_active_profile_name', return_value='default'):
         await runner._start_secondary_profile_adapters()
 
     assert seen, 'the secondary ledger was replayed'

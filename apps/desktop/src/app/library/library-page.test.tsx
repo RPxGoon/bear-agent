@@ -13,8 +13,8 @@ const getSessionMessages = vi.hoisted(() => vi.fn())
 const openSessionFromPicker = vi.hoisted(() => vi.fn())
 const setSessionOwnerHint = vi.hoisted(() => vi.fn())
 
-vi.mock('@/hermes', async () => ({
-  ...(await vi.importActual('@/hermes')),
+vi.mock('@/bear', async () => ({
+  ...(await vi.importActual('@/bear')),
   listAllProfileSessions,
   getSessionMessages
 }))

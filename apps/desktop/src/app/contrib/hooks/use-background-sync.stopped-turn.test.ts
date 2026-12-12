@@ -12,17 +12,17 @@ import { type ChatMessage, chatMessageText, toChatMessages } from '@/lib/chat-me
 import { createClientSessionState } from '@/lib/chat-runtime'
 import { $activeSessionId, $selectedStoredSessionId } from '@/store/session'
 import { $sessionStates, clearAllSessionStates, publishSessionState } from '@/store/session-states'
-import type { SessionMessage } from '@/types/hermes'
+import type { SessionMessage } from '@/types/bear'
 
 import { reconcileActiveTranscript } from './use-background-sync'
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal()),
   getLatestSessionMessages: vi.fn(),
   getOlderSessionMessages: vi.fn()
 }))
 
-const { getLatestSessionMessages } = await import('@/hermes')
+const { getLatestSessionMessages } = await import('@/bear')
 
 const RUNTIME = 'runtime-stopped'
 const STORED = 'stored-stopped'

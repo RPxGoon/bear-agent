@@ -3,8 +3,8 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react'
 import { createElement } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import type * as HermesApi from '@/hermes'
-import { bindConfigReadOrigin, getHermesConfigRecord } from '@/hermes'
+import type * as HermesApi from '@/bear'
+import { bindConfigReadOrigin, getHermesConfigRecord } from '@/bear'
 import { queryClient } from '@/lib/query-client'
 import { $connection } from '@/store/session'
 
@@ -15,7 +15,7 @@ import {
   useHermesConfigRecord
 } from './use-config-record'
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   getHermesConfigRecord: vi.fn()
 }))

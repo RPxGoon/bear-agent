@@ -432,6 +432,6 @@ store.sessions.delete("sess_abc123", media_root=media_root)
 
 默认路径：`~/.bear/state.db`
 
-该路径由 `hermes_constants.get_hermes_home()` 推导，默认解析为 `~/.bear/`，或 `BEAR_HOME` 环境变量的值。
+该路径由 `bear_constants.get_hermes_home()` 推导，默认解析为 `~/.bear/`，或 `BEAR_HOME` 环境变量的值。
 
 数据库文件、WAL 文件（`state.db-wal`）和共享内存文件（`state.db-shm`）均创建于同一目录。

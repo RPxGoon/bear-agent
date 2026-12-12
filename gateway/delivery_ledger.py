@@ -21,7 +21,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 from gateway.dead_targets import classify_dead_error
-from hermes_constants import get_process_hermes_home
+from bear_constants import get_process_hermes_home
 from persistence.authority.coordination import ClaimedObligation, OwnerStamp, RetryDue
 
 logger = logging.getLogger(__name__)
@@ -394,7 +394,7 @@ def ledger_enabled(config: Optional[dict[str, Any]] = None) -> bool:
     """Read the ``gateway.delivery_ledger`` config gate (default on)."""
     try:
         if config is None:
-            from hermes_cli.config import load_config
+            from bear_cli.config import load_config
             config = load_config()
         value = (config.get("gateway") or {}).get("delivery_ledger", True)
         return value.strip().lower() not in {"false", "0", "no", "off"} if isinstance(value, str) else bool(value)

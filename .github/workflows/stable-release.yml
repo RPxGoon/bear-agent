@@ -654,7 +654,7 @@ jobs:
       - name: Verify the accepted packages and stage the Termux pool
         run: python -m scripts.bundles.release_artifacts publish --root verified
       - name: Publish the canary and advance its channels
-        # The macOS feed merge parses YAML (hermes_yaml -> ruamel); the node toolchain has none.
+        # The macOS feed merge parses YAML (bear_yaml -> ruamel); the node toolchain has none.
         run: python -m scripts.ci.python_packages ruamel.yaml==0.18.17 -- -m scripts.releases.channel_releases canary
         env:
           GH_TOKEN: ${{ github.token }}
@@ -711,7 +711,7 @@ jobs:
         with:
           cache-python: false
       - name: Publish Linux canary updater feeds when both arches passed
-        # Feed parsing/rewriting uses hermes_yaml (ruamel); bootstrap Python has none.
+        # Feed parsing/rewriting uses bear_yaml (ruamel); bootstrap Python has none.
         run: python -m scripts.ci.python_packages ruamel.yaml==0.18.17 -- -m scripts.releases.linux publish
 
   stage-linux-evidence:
@@ -757,7 +757,7 @@ jobs:
         with:
           cache-python: false
       - name: Record Linux stable smoke evidence receipt
-        # Feed validation uses hermes_yaml (ruamel); bootstrap Python has none.
+        # Feed validation uses bear_yaml (ruamel); bootstrap Python has none.
         run: python -m scripts.ci.python_packages ruamel.yaml==0.18.17 -- -m scripts.releases.linux record-evidence
 
   publish-commit:
@@ -943,7 +943,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Reconcile ordered stable publication
         if: needs.admit.outputs.policy == 'stable'
-        # The macOS feed merge parses YAML (hermes_yaml -> ruamel); the node toolchain has none.
+        # The macOS feed merge parses YAML (bear_yaml -> ruamel); the node toolchain has none.
         run: python -m scripts.ci.python_packages ruamel.yaml==0.18.17 -- -m scripts.releases.sequencer
         env:
           GH_TOKEN: ${{ github.token }}

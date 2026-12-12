@@ -12,7 +12,7 @@ import { $activeGatewayProfile, $profiles } from '@/store/profile'
 import { setGatewayState } from '@/store/session'
 import { $settingsScopeOverride } from '@/store/settings-scope'
 import { $shellChoice } from '@/store/shell-variant'
-import type { ProfileInfo } from '@/types/hermes'
+import type { ProfileInfo } from '@/types/bear'
 
 import { $routineSheet, closeRoutineSheet } from '../routines/routines-store'
 

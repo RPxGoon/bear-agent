@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { RICH_INPUT_SLOT } from '@/app/chat/composer/rich-editor'
-import type { HermesGateway } from '@/hermes'
+import type { HermesGateway } from '@/bear'
 import { handleApprovalKey, releaseApprovalKey } from '@/lib/keybinds/approval-keys'
 import { $gateway } from '@/store/gateway'
 import {

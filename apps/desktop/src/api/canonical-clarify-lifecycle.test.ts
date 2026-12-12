@@ -8,7 +8,7 @@ import { $clarifyRequests } from '@/store/clarify'
 import { $gateway } from '@/store/gateway'
 import { answerParkedCard } from '@/store/parked-card-answers'
 import { resetServerRequestsForTests } from '@/store/server-requests'
-import type { SessionResumeResult } from '@/types/hermes'
+import type { SessionResumeResult } from '@/types/bear'
 
 import { CanonicalDesktopProtocol } from './canonical-protocol'
 import { HermesGateway } from './client'

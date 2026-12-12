@@ -108,7 +108,7 @@ class TestMantleSigV4SessionReuse:
         """A -> B -> A -> B over two routed homes through one signer: each home signs with its own
         AWS_PROFILE's credentials and resolves them once (main: once per request)."""
         from agent import secret_scope
-        from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+        from bear_constants import reset_hermes_home_override, set_hermes_home_override
         log = _credential_process_profile(tmp_path, monkeypatch, "alpha", "beta")
         monkeypatch.setenv("AWS_PROFILE", "alpha")  # the launch profile's ambient identity
         monkeypatch.setattr(secret_scope, "_MULTIPLEX_ACTIVE", True)

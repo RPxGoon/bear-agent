@@ -20,7 +20,7 @@ import { $sessions, $sessionsLoadError, $sessionsLoading } from '@/store/session
 import { $shellChoice } from '@/store/shell-variant'
 import { $signInFailed, $visitorAccess } from '@/store/visitor-access'
 import { ThemeProvider } from '@/themes/context'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import { ComposerModelRow } from '../chat/composer/controls'
 import type { ChatBarState } from '../chat/composer/types'

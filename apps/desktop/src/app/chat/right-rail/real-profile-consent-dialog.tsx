@@ -12,7 +12,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import type { HermesConnection } from '@/global'
-import { saveHermesConfigRecord } from '@/hermes'
+import { saveHermesConfigRecord } from '@/bear'
 import { useI18n } from '@/i18n'
 import { Check, Globe } from '@/lib/icons'
 import { claimPreviewSigninsSync, syncPreviewSignins } from '@/lib/preview-signins'

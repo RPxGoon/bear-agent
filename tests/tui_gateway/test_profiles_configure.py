@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-import hermes_yaml as yaml
+import bear_yaml as yaml
 
 from tui_gateway import server
 
@@ -47,9 +47,9 @@ def _described() -> dict:
 def test_describe_matches_the_runtime_once_legacy_disabled_is_migrated(profile_dir):
     """Describe reads ``enabled``; a legacy ``disabled: true`` reads as off, and the config
     migration turns it into the ``enabled: false`` the runtime resolver honours."""
-    from hermes_cli.config_migrations import run_migrations
+    from bear_cli.config_migrations import run_migrations
     from tools.toolsets import enabled_mcp_server_names
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
     _write_mcp(profile_dir, {
         "on": {"command": "on", "enabled": True},

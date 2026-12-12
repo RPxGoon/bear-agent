@@ -42,7 +42,7 @@ import { useConfirmDelete } from "@nous-research/ui/hooks/use-confirm-delete";
 import { ConfirmDialog } from "@nous-research/ui/ui/components/confirm-dialog";
 import { useModalBehavior } from "@/hooks/useModalBehavior";
 import { DeleteConfirmDialog } from "@/components/DeleteConfirmDialog";
-import { HermesConsoleModal } from "@/components/HermesConsoleModal";
+import { BearConsoleModal } from "@/components/BearConsoleModal";
 import { BackendMigrationCard } from "@/components/BackendMigrationCard";
 import { MultiplexMigrateOffer } from "@/components/MultiplexMigrateOffer";
 import { cn, themedBody } from "@/lib/utils";
@@ -832,7 +832,7 @@ export default function SystemPage() {
         description="Remove this hook from config and revoke its consent? It stops firing on the next restart."
         loading={hookDelete.isDeleting}
       />
-      <HermesConsoleModal
+      <BearConsoleModal
         open={consoleOpen}
         onClose={() => setConsoleOpen(false)}
       />

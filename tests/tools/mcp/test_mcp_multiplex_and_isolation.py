@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from agent.secret_scope import set_multiplex_active
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 from tests.tools.mcp.fixtures import RunningFakeHttpMcpServer, reset_mcp_state
 from tools.mcp.manager import discover_mcp_tools, mcp_servers_ready
 from tools.mcp.models import _resolve_server_key, get_runtime_store

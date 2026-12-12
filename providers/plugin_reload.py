@@ -33,8 +33,8 @@ import threading
 import uuid
 from pathlib import Path
 
-from hermes_cli.home_data_layout import PROVIDER_PLUGIN_SNAPSHOT_PARTS
-from hermes_constants import get_default_hermes_root, mkdir_under_hermes_home
+from bear_cli.home_data_layout import PROVIDER_PLUGIN_SNAPSHOT_PARTS
+from bear_constants import get_default_hermes_root, mkdir_under_hermes_home
 
 logger = logging.getLogger(__name__)
 
@@ -190,8 +190,8 @@ def import_into_layer(plugin_dir: Path, source: str, base_name: str) -> None:
     (it would find the module already in ``sys.modules``, still executing into the first thread's staging
     layer, and publish its own EMPTY staging layer over those registrations), so it waits for that import
     instead. The wait is bounded and no lock is held while plugin code runs: the importing thread may block
-    on a module lock the waiting thread holds (a plugin importing ``hermes_cli.auth`` while the waiter is
-    mid-``import hermes_cli.auth``, whose import lists providers), a cycle the import system cannot see.
+    on a module lock the waiting thread holds (a plugin importing ``bear_cli.auth`` while the waiter is
+    mid-``import bear_cli.auth``, whose import lists providers), a cycle the import system cannot see.
     A waiter that gives up publishes nothing, so the importer's registrations still land when it completes.
     """
     import providers as P

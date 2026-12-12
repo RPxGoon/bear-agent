@@ -30,7 +30,7 @@ import type { HermesConnection } from '@/global'
 import { readKey, writeKey } from '@/lib/storage'
 import { $sessionListProfileScope, ALL_PROFILES, normalizeProfileKey } from '@/store/profile'
 import { $connection, $sessions, setSessions, setSessionsLoading } from '@/store/session'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 export const SIDEBAR_SNAPSHOT_VERSION = 1
 export const SIDEBAR_SNAPSHOT_KEY_PREFIX = 'hermes.desktop.sidebar.snapshot.v1'

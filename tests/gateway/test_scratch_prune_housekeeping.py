@@ -12,7 +12,7 @@ import time
 from types import SimpleNamespace
 
 import gateway.run as gateway_run
-from hermes_constants import get_scratch_dir
+from bear_constants import get_scratch_dir
 
 
 class _OneTickStopEvent:
@@ -28,7 +28,7 @@ class _OneTickStopEvent:
 
 
 def test_housekeeping_prunes_every_served_home_again_once_its_hour_is_up(scratch_prune_spawns, tmp_path, monkeypatch):
-    import hermes_constants as constants
+    import bear_constants as constants
     from agent.checkpoints import maintenance as checkpoint_maintenance
 
     launch = tmp_path / "launch"

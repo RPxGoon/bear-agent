@@ -1,7 +1,7 @@
 import { atom } from 'nanostores'
 
 import type { ProfileScope } from '@/api/client'
-import { getActionStatus, getStatus, hermesApi, restartGateway } from '@/hermes'
+import { getActionStatus, getStatus, hermesApi, restartGateway } from '@/bear'
 import { translateNow } from '@/i18n'
 import { sharedGatewayProfiles } from '@/lib/shared-gateway-restart'
 import { isSignedOutStatus } from '@/lib/signed-out-status'
@@ -13,7 +13,7 @@ import {
 import { confirm } from '@/store/confirm'
 import { reconnectGateway } from '@/store/gateway-reconnect'
 import { notify, notifyError } from '@/store/notifications'
-import type { ActionResponse } from '@/types/hermes'
+import type { ActionResponse } from '@/types/bear'
 
 const POLL_ATTEMPTS = 18
 const POLL_INTERVAL_MS = 1200

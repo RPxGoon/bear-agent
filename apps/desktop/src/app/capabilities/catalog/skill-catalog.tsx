@@ -3,13 +3,13 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
 import { capabilityScoped } from '@/api/client'
 import { Loader } from '@/components/ui/loader'
-import { getOfficialSkills, getSkillHubUpdates, type ProfileScope, profileScopeKey } from '@/hermes'
+import { getOfficialSkills, getSkillHubUpdates, type ProfileScope, profileScopeKey } from '@/bear'
 import { useI18n } from '@/i18n'
 import { memoArgs } from '@/lib/memo-args'
 import { HUB_SOURCES_KEY, installHubSkill, notifyHubActionFailed, OFFICIAL_SKILLS_KEY } from '@/store/hub-actions'
 import { notify } from '@/store/notifications'
 import { usePortalShell } from '@/store/shell-variant'
-import type { SkillHubSourcesResponse, SkillInfo } from '@/types/hermes'
+import type { SkillHubSourcesResponse, SkillInfo } from '@/types/bear'
 
 import { skillSearchTerms, usageOf } from '../skills/skills-data'
 

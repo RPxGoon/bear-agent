@@ -34,7 +34,7 @@ select an agent payload.
 ## Build and packaging entrypoints
 
 Source updates and source UI launches use the same dependency provider and
-product builders. `hermes_cli/source_build.py` selects the workspace union,
+product builders. `bear_cli/source_build.py` selects the workspace union,
 prepares it once, then invokes the shared recipes. An update builds TUI and
 web, plus the local desktop app when one was present before the update.
 Desktop packaging still belongs to the local desktop adapter.
@@ -248,7 +248,7 @@ admission, generation selection, and transaction state. Both paths use
 
 Native payloads contain `hermes-agent`, `tools`, `venv`, `pm-runtime`, `bin`,
 `uv-cache`, and their manifests/facts. Copied frontend assets live at
-`hermes-agent/hermes_cli/tui_dist/` and `hermes-agent/hermes_cli/web_dist/`;
+`hermes-agent/bear_cli/tui_dist/` and `hermes-agent/bear_cli/web_dist/`;
 desktop bundles also carry the Webapp at `hermes-agent/apps/desktop/dist-webapp/`,
 which `bear webapp` serves as shipped and never rebuilds.
 The TUI asset directory contains `entry.js` and module-mode package metadata.
@@ -260,8 +260,8 @@ desktop payload by ~200 MiB per architecture (~420 MiB on the Windows universal
 44.7 1 GiB limit (v0.22.0 ships Electron 40).
 
 Docker keeps its existing TUI product at `/opt/hermes/ui-tui` and web output
-at `/opt/hermes/hermes_cli/web_dist`. The assembler also plants its shared TUI
-asset layout beneath `hermes_cli/tui_dist`. Venv command symlinks preserve the
+at `/opt/hermes/bear_cli/web_dist`. The assembler also plants its shared TUI
+asset layout beneath `bear_cli/tui_dist`. Venv command symlinks preserve the
 paths used by s6 and the privilege-drop shim.
 
 The Docker frontend stage owns pnpm workspace dependencies and compilation. The

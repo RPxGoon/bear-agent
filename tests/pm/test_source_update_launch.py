@@ -18,7 +18,7 @@ import sys
 import pytest
 
 import pm
-from hermes_cli import venv_sync
+from bear_cli import venv_sync
 from gateway.restart import GATEWAY_FATAL_CONFIG_EXIT_CODE
 from pm.environments import install_state_dir, runtime_facts_path, selected_venv, site_packages
 from pm import paths
@@ -63,10 +63,10 @@ def source_launch(tmp_path, monkeypatch, isolated_python):
         json.dumps({"updateMechanism": "self"}), encoding="utf-8",
     )
     # The startup heal hands the shared completion tail (launchers, products,
-    # maintenance) to the checkout's own hermes_cli/source_completion.py. This
+    # maintenance) to the checkout's own bear_cli/source_completion.py. This
     # source slice has no products; record the hand-off instead of running it.
-    (root / "hermes_cli").mkdir()
-    (root / "hermes_cli" / "source_completion.py").write_text(
+    (root / "bear_cli").mkdir()
+    (root / "bear_cli" / "source_completion.py").write_text(
         "import json, sys\n"
         f"open({str(tmp_path / 'completion-calls')!r}, 'a').write(json.dumps(sys.argv[1:]) + '\\n')\n",
         encoding="utf-8",
@@ -98,11 +98,11 @@ def source_launch(tmp_path, monkeypatch, isolated_python):
 @pytest.mark.platforms("posix")
 @pytest.mark.parametrize("update", ["launch", "sync", "pm-update"])
 def test_source_python_pin_update_survives_real_gc(source_launch, tmp_path, monkeypatch, update):
-    from hermes_cli import _launchers
+    from bear_cli import _launchers
     from pm.cli import cmd_gc
     from pm.lock import Lockfile
     from pm.store import current_target, tree_digest
-    from tests.hermes_cli.test_source_launcher_publication import BOOT_FILES
+    from tests.bear_cli.test_source_launcher_publication import BOOT_FILES
 
     root, old_python, _ = source_launch
     repository = Path(__file__).resolve().parents[2]
@@ -183,7 +183,7 @@ def test_source_python_pin_update_survives_real_gc(source_launch, tmp_path, monk
 
 @pytest.mark.platforms("posix")
 def test_launcher_publication_failure_retries_without_rebuilding_dependencies(source_launch, monkeypatch):
-    from hermes_cli import _launchers
+    from bear_cli import _launchers
 
     root, store_python, _ = source_launch
     with monkeypatch.context() as failed_publication:
@@ -275,7 +275,7 @@ def test_process_spawned_by_the_update_commits_dependencies_but_not_the_tail(sou
     """A process an update spawns before its dependencies are current (its restarted gateway)
     must not boot on a tree built for another interpreter; it syncs, but leaves the tail alone."""
     import time
-    from hermes_cli.update_lock import update_marker_path
+    from bear_cli.update_lock import update_marker_path
     from pm.environments import committed_venv
 
     root, store_python, _ = source_launch
@@ -370,7 +370,7 @@ def test_real_bootstrap_reexecs_before_app_imports(source_launch, tmp_path, isol
     repository = Path(__file__).resolve().parents[2]
     # Copy the real bootstrap so it owns this disposable source install. The
     # other modules remain real checkout imports; only acquisition is injected.
-    shutil.copy2(repository / "hermes_bootstrap.py", root / "hermes_bootstrap.py")
+    shutil.copy2(repository / "bear_bootstrap.py", root / "bear_bootstrap.py")
     (root / "launch_test_tools.py").write_text(
         "import sys\n"
         "from pathlib import Path\n"
@@ -384,11 +384,11 @@ def test_real_bootstrap_reexecs_before_app_imports(source_launch, tmp_path, isol
     entry = root / "launch_probe.py"
     entry.write_text(
         "import launch_test_tools\n"
-        "import hermes_bootstrap\n"
+        "import bear_bootstrap\n"
         "import json, sys\n"
         "from pathlib import Path\n"
         "from pm.environments import selected_venv, site_packages\n"
-        "from hermes_cli.venv_sync import prepare_launch\n"
+        "from bear_cli.venv_sync import prepare_launch\n"
         "root = Path(__file__).parent\n"
         "selected = selected_venv(root)\n"
         "print(json.dumps({'executable': sys.executable, 'args': sys.argv[1:],\n"
@@ -455,9 +455,9 @@ def test_real_bootstrap_reexecs_before_app_imports(source_launch, tmp_path, isol
 
 
 def _bootstrap_entry(root, tmp_path, worker_command, setup=""):
-    """A script that boots the real hermes_bootstrap in *root*, after *setup* runs."""
+    """A script that boots the real bear_bootstrap in *root*, after *setup* runs."""
     repository = Path(__file__).resolve().parents[2]
-    shutil.copy2(repository / "hermes_bootstrap.py", root / "hermes_bootstrap.py")
+    shutil.copy2(repository / "bear_bootstrap.py", root / "bear_bootstrap.py")
     (root / "launch_test_tools.py").write_text(
         "import sys\n"
         "from pathlib import Path\n"
@@ -471,7 +471,7 @@ def _bootstrap_entry(root, tmp_path, worker_command, setup=""):
     entry = root / "launch_probe.py"
     entry.write_text(
         "import launch_test_tools\n"
-        "import hermes_bootstrap\n"
+        "import bear_bootstrap\n"
         "import json, sys\n"
         "print(json.dumps({'executable': sys.executable, 'args': sys.argv[1:]}))\n",
         encoding="utf-8",
@@ -515,7 +515,7 @@ def test_failed_launch_completion_degrades_to_a_warning(source_launch, tmp_path,
 def test_completion_retry_backoff_and_cap(tmp_path, monkeypatch):
     """Consecutive completion-tail failures back off and finally stop self-starting (#122206:
     an environment where every launch re-runs a doomed ~4-minute tail)."""
-    from hermes_cli import venv_sync
+    from bear_cli import venv_sync
 
     monkeypatch.setattr(venv_sync, "completion_pending_path",
                         lambda root: tmp_path / "source-completion-pending")
@@ -555,7 +555,7 @@ def test_capped_completion_attempts_leave_marker_for_explicit_update(source_laun
     """Past the retry cap a launch must NOT re-run the tail; it keeps the pending marker
     and points the operator at `bear update` instead of burning another doomed attempt."""
     root, store_python, _ = source_launch
-    from hermes_cli.venv_sync import (
+    from bear_cli.venv_sync import (
         _completion_attempts_path,
         arm_completion,
         completion_pending_path,
@@ -582,12 +582,12 @@ def test_capped_completion_attempts_leave_marker_for_explicit_update(source_laun
 def test_failed_tail_attempt_is_counted_and_success_clears_it(source_launch, tmp_path, monkeypatch, capsys):
     """A failing completion tail records the attempt; the successful retry clears the record."""
     root, store_python, _ = source_launch
-    from hermes_cli.venv_sync import _completion_attempts_path, arm_completion, completion_pending_path
+    from bear_cli.venv_sync import _completion_attempts_path, arm_completion, completion_pending_path
 
     pm.sync_venv(["all"], explicit=True, project_root=root)
     arm_completion(root)
     # The tail script the fixture records calls with — make it fail, then succeed.
-    calls = (root / "hermes_cli" / "source_completion.py")
+    calls = (root / "bear_cli" / "source_completion.py")
     original = calls.read_text(encoding="utf-8")
     calls.write_text("import sys\nsys.exit(3)\n", encoding="utf-8")
     with pytest.raises(RuntimeError, match="source update completion failed"):
@@ -642,7 +642,7 @@ def test_successful_sync_of_the_same_inputs_retires_their_failed_sync_record(sou
 def test_a_borrowing_roots_failing_sync_stops_at_the_retry_cap(source_launch, tmp_path, monkeypatch):
     """A borrowing root's sync that keeps raising is counted, and past the cap a launch neither
     syncs again nor takes the update lock (#140902)."""
-    from hermes_cli import update_lock
+    from bear_cli import update_lock
     from pm import environments
 
     root, _store_python, _ = source_launch

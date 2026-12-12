@@ -1,5 +1,5 @@
 import { $apiRequestScope, resolveOwnerNow } from '@/api/client'
-import { getHermesConfigRecord, getProfileSoul, getSkills, getToolsets } from '@/hermes'
+import { getHermesConfigRecord, getProfileSoul, getSkills, getToolsets } from '@/bear'
 import { queryClient } from '@/lib/query-client'
 import { $activeConnectionId } from '@/store/connections'
 import { $defaultProfileRoute } from '@/store/default-profile'

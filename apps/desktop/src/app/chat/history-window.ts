@@ -9,7 +9,7 @@ import {
   windowMarks
 } from '@/components/assistant-ui/thread/timeline-index'
 import { type ChatMessage, toChatMessages } from '@/lib/chat-messages'
-import type { SessionMessage, SessionMessagesResponse } from '@/types/hermes'
+import type { SessionMessage, SessionMessagesResponse } from '@/types/bear'
 
 import { mergeNewerTranscriptPage, mergeOlderTranscriptPage } from './transcript-backfill'
 

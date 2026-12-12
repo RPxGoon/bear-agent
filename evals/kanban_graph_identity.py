@@ -25,12 +25,12 @@ def main():
                 cwd=args.repo, env=env, check=False,
             ).returncode
     sys.path.insert(0, str(args.repo))
-    from hermes_cli import kanban_db as kb, kanban_db_connect as kbc
-    from hermes_cli.kanban_db_dispatch import dispatch_once
+    from bear_cli import kanban_db as kb, kanban_db_connect as kbc
+    from bear_cli.kanban_db_dispatch import dispatch_once
     from tools.kanban_tools import _handle_create
-    from hermes_cli.kanban_decompose import _apply_fanout, _Routing
-    graph = importlib.import_module("hermes_cli.kanban_db_graph") if (args.repo / "hermes_cli/kanban_db_graph.py").exists() else kb
-    decompose = graph.decompose_triage_task
+    from bear_cli.kanban_decompose import _apply_fanout, _Routing
+    graph = importlib.import_module("bear_cli.kanban_db_graph") if (args.repo / "bear_cli/kanban_db_graph.py").exists() else kb
+    decompose = graph.decompose_triage_task  # ty: ignore[missing-union-attribute]  # older trees keep it in kanban_db
     specs = [{"title": "work", "assignee": "default"}]
     with kbc.connect_closing() as conn:
         parent = kb.create_task(conn, title="prerequisite", tenant="business-a")

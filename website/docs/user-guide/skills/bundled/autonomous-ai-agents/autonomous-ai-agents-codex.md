@@ -23,7 +23,7 @@ Want the full side-by-side? Read [Bear Agent vs Codex](https://github.com/RPxGoo
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `Coding-Agent`, `Codex`, `OpenAI`, `Code-Review`, `Refactoring` |
-| Related skills | [`claude-code`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md), [`hermes-agent`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md) |
+| Related skills | [`claude-code`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md), [`bear-agent`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-bear-agent.md) |
 
 ## Reference: full SKILL.md
 

@@ -470,7 +470,7 @@ class TeamsAdapter(BasePlatformAdapter):
         """Bot Framework bearer token (client credentials), cached until ~5 min before expiry; connector
         attachments are NOT pre-authenticated, unlike SharePoint downloadUrls. The lock is created lazily
         because ``asyncio.Lock()`` in __init__ may bind the wrong loop."""
-        from hermes_time import deadline_clock
+        from bear_time import deadline_clock
         import httpx
         if self._bf_token_lock is None:
             self._bf_token_lock = asyncio.Lock()
@@ -847,9 +847,9 @@ _SETUP_INTRO = (  # "" → blank line
 
 
 def interactive_setup() -> None:
-    from hermes_cli.config import get_env_value, save_env_value
-    from hermes_cli.cli_output import prompt, prompt_yes_no, print_info, print_success, print_warning
-    from hermes_cli.setup_platforms import declines_reconfigure
+    from bear_cli.config import get_env_value, save_env_value
+    from bear_cli.cli_output import prompt, prompt_yes_no, print_info, print_success, print_warning
+    from bear_cli.setup_platforms import declines_reconfigure
     if declines_reconfigure("Teams", "Reconfigure Teams?", "TEAMS_CLIENT_ID"):
         return
     for line in _SETUP_INTRO:

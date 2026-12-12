@@ -21,7 +21,7 @@ import logging
 import time
 from typing import List, Optional
 
-from hermes_constants import get_hermes_home, get_process_hermes_home
+from bear_constants import get_hermes_home, get_process_hermes_home
 
 logger = logging.getLogger("gateway.run")
 

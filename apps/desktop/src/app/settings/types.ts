@@ -1,8 +1,8 @@
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 
-import type { HermesGateway } from '@/hermes'
+import type { HermesGateway } from '@/bear'
 import type { IconComponent } from '@/lib/icons'
-import type { EnvVarInfo } from '@/types/hermes'
+import type { EnvVarInfo } from '@/types/bear'
 
 export type SettingsView =
   | 'about'

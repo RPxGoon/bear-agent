@@ -11,9 +11,9 @@ from pathlib import Path
 
 import pytest
 
-import hermes_cli.auth
+import bear_cli.auth
 import providers
-from hermes_cli import auth_oauth_pkce_plugin as pkce
+from bear_cli import auth_oauth_pkce_plugin as pkce
 from providers import register_provider
 from providers.base import ProviderProfile
 
@@ -31,10 +31,10 @@ def test_solstice_is_off_every_discovery_surface_until_signed_in_but_always_reso
     home = tmp_path / "hermes"
     home.mkdir()
     monkeypatch.setenv("HERMES_HOME", str(home))
-    from hermes_cli.models import list_available_providers
-    from hermes_cli.models_catalog_static import listed_canonical_providers
-    from hermes_cli.provider_catalog import provider_catalog
-    from hermes_cli.web_routers.oauth import _build_oauth_catalog
+    from bear_cli.models import list_available_providers
+    from bear_cli.models_catalog_static import listed_canonical_providers
+    from bear_cli.provider_catalog import provider_catalog
+    from bear_cli.web_routers.oauth import _build_oauth_catalog
 
     def surfaces() -> dict[str, bool]:
         return {
@@ -47,8 +47,8 @@ def test_solstice_is_off_every_discovery_surface_until_signed_in_but_always_reso
     assert providers.get_provider_profile("solstice").hidden is True
     assert surfaces() == dict.fromkeys(surfaces(), False)
     # Typed paths never consult the gate: a user who names it can sign in and run it.
-    assert hermes_cli.auth.resolve_provider("solstice") == "solstice"
-    assert hermes_cli.auth.resolve_provider("solstice-oauth") == "solstice"
+    assert bear_cli.auth.resolve_provider("solstice") == "solstice"
+    assert bear_cli.auth.resolve_provider("solstice-oauth") == "solstice"
 
     _write_pool(home, "solstice", _pool_row("solstice", access="ya29.x", expires_at_ms=int(time.time() * 1000) + 3_600_000))
     assert surfaces() == dict.fromkeys(surfaces(), True)
@@ -72,7 +72,7 @@ def test_brokered_opaque_bearer_rotates_on_stored_expiry_and_keeps_the_refresh_t
     cfg = pkce.OAuthPKCEConfig(client_id="", authorize_url="", token_url="", token_request=broker)
     register_provider(ProviderProfile(name=name, auth_type="oauth_external", base_url="https://example.invalid/v1",
                                       auth_handler=pkce.pkce_auth_handler(cfg), refresh_credential=pkce.pkce_refresh_credential(cfg)))
-    request.addfinalizer(lambda: (providers._REGISTRY.pop(name, None), hermes_cli.auth.PROVIDER_REGISTRY.pop(name, None)))
+    request.addfinalizer(lambda: (providers._REGISTRY.pop(name, None), bear_cli.auth.PROVIDER_REGISTRY.pop(name, None)))
 
     now_ms = int(time.time() * 1000)
     _write_pool(home, name, _pool_row(name, access="ya29.live", expires_at_ms=now_ms + 3_600_000))
@@ -89,7 +89,7 @@ def test_brokered_opaque_bearer_rotates_on_stored_expiry_and_keeps_the_refresh_t
     # A grant the broker rejects is DEAD and stays DEAD through the inference 401 that follows (never re-benched
     # as EXHAUSTED, which would replay the dead token every cooldown).
     from agent.credential_pool import STATUS_DEAD
-    from hermes_cli.auth_constants import AuthError
+    from bear_cli.auth_constants import AuthError
 
     def dead_broker(grant: dict) -> dict:
         raise AuthError("rejected", provider=name, code="invalid_grant", relogin_required=True)
@@ -112,7 +112,7 @@ def test_signed_in_solstice_picker_row_is_the_plugin_list_in_order(monkeypatch, 
     home.mkdir()
     monkeypatch.setenv("HERMES_HOME", str(home))
     _write_pool(home, "solstice", _pool_row("solstice", access="ya29.x", expires_at_ms=int(time.time() * 1000) + 3_600_000))
-    from hermes_cli.model_switch_providers import list_authenticated_providers
+    from bear_cli.model_switch_providers import list_authenticated_providers
 
     profile = providers.get_provider_profile("solstice")
     assert profile is not None
@@ -139,14 +139,14 @@ def test_solstice_targets_v1beta_and_lists_exactly_the_served_models():
      ("gemini-flash-lite-latest", ["minimal", "low", "medium", "high"])],
 )
 def test_setup_effort_picker_offers_exactly_each_models_levels(model, efforts):
-    from hermes_cli.main_provider_setup import _main_model_reasoning_efforts
+    from bear_cli.main_provider_setup import _main_model_reasoning_efforts
 
     assert _main_model_reasoning_efforts(model, "solstice") == efforts
 
 
 def test_setup_effort_picker_keeps_the_generic_ladder_for_an_unlisted_model(monkeypatch):
-    from hermes_cli.main_provider_setup import _main_model_reasoning_efforts
-    from hermes_constants import VALID_REASONING_EFFORTS
+    from bear_cli.main_provider_setup import _main_model_reasoning_efforts
+    from bear_constants import VALID_REASONING_EFFORTS
 
     monkeypatch.setattr("agent.models_dev.get_model_capabilities", lambda *a, **k: None)
     assert _main_model_reasoning_efforts("gemini-4-xenon", "solstice") == list(VALID_REASONING_EFFORTS)

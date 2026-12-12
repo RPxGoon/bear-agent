@@ -42,9 +42,9 @@ class OptionalSkillSource(SkillSource):
     OPTIONAL_SKILLS_PREFIX = "optional-skills"
 
     def __init__(self, auth: Optional[GitHubAuth] = None):
-        from hermes_constants import get_optional_skills_dir
+        from bear_constants import get_optional_skills_dir
 
-        from hermes_cli._startup_fast import project_root_str
+        from bear_cli._startup_fast import project_root_str
         self._optional_dir = get_optional_skills_dir(Path(project_root_str()) / "optional-skills")
         self._auth = auth
         # GitHubSource for the live-repo fallback, created only when a skill is missing locally.

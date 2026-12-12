@@ -838,7 +838,7 @@ Bear Agent supports Discord voice messages:
 
 For the full setup and operational guide, see:
 - [Voice Mode](../features/voice-mode.md)
-- [Use Voice Mode with Bear](../../guides/use-voice-mode-with-hermes.md)
+- [Use Voice Mode with Bear](../../guides/use-voice-mode-with-bear.md)
 
 ### Voice Channel Audio Effects (ambient + verbal acks)
 

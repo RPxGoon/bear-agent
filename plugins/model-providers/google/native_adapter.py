@@ -46,7 +46,7 @@ from .schema import prepare_gemini_tool_parameters, sanitize_gemini_tool_paramet
 
 logger = logging.getLogger(__name__)
 
-from hermes_cli.version_info import hermes_user_agent
+from bear_cli.version_info import hermes_user_agent
 
 
 def _api_client() -> str:

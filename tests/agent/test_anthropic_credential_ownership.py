@@ -36,8 +36,8 @@ def home(tmp_path, monkeypatch):
     monkeypatch.setenv("HERMES_HOME", str(root))
     for var in ("ANTHROPIC_TOKEN", "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"):
         monkeypatch.delenv(var, raising=False)
-    import hermes_constants
-    hermes_constants._default_hermes_root_memo = None  # type: ignore[attr-defined]
+    import bear_constants
+    bear_constants._default_hermes_root_memo = None  # type: ignore[attr-defined]
     (root / "config.yaml").write_text(f"model:\n  default: {MODEL}\n  provider: anthropic\n")
     return tmp_path
 

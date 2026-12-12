@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, expect, test, vi } from 'vitest'
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   getActionStatus: vi.fn(),
   installSkillFromHub: vi.fn(),
   scanSkillHub: vi.fn(),
@@ -25,7 +25,7 @@ beforeEach(() => clearNotifications())
 // must turn it into a cause and a next step — `--force` does not exist on the
 // Desktop route, so it must never be the remedy shown.
 
-// Current CLI (`hermes_cli/skills_hub.py::_scan_block_message`): "Not installed:"
+// Current CLI (`bear_cli/skills_hub.py::_scan_block_message`): "Not installed:"
 // label + plain sentence; the "never installs unverified" clause marks the
 // hard-block (unverified source) case.
 test('the current CLI "Not installed:" tail parses into findings + trust', () => {

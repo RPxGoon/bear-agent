@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   save: vi.fn()
 }))
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   saveHermesConfig: (config: Record<string, unknown>) => mocks.save(config)
 }))
 

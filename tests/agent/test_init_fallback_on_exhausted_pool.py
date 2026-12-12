@@ -377,7 +377,7 @@ def test_init_fallback_rung_keeps_its_explicit_key_and_own_timeout(tmp_path, mon
     from agent import anthropic_adapter
     from agent.agent_runtime_helpers import restore_primary_runtime
     from agent.credential_pool import CredentialPool
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     (get_hermes_home() / "config.yaml").write_text(
         "providers:\n  openai-codex:\n    request_timeout_seconds: 7\n"
         f"  {rung}:\n    request_timeout_seconds: 300\n", encoding="utf-8")

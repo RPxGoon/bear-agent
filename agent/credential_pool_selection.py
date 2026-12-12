@@ -11,7 +11,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, Iterator, Optional, TYPE_CHECKING, TypeVar
 
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from utils.files import probe_atomic_write
 
 if TYPE_CHECKING:
@@ -34,7 +34,7 @@ def _serving(entries: list, endpoint_url: Optional[str], as_called: AsCalled = N
         return entries
     if as_called is None:
         return [e for e in entries if serves(e, endpoint_url)]
-    from hermes_cli.route_identity import normalize_route_base_url as norm
+    from bear_cli.route_identity import normalize_route_base_url as norm
     target = norm(as_called(endpoint_url))
     return [e for e in entries
             if not (url := getattr(e, "runtime_base_url", None) or getattr(e, "base_url", None)) or norm(as_called(url)) == target]
@@ -43,7 +43,7 @@ def _serving(entries: list, endpoint_url: Optional[str], as_called: AsCalled = N
 def borrowed_pool_root(provider: str) -> Optional[Path]:
     """Root auth.json that owns *provider*'s rows when this profile borrows a single-use pool, else None (active store)."""
     from agent.credential_pool import _borrowed_single_use_pool_root, _profile_owns_pool_provider
-    from hermes_cli.auth_oauth_grants import uses_single_use_refresh_grants
+    from bear_cli.auth_oauth_grants import uses_single_use_refresh_grants
     if uses_single_use_refresh_grants(provider) and not _profile_owns_pool_provider(provider):
         return _borrowed_single_use_pool_root()
     return None
@@ -66,7 +66,7 @@ class CredentialPoolSelectionMixin:
         ``counters`` also takes the store's order, which other runtimes advance between this pool's loads, and the
         caller's pick and write then happen under the same lock.
         """
-        from hermes_cli.auth import _auth_store_lock, _entry_ids, read_credential_pool
+        from bear_cli.auth import _auth_store_lock, _entry_ids, read_credential_pool
         if self._store_seen is None:
             yield
             return
@@ -122,8 +122,8 @@ class CredentialPoolSelectionMixin:
         claude_code commits to the external CLI's file and Nous refreshes through its own store path: not probed.
         """
         from agent.credential_pool import _singleton_target_for_entry
-        from hermes_cli import auth as auth_mod
-        from hermes_cli.auth_oauth_grants import uses_single_use_refresh_grants
+        from bear_cli import auth as auth_mod
+        from bear_cli.auth_oauth_grants import uses_single_use_refresh_grants
         if self.provider == "nous" or entry.source == "claude_code" or not uses_single_use_refresh_grants(self.provider):
             return True
         root = borrowed_pool_root(self.provider)
@@ -147,7 +147,7 @@ class CredentialPoolSelectionMixin:
     def _enter_store_locks(self, timeout_seconds: float) -> contextlib.ExitStack:
         """The active store's lock, then root's when this profile borrows root's single-use rows."""
         from agent.credential_pool import _pool_owner_lock
-        from hermes_cli.auth import _auth_store_lock
+        from bear_cli.auth import _auth_store_lock
         stores = contextlib.ExitStack()
         try:
             stores.enter_context(_auth_store_lock(timeout_seconds=timeout_seconds))
@@ -208,7 +208,7 @@ class CredentialPoolSelectionMixin:
     def _codex_quota_probe_eligible(self, entry: PooledCredential) -> bool:
         """A Codex row in a 429/quota-shaped cooldown, the only kind the early-reopen probe asks about."""
         from agent.credential_pool import STATUS_EXHAUSTED
-        from hermes_cli import auth as auth_mod
+        from bear_cli import auth as auth_mod
         return (self.provider == "openai-codex" and entry.last_status == STATUS_EXHAUSTED
                 and auth_mod._is_codex_rate_limit_shaped(
                     entry.last_error_code, entry.last_error_reason, entry.last_error_message, entry.failure_reason))
@@ -220,7 +220,7 @@ class CredentialPoolSelectionMixin:
         the usage endpoint answers 401 -> None -> cooldown kept. The rotation spends a single-use refresh token, so
         it is deferred to ``_refresh_cooling_codex_grant`` outside the pool lock, never POSTed here.
         """
-        from hermes_cli.auth_codex import _codex_probe_refresh_due
+        from bear_cli.auth_codex import _codex_probe_refresh_due
         return self._codex_quota_probe_eligible(entry) and _codex_probe_refresh_due(
             entry.access_token, entry.refresh_token)
 
@@ -232,8 +232,8 @@ class CredentialPoolSelectionMixin:
         so it is safe on the hot selection path. It never refreshes: an expired token goes through
         ``_refresh_cooling_codex_grant`` first.
         """
-        from hermes_cli import auth as auth_mod
-        from hermes_cli.auth_codex import _codex_pool_route_base_url
+        from bear_cli import auth as auth_mod
+        from bear_cli.auth_codex import _codex_pool_route_base_url
         if not self._codex_quota_probe_eligible(entry) or not entry.access_token:
             return False
         # The row keeps the canonical URL; a gateway key belongs to its route host (#121486). Both calls absorb
@@ -250,8 +250,8 @@ class CredentialPoolSelectionMixin:
         benching the row (``_refresh_expired_codex_probe_token``).
         """
         from agent.credential_pool import STATUS_EXHAUSTED
-        from hermes_cli import auth as auth_mod
-        from hermes_cli.auth_codex import _codex_probe_refresh_due
+        from bear_cli import auth as auth_mod
+        from bear_cli.auth_codex import _codex_probe_refresh_due
         try:
             with self._refresh_locked(self._single_use_refresh_lock_timeout()):
                 synced = self._sync_entry_from_pool_store(self._sync_entry_from_auth_store(entry))
@@ -287,7 +287,7 @@ class CredentialPoolSelectionMixin:
     def _adopt_written_rows(self, written: list[dict[str, Any]]) -> None:
         """After a write: take the rows the store overrode with a peer's newer token pair."""
         from agent.credential_pool import PooledCredential
-        from hermes_cli import auth as auth_mod
+        from bear_cli import auth as auth_mod
         rows = auth_mod._entry_ids(written)
         read_fingerprints = getattr(self._persisted_token_pairs, "fingerprints", {})
         self._persisted_token_pairs = auth_mod._token_pairs_by_id(written)
@@ -533,7 +533,7 @@ POOL_STATUS_EXTRA_FIELDS = ("failure_reason", "cooldown_kind", "transient_strike
 
 def with_disk_status(row: dict[str, Any], disk_entry: dict[str, Any]) -> dict[str, Any]:
     """*row* with *disk_entry*'s status and the extra keys sizing it (absent on disk: dropped, not nulled)."""
-    from hermes_cli.auth import _POOL_STATUS_FIELDS
+    from bear_cli.auth import _POOL_STATUS_FIELDS
     merged = {**row, **{f: disk_entry.get(f) for f in _POOL_STATUS_FIELDS}}
     for field in POOL_STATUS_EXTRA_FIELDS:
         if field in disk_entry:
@@ -548,7 +548,7 @@ def _reconciled(entry: PooledCredential, row: dict[str, Any], counters: bool, *,
     newer one, the larger use count, and with ``counters`` its place in the order (a plain write keeps its own
     round-robin move)."""
     from agent.credential_pool_timestamps import _parse_absolute_timestamp
-    from hermes_cli.auth import _POOL_STATUS_FIELDS, _merge_disk_cooldown_state
+    from bear_cli.auth import _POOL_STATUS_FIELDS, _merge_disk_cooldown_state
     updates: dict[str, Any] = {}
     if health:
         merged = _merge_disk_cooldown_state(entry.to_dict(), row, entry.provider)

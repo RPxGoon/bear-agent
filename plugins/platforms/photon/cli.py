@@ -12,11 +12,11 @@ import subprocess
 import sys
 from typing import Optional
 
-from hermes_cli.colors import Colors, color
+from bear_cli.colors import Colors, color
 
 from . import auth as photon_auth
 from .adapter import sidecar_deps_installed
-from hermes_constants import find_node_executable, with_hermes_node_path
+from bear_constants import find_node_executable, with_hermes_node_path
 from .sidecar_paths import _NPM_ERROR_LOG_MAX_CHARS, _is_in_sealed_bundle, _npm_error_log, _sidecar_dir
 from .sidecar_paths import sealed_bundle_deps_missing
 import contextlib
@@ -227,7 +227,7 @@ def _cmd_setup(args: argparse.Namespace) -> int:
             return rc
     # 7. Enable the platform in config.yaml, or the channel silently stays offline.
     try:
-        from hermes_cli.config import write_platform_config_field
+        from bear_cli.config import write_platform_config_field
         write_platform_config_field("photon", "enabled", True, raw=True)
         print("  ✓ photon platform enabled in config.yaml")
     except Exception as e:
@@ -293,7 +293,7 @@ def _autoconfigure_access(phone: str) -> None:
     """Set PHOTON_ALLOWED_USERS and PHOTON_HOME_CHANNEL to the operator's number, each only
     when unset so a hand-tuned value is never clobbered on re-run."""
     try:
-        from hermes_cli.config import get_env_value, save_env_value
+        from bear_cli.config import get_env_value, save_env_value
     except ImportError:
         return
     for key, label in (("PHOTON_ALLOWED_USERS", "allowlisted your number"),
@@ -331,7 +331,7 @@ def _cmd_status(_args: argparse.Namespace) -> int:
 def _telemetry_enabled() -> bool:
     """PHOTON_TELEMETRY from env / ~/.bear/.env; truthy set mirrors the sidecar's."""
     try:
-        from hermes_cli.config import get_env_value
+        from bear_cli.config import get_env_value
         raw = get_env_value("PHOTON_TELEMETRY")
     except ImportError:
         raw = os.getenv("PHOTON_TELEMETRY")
@@ -345,7 +345,7 @@ def _cmd_telemetry(args: argparse.Namespace) -> int:
         print("  Toggle with `bear photon telemetry on` / `bear photon telemetry off`.")
         return 0
     try:
-        from hermes_cli.config import save_env_value
+        from bear_cli.config import save_env_value
         save_env_value("PHOTON_TELEMETRY", "true" if state == "on" else "false")
     except Exception as e:
         print(f"could not save PHOTON_TELEMETRY: {e}", file=sys.stderr)

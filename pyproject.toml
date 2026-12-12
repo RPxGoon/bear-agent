@@ -56,7 +56,7 @@ dependencies = [
   "ruamel.yaml==0.18.16; python_version >= '3.14'",
   # 0.18.16 only pulls in its C parser below 3.14, so every 3.14 install parsed YAML
   # (plugin manifests, config) in pure Python: ~5 s of gateway startup on 1 vCPU.
-  # Declared where clib ships a cp314 wheel; elsewhere hermes_yaml falls back to pure.
+  # Declared where clib ships a cp314 wheel; elsewhere bear_yaml falls back to pure.
   "ruamel.yaml.clib==0.2.15; python_version >= '3.14' and platform_python_implementation == 'CPython' and (sys_platform == 'darwin' or (sys_platform == 'linux' and platform_machine in 'x86_64 aarch64 i686') or (sys_platform == 'win32' and platform_machine in 'AMD64 x86'))",
   "requests==2.34.2; python_version >= '3.14'",  # CVE-2026-25645
   "jinja2==3.1.6; python_version >= '3.14'",
@@ -166,7 +166,7 @@ dependencies = [
   # the kernel freed memory for a pending ConPTY write or cancels I/O on a reused
   # handle after close; on 3.1.0 a new terminal could open with its output dead.
   "pywinpty>=3.1.2,<4; sys_platform == 'win32' and python_version >= '3.14'",
-  # Desktop SSH's Windows remote runtime (hermes_cli/windows_ssh_runtime.py)
+  # Desktop SSH's Windows remote runtime (bear_cli/windows_ssh_runtime.py)
   # imports win32security/win32file/etc. directly — declare pywin32 rather than
   # relying on the concurrent-log-handler → portalocker transitive chain.
   "pywin32>=306,<312; sys_platform == 'win32' and python_version >= '3.14'",
@@ -207,7 +207,7 @@ dependencies = [
   # processes), pinning ``agent.log`` at the 5 MiB threshold and spamming
   # stderr on every emit (see #44873). ``concurrent-log-handler`` wraps the
   # rename in a cross-process file lock (via ``portalocker``: pywin32 on
-  # Windows) so only one process rotates at a time. ``hermes_logging.py``
+  # Windows) so only one process rotates at a time. ``bear_logging.py``
   # aliases it ONLY on Windows — POSIX renames an open file fine, so stdlib
   # already works there and managed-mode perms depend on its exact lifecycle.
   # Hence the ``sys_platform == 'win32'`` marker: the dep (and its portalocker
@@ -604,8 +604,8 @@ requires = ["setuptools==84.1.0", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project.scripts]
-bear = "hermes_cli.main:main"
-hermes = "hermes_cli.main:main"
+bear = "bear_cli.main:main"
+hermes = "bear_cli.main:main"
 hermes-agent = "agent.legacy_cli:main"
 hermes-acp = "acp_adapter.entry:main"
 
@@ -617,17 +617,17 @@ hermes-acp = "acp_adapter.entry:main"
 opt-in-extras = ["kittentts"]
 
 # What `hermes update` compiles before it moves the checkout to this tree, and again after: the
-# launcher and `hermes_bootstrap` import closure plus the CLI entry modules. Every file listed here
+# launcher and `bear_bootstrap` import closure plus the CLI entry modules. Every file listed here
 # must exist; an update to a tree that lacks one is refused. A change that moves one of these
 # files updates its path here.
 update-startup-files = [
-  "hermes_bootstrap.py", "hermes_cli/_parser.py", "hermes_cli/_launchers.py",
-  "hermes_cli/_early_recovery.py", "hermes_cli/update_lock.py", "hermes_cli/update_custody.py",
-  "hermes_cli/update_handoff.py", "hermes_cli/venv_sync.py", "pm/__init__.py", "pm/environments.py",
-  "hermes_cli/main.py", "hermes_cli/config.py", "hermes_cli/__init__.py",
-  "hermes_cli/web_server.py", "cli.py", "run_agent.py", "model_tools.py", "toolsets.py", "tools/toolsets.py",
-  "hermes_constants.py", "hermes_agent/__init__.py", "hermes_agent/compat/__init__.py",
-  "hermes_agent/compat/finder.py", "hermes_agent/compat/moves.py",
+  "bear_bootstrap.py", "bear_cli/_parser.py", "bear_cli/_launchers.py",
+  "bear_cli/_early_recovery.py", "bear_cli/update_lock.py", "bear_cli/update_custody.py",
+  "bear_cli/update_handoff.py", "bear_cli/venv_sync.py", "pm/__init__.py", "pm/environments.py",
+  "bear_cli/main.py", "bear_cli/config.py", "bear_cli/__init__.py",
+  "bear_cli/web_server.py", "cli.py", "run_agent.py", "model_tools.py", "toolsets.py", "tools/toolsets.py",
+  "bear_constants.py", "bear_agent/__init__.py", "bear_agent/compat/__init__.py",
+  "bear_agent/compat/finder.py", "bear_agent/compat/moves.py", "bear_agent/compat/renamed_roots.py",
 ]
 
 # Per-extra platform gates (settled 2026-09-02): an extra listed here is
@@ -730,8 +730,8 @@ include = [
   "agent.*",
   "tools",
   "tools.*",
-  "hermes_cli",
-  "hermes_cli.*",
+  "bear_cli",
+  "bear_cli.*",
   "gateway",
   "gateway.*",
   "tui_gateway",
@@ -743,10 +743,10 @@ include = [
   "plugins.*",
   "providers",
   "providers.*",
-  "hermes_platform",
-  "hermes_platform.*",
-  "hermes_agent",
-  "hermes_agent.*",
+  "bear_platform",
+  "bear_platform.*",
+  "bear_agent",
+  "bear_agent.*",
   "pm",
   "pm.*",
   "persistence",
@@ -770,7 +770,7 @@ include = [
 ]
 
 [tool.setuptools.package-data]
-hermes_cli = [
+bear_cli = [
   "observability/schemas/*.json",
   "data/*.json",
   "local_runtime/*.json",

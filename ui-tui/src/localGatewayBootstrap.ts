@@ -10,7 +10,7 @@ import type { GatewayConnection } from '@hermes/shared/gateway-client'
 import { pythonHelperPath } from './lib/pythonHelpers.js'
 
 const resolvePython = () => {
-  // Trust HERMES_PYTHON only. The launcher guarantees it: hermes_cli/main.py
+  // Trust HERMES_PYTHON only. The launcher guarantees it: bear_cli/main.py
   // validates it and falls back to its own sys.executable, and the Nix
   // wrapper sets it too. So a TUI started the normal way already knows its
   // interpreter, and scanning VIRTUAL_ENV / .venv here can only find a
@@ -33,7 +33,7 @@ const resolvePython = () => {
 // execFile's error text is `Command failed: …` followed by the child's stderr, hence the line match.
 export const isTerminalBootstrapFailure = (message: string) => /^gateway unavailable: /m.test(message)
 
-// gateway_bootstrap.py answers within its start deadline (60 s, hermes_cli/gateway_runtime.py
+// gateway_bootstrap.py answers within its start deadline (60 s, bear_cli/gateway_runtime.py
 // DEFAULT_ENSURE_TIMEOUT), cold boot included. The helper is killed only after that plus interpreter
 // start, dependency activation and the ticket mint, so a slow start ends in its verdict, not a kill.
 const BOOTSTRAP_ENSURE_DEADLINE_MS = 60_000

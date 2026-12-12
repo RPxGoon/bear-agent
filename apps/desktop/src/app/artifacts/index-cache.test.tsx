@@ -12,8 +12,8 @@ const listAllProfileSessions = vi.fn(async () => ({
 
 const INDEXING = { name: 'Indexing recent session artifacts' }
 
-vi.mock('@/hermes', async () => ({
-  ...(await vi.importActual('@/hermes')),
+vi.mock('@/bear', async () => ({
+  ...(await vi.importActual('@/bear')),
   listAllProfileSessions: () => listAllProfileSessions(),
   getSessionMessages: async () => ({
     session_id: 'library-cache',

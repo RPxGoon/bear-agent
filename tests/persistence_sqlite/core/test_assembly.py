@@ -8,7 +8,7 @@ import asyncio
 import pytest
 
 import persistence_assembly
-from hermes_constants import get_hermes_home, hermes_home_key
+from bear_constants import get_hermes_home, hermes_home_key
 from persistence import ProfileScope, StorageHealth, StorageProbe, StorageState, StoreUnavailable
 from persistence.sqlite import _registry
 from tests.persistence_sqlite.conftest import profile_home
@@ -132,10 +132,10 @@ def test_close_stores_under_sweeps_and_the_handle_reacquires():
 
 def _record_resolution(monkeypatch) -> list[tuple]:
     """Every provider resolution and process-config read the assembly makes from here on."""
-    import hermes_cli.config
+    import bear_cli.config
 
     calls: list[tuple] = []
-    provider_for_home, load_config_readonly = persistence_assembly._provider_for_home, hermes_cli.config.load_config_readonly
+    provider_for_home, load_config_readonly = persistence_assembly._provider_for_home, bear_cli.config.load_config_readonly
 
     def recorded_provider(home):
         calls.append(("provider", home))
@@ -146,7 +146,7 @@ def _record_resolution(monkeypatch) -> list[tuple]:
         return load_config_readonly(*args, **kwargs)
 
     monkeypatch.setattr(persistence_assembly, "_provider_for_home", recorded_provider)
-    monkeypatch.setattr(hermes_cli.config, "load_config_readonly", recorded_config)
+    monkeypatch.setattr(bear_cli.config, "load_config_readonly", recorded_config)
     return calls
 
 
@@ -234,9 +234,9 @@ def test_an_unknown_provider_raises_at_first_use_and_at_ready(monkeypatch):
         with pytest.raises(ValueError, match=unknown):
             reader.state_meta.get("k")
     assert not (home / "state.db").exists()
-    import hermes_cli.config
+    import bear_cli.config
 
-    monkeypatch.setattr(hermes_cli.config, "load_config_readonly", lambda: {"persistence": {"provider": "bogus"}})
+    monkeypatch.setattr(bear_cli.config, "load_config_readonly", lambda: {"persistence": {"provider": "bogus"}})
     with persistence_assembly.open_persistence(persistence_assembly.profile_scope()) as current:
         with pytest.raises(ValueError, match=unknown):
             current.ready()

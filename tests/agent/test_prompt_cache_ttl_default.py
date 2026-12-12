@@ -5,7 +5,7 @@ pause over five minutes; a machine-paced one (cron, subagent, the API server, th
 
 from pathlib import Path
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 import pytest
 
 from agent.prompt_caching import AUTO_CACHE_TTL, auto_cache_ttl_for_source
@@ -14,7 +14,7 @@ _TEMPLATE = Path(__file__).resolve().parents[2] / "cli-config.yaml.example"
 
 
 def test_shipped_default_and_seeded_template_are_auto():
-    from hermes_cli.config_defaults import DEFAULT_CONFIG
+    from bear_cli.config_defaults import DEFAULT_CONFIG
 
     assert DEFAULT_CONFIG["prompt_caching"]["cache_ttl"] == AUTO_CACHE_TTL
     template = yaml.safe_load(_TEMPLATE.read_text(encoding="utf-8"))

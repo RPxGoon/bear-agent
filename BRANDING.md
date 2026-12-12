@@ -2,7 +2,7 @@
 
 Bear Agent is built on the open-source Hermes Agent core. Everything a person sees or types says
 **Bear**: the `bear` command, the `~/.bear` data folder and the `BEAR_*` settings. Internal Python
-module names (`hermes_cli`, `hermes_constants`, ...), the plugin API and wire names such as
+module names (`bear_cli`, `bear_constants`, ...), the plugin API and wire names such as
 `X-Hermes-*` headers keep their upstream spelling, so upstream fixes keep merging cleanly and
 existing plugins keep working.
 

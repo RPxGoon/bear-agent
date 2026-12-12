@@ -877,13 +877,14 @@ def raw_thread(tree: ast.Module, ctx: Ctx) -> Iterable[int]:
 # profile moves the whole scope; hosted scopes refuse), but new code binds a scope instead. Only a
 # new call blocks: an existing one stays until it is migrated, even when its function changes.
 _LEGACY_PROFILE_SETTERS = frozenset({
-    "hermes_constants.set_hermes_home_override",
+    "bear_constants.set_hermes_home_override",
     "agent.secret_scope.set_secret_scope",
     "terminal_backends.terminal_scope.set_terminal_scope",
     "terminal_backends.terminal_scope.install_profile_terminal_scope",
     # The old module name still imports (a generated file forwards it), so a call through it is still a setter call.
     "tools.terminal_scope.set_terminal_scope",
     "tools.terminal_scope.install_profile_terminal_scope",
+    "hermes_constants.set_hermes_home_override",  # the pre-rename name, forwarded by bear_agent/compat
 })
 
 

@@ -4,7 +4,7 @@ import { GATEWAY_TICKET_PURPOSES, type GatewayEndpoint, type GatewayTicketPurpos
 /**
  * Desktop's SSH connection to the remote host's own Bear gateway: the host commands
  * `bear gateway tickets --probe|--serve --json` and `bear gateway attach [--start] --json`
- * (hermes_cli/gateway_runtime_tickets.py, hermes_cli/gateway_runtime_cli.py).
+ * (bear_cli/gateway_runtime_tickets.py, bear_cli/gateway_runtime_cli.py).
  *
  * - The probe runs once per connect. Only a definite answer that the host lacks it (the command
  *   ran and exited non-zero, as an older Bear without `tickets` does, or answered without

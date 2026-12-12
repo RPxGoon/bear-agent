@@ -11,7 +11,7 @@ import {
   modelPickKey,
   readReconciledPickRoute
 } from '@/app/session/hooks/model-pick-ledger'
-import type { HermesGateway } from '@/hermes'
+import type { HermesGateway } from '@/bear'
 import { useI18n } from '@/i18n'
 import { modelOptionsQueryKey, requestModelOptions } from '@/lib/model-options'
 import { currentPickerSelection } from '@/lib/model-status-label'

@@ -27,7 +27,7 @@ from contextlib import AbstractContextManager, contextmanager, suppress
 from pathlib import Path
 from typing import Any, Callable, Generator, Literal, Optional, Protocol, TypeVar, overload
 
-from hermes_constants import mkdir_under_hermes_home
+from bear_constants import mkdir_under_hermes_home
 from persistence.sqlite._state.common import escape_like as _escape_like, stat_db_file_identity as _stat_db_file_identity
 from persistence.sqlite._state.holders import read_only_db_uri
 from persistence.sqlite._state.health import (
@@ -69,7 +69,7 @@ from ._schema import (
 )
 
 # Pre-split logger identity so log filtering/capture is unchanged.
-logger = logging.getLogger("hermes_state")
+logger = logging.getLogger("bear_state")
 
 T = TypeVar("T")
 

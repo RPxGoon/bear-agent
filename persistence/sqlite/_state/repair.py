@@ -23,8 +23,8 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from hermes_constants import get_hermes_home
-from hermes_startup_watchdog import report_startup_progress
+from bear_constants import get_hermes_home
+from bear_startup_watchdog import report_startup_progress
 from persistence.core.admin import HealthCheckUnavailable
 from persistence.sqlite._state.holders import read_only_db_uri
 from persistence.sqlite._state.common import (
@@ -33,8 +33,8 @@ from persistence.sqlite._state.common import (
 )
 from storage_errors import is_disk_full_error
 
-# Tests pin the "hermes_state" logger name.
-logger = logging.getLogger("hermes_state")
+# Tests pin the "bear_state" logger name.
+logger = logging.getLogger("bear_state")
 
 # Auto-repair at most once per DB path per process (no repair loops; serialises concurrent
 # web_server / gateway opens on the same malformed file).
@@ -88,14 +88,14 @@ def _sidecars(db_path: Path):
 
 
 def _read_offline(db_path: Path, what: str, reader) -> Optional[str]:
-    """Run *reader()* under ``hermes_cli.sqlite_safe_read.offline_file_access``.
+    """Run *reader()* under ``bear_cli.sqlite_safe_read.offline_file_access``.
 
     ``close()`` on ANY raw descriptor cancels every POSIX advisory lock this process holds on the file,
     including a peer connection's RESERVED lock (``sqlite_safe_read`` rule 1), so a raw read is only safe with
     no live connection; ``None`` when that makes it unsafe or the file is unreadable. Scaffold/embed installs
-    without hermes_cli have no tracked connections."""
+    without bear_cli have no tracked connections."""
     try:
-        from hermes_cli.sqlite_safe_read import LiveConnectionError, offline_file_access
+        from bear_cli.sqlite_safe_read import LiveConnectionError, offline_file_access
     except ImportError:
         offline_file_access, LiveConnectionError = (lambda _p, **_k: contextlib.nullcontext()), OSError
     try:
@@ -404,7 +404,7 @@ def _persistent_repair_attempts_exhausted(db_path: Path) -> bool:
 def _persistent_repair_exhausted_error(db_path: Path) -> str:
     """The stable operator-facing diagnostic for an exhausted repair budget. The ``bear`` commands
     carry the profile selector: a bare ``bear`` follows ``active_profile`` (#105887)."""
-    from hermes_constants import profile_cli_selector
+    from bear_constants import profile_cli_selector
     profile_arg = profile_cli_selector()
     return (f"automatic repair has already failed {_MAX_PERSISTENT_REPAIR_ATTEMPTS} times on this exact file — the "
             f"corruption is beyond the schema/FTS repair strategies (likely b-tree page damage). Manual recovery "
@@ -491,7 +491,7 @@ def _backup_db_file(db_path: Path) -> tuple[Optional[Path], Optional[str]]:
     Raw bytes on purpose: the DB won't open cleanly, so preserve them exactly for forensics. Returns ``(backup_path,
     None)`` or ``(None, reason)``; repair treats a refused backup as a HARD STOP because the bundle is the recovery
     path when every strategy fails. Refuses while a connection to this DB is live in the process: the raw read would
-    ``close()`` a descriptor and cancel that connection's POSIX advisory locks (``hermes_cli.sqlite_safe_read``) —
+    ``close()`` a descriptor and cancel that connection's POSIX advisory locks (``bear_cli.sqlite_safe_read``) —
     real case: one store holder enters repair while the gateway holds others.
 
     Dedupe: reuse the newest backup when byte-identical to the current recovery image (``_backup_content_identity``
@@ -504,8 +504,8 @@ def _backup_db_file(db_path: Path) -> tuple[Optional[Path], Optional[str]]:
 
     See #69603.
     """
-    with contextlib.suppress(ImportError):  # scaffold/embed installs without hermes_cli track no connections
-        from hermes_cli.sqlite_safe_read import has_live_connection
+    with contextlib.suppress(ImportError):  # scaffold/embed installs without bear_cli track no connections
+        from bear_cli.sqlite_safe_read import has_live_connection
         if has_live_connection(db_path):
             reason = (f"a connection to {db_path} is still open in this process; raw-copying it would cancel that "
                       "connection's POSIX advisory locks. Close all SessionDB handles first.")
@@ -605,12 +605,12 @@ def _connect_repair_durable(db_path: Path, *, timeout: float = 5.0) -> sqlite3.C
     implicit transaction. Barriers are best-effort: on a malformed schema even ``PRAGMA synchronous=FULL`` raises,
     so whole-file rewrites call :func:`_reapply_durability_barriers` once the schema parses again.
 
-    Tracked (:func:`hermes_cli.sqlite_safe_read.connect_tracked`) because repair connections hold the
+    Tracked (:func:`bear_cli.sqlite_safe_read.connect_tracked`) because repair connections hold the
     strongest locks in the process (``locking_mode=EXCLUSIVE``, ``BEGIN IMMEDIATE``); an untracked fd let
     the byte-level probes ``open()``/``close()`` the live file, which cancels every POSIX advisory lock this
     process holds on it (sqlite.org/howtocorrupt §2.2) and lets an external writer commit mid-repair (#63386).
     """
-    from hermes_cli.sqlite_safe_read import connect_tracked
+    from bear_cli.sqlite_safe_read import connect_tracked
 
     conn = connect_tracked(db_path, tracking_path=db_path, timeout=timeout, isolation_level=None)
     _reapply_durability_barriers(conn)
@@ -746,7 +746,7 @@ def state_db_has_structural_damage(db_path: Path) -> bool:
     while ``messages``/``sessions`` read cleanly, and the FTS rebuild ladder cannot help.
     Cannot-open / locked stays False so the caller keeps the FTS path."""
     try:
-        from hermes_cli.sqlite_safe_read import connect_tracked
+        from bear_cli.sqlite_safe_read import connect_tracked
         conn = connect_tracked(read_only_db_uri(db_path), uri=True, timeout=1.0, tracking_path=db_path)
     except sqlite3.Error:
         return False

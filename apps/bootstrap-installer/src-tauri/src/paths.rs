@@ -1,11 +1,11 @@
 //! Filesystem paths + logging setup.
 //!
-//! Mirrors `hermes_constants.get_hermes_home()` from the Python CLI:
+//! Mirrors `bear_constants.get_hermes_home()` from the Python CLI:
 //!   Windows: %LOCALAPPDATA%\bear
 //!   macOS:   ~/.bear
 //!   Linux:   ~/.bear  (override via $BEAR_HOME or $HERMES_HOME)
 //! A pre-rename `hermes` folder that has not been moved yet stays the default
-//! while it is the only one (`hermes_constants.migrate_legacy_home` moves it).
+//! while it is the only one (`bear_constants.migrate_legacy_home` moves it).
 //!
 //! NOTE (macOS): Python's get_hermes_home(), scripts/install.sh, and the
 //! Electron desktop's resolveHermesHome() ALL use ~/.bear on macOS — there
@@ -40,7 +40,7 @@ fn env_home() -> Option<String> {
 }
 
 /// Root of the profile tree that holds this process's home. Mirrors
-/// `hermes_constants.get_default_hermes_root()`: a HERMES_HOME under the
+/// `bear_constants.get_default_hermes_root()`: a HERMES_HOME under the
 /// platform default resolves to the default; otherwise a
 /// `<root>/profiles/<name>` home resolves to `<root>`; any other HERMES_HOME
 /// is its own root; unset means the platform default. Host-wide state (the
@@ -74,7 +74,7 @@ fn platform_default_home() -> PathBuf {
 }
 
 /// `suffix` is HERMES_DATA_DIR_SUFFIX, appended literally to the leaf exactly as
-/// `hermes_constants._get_platform_default_hermes_home()` and the desktop's
+/// `bear_constants._get_platform_default_hermes_home()` and the desktop's
 /// `platformDefaultHermesHome()` do: channel builds keep their own data dir,
 /// and with it their own update marker.
 fn platform_default_home_with(suffix: &str) -> PathBuf {
@@ -145,7 +145,7 @@ pub fn installer_dest() -> PathBuf {
 ///
 /// Lives directly under the profile-tree ROOT (`hermes_root`), never a
 /// `profiles/<name>` home: it is one host-wide lock shared with
-/// `hermes_cli/update_lock.py` and the Electron gate, so a profile-scoped
+/// `bear_cli/update_lock.py` and the Electron gate, so a profile-scoped
 /// HERMES_HOME must not split it into a second, unguarded file.
 pub fn update_in_progress_marker() -> PathBuf {
     hermes_root().join(".hermes-update-in-progress")

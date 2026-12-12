@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterAll, expect, it, vi } from 'vitest'
 
-import { getApiRequestProfile } from '@/hermes'
+import { getApiRequestProfile } from '@/bear'
 import { syncApprovalModeForProfile } from '@/store/approval-mode'
 import { activeGatewayProfileKey, requestGatewayForProfile, setPrimaryGateway } from '@/store/gateway'
 import { $activeGatewayProfile } from '@/store/profile'

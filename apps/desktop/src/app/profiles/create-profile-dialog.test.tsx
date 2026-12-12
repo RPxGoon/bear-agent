@@ -11,7 +11,7 @@ import { $shellChoice } from '@/store/shell-variant'
 import { CreateProfileDialog, isValidProfileName } from './create-profile-dialog'
 
 const api = vi.hoisted(() => ({ createProfile: vi.fn(async () => ({})), updateProfileSoul: vi.fn(async () => ({})) }))
-vi.mock('@/hermes', () => api)
+vi.mock('@/bear', () => api)
 
 // The dialog's name check takes its grammar from PROFILE_ID_ARG_RE (state-24, #155595): the owner is
 // swappable here so a test can prove the check follows it rather than a copied regex.

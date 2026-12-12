@@ -6,8 +6,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
 import type { DesktopProfileRoute } from '@/global'
-import { createProfile } from '@/hermes'
-import type * as Bear from '@/hermes'
+import { createProfile } from '@/bear'
+import type * as Bear from '@/bear'
 import { en } from '@/i18n/en'
 import { writeClipboardText } from '@/lib/clipboard'
 import { queryClient } from '@/lib/query-client'
@@ -18,11 +18,11 @@ import { $fleetRoster, refreshFleetRoster } from '@/store/fleet-roster'
 import { notifyError } from '@/store/notifications'
 import { $profiles, refreshProfiles } from '@/store/profile'
 import type * as Profile from '@/store/profile'
-import type { ProfileInfo } from '@/types/hermes'
+import type { ProfileInfo } from '@/types/bear'
 
 import { AgentOverviewActions } from './overview-actions'
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof Bear>()),
   createProfile: vi.fn(async () => ({ soul_set: true }))
 }))

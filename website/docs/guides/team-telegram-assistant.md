@@ -291,7 +291,7 @@ Users can also change this per-session with the `/verbose` command in chat.
 
 Customize how the bot communicates by editing `~/.bear/SOUL.md`:
 
-For a full guide, see [Use SOUL.md with Bear](./use-soul-with-hermes.md).
+For a full guide, see [Use SOUL.md with Bear](./use-soul-with-bear.md).
 
 ```markdown
 # Soul

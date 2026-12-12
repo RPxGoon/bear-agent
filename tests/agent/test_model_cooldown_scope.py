@@ -22,8 +22,8 @@ def pool(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path / "fakehome"))
     monkeypatch.setenv("HERMES_HOME", str(root))
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    import hermes_constants
-    hermes_constants._default_hermes_root_memo = None  # type: ignore[attr-defined]
+    import bear_constants
+    bear_constants._default_hermes_root_memo = None  # type: ignore[attr-defined]
     (root / "auth.json").write_text(json.dumps({"credential_pool": {"openai-codex": [
         {"id": "cred-0", "label": "acct-0", "auth_type": "oauth", "priority": 0, "source": "manual",
          "access_token": FAKE_KEY_A, "refresh_token": "rt-0", "expires_at_ms": 4_000_000_000_000},
@@ -72,7 +72,7 @@ def test_reset_elsewhere_leaves_no_orphan_kind_on_save(pool, tmp_path):
     """A live pool adopting another writer's `bear auth reset` drops the cleared cooldowns' kinds
     with them, so its next save never writes an orphan entitlement kind back."""
     from agent.credential_pool import load_pool
-    from hermes_cli.auth import read_credential_pool
+    from bear_cli.auth import read_credential_pool
 
     _seed_benched_row(tmp_path / "hermes-root", time.time())
     live = load_pool("openai-codex")

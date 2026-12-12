@@ -38,7 +38,7 @@ def _make_agent(max_iterations: int = 10, config: dict | None = None) -> AIAgent
     with (
         patch("tools.schemas.get_tool_definitions", return_value=[]),
         patch("tools.schemas.check_toolset_requirements", return_value={}),
-        patch("hermes_cli.config.load_config", return_value=config or {}),
+        patch("bear_cli.config.load_config", return_value=config or {}),
         patch("agent.process_bootstrap.OpenAI"),
     ):
         agent = AIAgent(
@@ -155,7 +155,7 @@ def test_explanation_persistence_corrupt_cause_never_says_free_space():
 def test_explanation_persistence_corrupt_backups_dir_follows_hermes_home(monkeypatch, tmp_path):
     """Step 3 must name the backups dir under the ACTIVE home, not ~/.bear (#104250).
 
-    Pre-update backups live at ``<hermes_root>/backups`` (``hermes_cli/backup.py``), so a
+    Pre-update backups live at ``<hermes_root>/backups`` (``bear_cli/backup.py``), so a
     custom-HERMES_HOME deployment told to restore from ``~/.bear/backups/`` is misdirected
     mid data-loss incident: that directory may not exist at all, or may hold an unrelated
     install's backups.
@@ -220,7 +220,7 @@ def test_persistence_commands_are_pinned_to_the_failing_profile(monkeypatch, tmp
     whose store failed — a multi-profile backend serves sessions whose state.db is not the
     process default, and a bare ``bear`` follows the sticky active_profile (#105887). The
     corrupt/fts_index causes already did this; replaced/deleted_wal/default did not."""
-    from hermes_constants import profile_cli_selector
+    from bear_constants import profile_cli_selector
 
     monkeypatch.setenv("HERMES_HOME", str(tmp_path / ".hermes" / "profiles" / "research"))
     selector = profile_cli_selector()
@@ -456,7 +456,7 @@ def test_explainer_enabled_by_default():
     agent = _make_agent()
     with patch.dict(os.environ, {}, clear=False):
         os.environ.pop("HERMES_TURN_COMPLETION_EXPLAINER", None)
-        with patch("hermes_cli.config.load_config", return_value={}):
+        with patch("bear_cli.config.load_config", return_value={}):
             assert agent._turn_completion_explainer_enabled() is True
 
 

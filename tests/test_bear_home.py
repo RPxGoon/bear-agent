@@ -5,9 +5,9 @@ import sys
 
 import pytest
 
-import hermes_bootstrap
-import hermes_constants
-from hermes_cli import env_loader
+import bear_bootstrap
+import bear_constants
+from bear_cli import env_loader
 
 posix_only = pytest.mark.skipif(sys.platform == "win32", reason="the POSIX dot-folder layout")
 
@@ -22,7 +22,7 @@ def account(tmp_path, monkeypatch):
 
 @posix_only
 def test_a_fresh_account_defaults_to_the_bear_folder(account):
-    assert hermes_constants._get_platform_default_hermes_home() == account / ".bear"
+    assert bear_constants._get_platform_default_hermes_home() == account / ".bear"
 
 
 @posix_only
@@ -31,21 +31,21 @@ def test_a_pre_rename_folder_moves_once_and_the_old_name_still_reaches_it(accoun
     (legacy / "sessions").mkdir(parents=True)
     (legacy / "config.yaml").write_text("model: local\n", encoding="utf-8")
 
-    hermes_constants.migrate_legacy_home()
+    bear_constants.migrate_legacy_home()
 
     home = account / ".bear"
     assert (home / "config.yaml").read_text(encoding="utf-8") == "model: local\n"
     assert legacy.is_symlink() and legacy.resolve() == home.resolve()
     assert (legacy / "sessions").is_dir()
-    assert hermes_constants._get_platform_default_hermes_home() == home
-    hermes_constants.migrate_legacy_home()  # a second launch changes nothing
+    assert bear_constants._get_platform_default_hermes_home() == home
+    bear_constants.migrate_legacy_home()  # a second launch changes nothing
     assert legacy.is_symlink() and (home / "config.yaml").is_file()
 
 
 @posix_only
 def test_an_unmoved_pre_rename_folder_stays_the_default(account):
     (account / ".hermes").mkdir()
-    assert hermes_constants._get_platform_default_hermes_home() == account / ".hermes"
+    assert bear_constants._get_platform_default_hermes_home() == account / ".hermes"
 
 
 @posix_only
@@ -53,13 +53,13 @@ def test_an_explicit_home_is_never_moved(account, monkeypatch):
     legacy = account / ".hermes"
     legacy.mkdir()
     monkeypatch.setenv("HERMES_HOME", str(legacy))
-    hermes_constants.migrate_legacy_home()
+    bear_constants.migrate_legacy_home()
     assert legacy.is_dir() and not legacy.is_symlink() and not (account / ".bear").exists()
 
 
 def test_bear_settings_set_their_hermes_names_and_an_explicit_hermes_name_wins():
     environ = {"BEAR_HOME": "/srv/bear", "BEAR_YOLO_MODE": "1", "HERMES_YOLO_MODE": "0", "BEAR_": "x"}
-    hermes_bootstrap.apply_bear_env_aliases(environ)
+    bear_bootstrap.apply_bear_env_aliases(environ)
     assert environ == {"HERMES_HOME": "/srv/bear", "HERMES_YOLO_MODE": "0", "BEAR_": "x"}
 
 

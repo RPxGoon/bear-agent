@@ -1,6 +1,6 @@
 import { atom, type WritableAtom } from 'nanostores'
 
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { isUnderPath } from '@/lib/path-compare'
 import { Codecs, persistentAtom } from '@/lib/persisted'
 import { agentSidebarKey, type AgentSidebarOwner } from '@/store/agent-sidebar-preferences'

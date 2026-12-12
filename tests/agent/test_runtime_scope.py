@@ -1,4 +1,4 @@
-"""The runtime scope (``hermes_scope`` + ``agent/runtime_scope.py``) is one value.
+"""The runtime scope (``bear_scope`` + ``agent/runtime_scope.py``) is one value.
 
 Inside a bound scope, home, secrets and terminal policy always describe the same profile. The
 legacy setters cannot split them: on a local install a call naming another profile moves the
@@ -20,8 +20,8 @@ from agent.secret_scope import (
     reset_secret_scope,
     set_secret_scope,
 )
-from hermes_constants import get_hermes_home, hermes_home_key, reset_hermes_home_override, set_hermes_home_override
-from hermes_scope import (
+from bear_constants import get_hermes_home, hermes_home_key, reset_hermes_home_override, set_hermes_home_override
+from bear_scope import (
     LOCAL_OWNER,
     Fence,
     Group,
@@ -269,11 +269,11 @@ def test_a_cross_profile_terminal_switch_keeps_the_callers_overlay(two_profiles)
 
 
 def test_setters_whose_tokens_are_discarded_do_not_grow_the_state(two_profiles):
-    import hermes_scope
+    import bear_scope
     a, _b = two_profiles
 
     def depth() -> int:
-        node, n = hermes_scope._STATE.get(), 0
+        node, n = bear_scope._STATE.get(), 0
         while node is not None:
             node, n = node.parent, n + 1
         return n
@@ -365,7 +365,7 @@ def test_a_reset_cannot_leave_a_hosted_agent_from_inside_it(two_profiles):
 def test_a_mirrored_hermes_home_is_not_mistaken_for_the_launch_profile(tmp_path, monkeypatch):
     """An embedding host pins the launch home and mirrors the served profile into ``HERMES_HOME``:
     binding that profile must give it its own secrets, never the launch profile's env-only keys."""
-    from hermes_constants import pin_process_hermes_home
+    from bear_constants import pin_process_hermes_home
     from tui_gateway.launch_profile_policy import activate_multi_profile_hosting
     launch, served = tmp_path / "launch", _profile(tmp_path, "b", "local")
     launch.mkdir()
@@ -384,25 +384,25 @@ def test_a_mirrored_hermes_home_is_not_mistaken_for_the_launch_profile(tmp_path,
 
 
 def test_home_reads_during_another_threads_first_scope_import_see_no_override(monkeypatch):
-    """``hermes_scope`` is in ``sys.modules`` before its body has run; a home read in that window is
+    """``bear_scope`` is in ``sys.modules`` before its body has run; a home read in that window is
     an unbound read, not an AttributeError."""
     import sys
     import types
-    from hermes_constants import get_hermes_home_override
-    monkeypatch.setitem(sys.modules, "hermes_scope", types.ModuleType("hermes_scope"))
+    from bear_constants import get_hermes_home_override
+    monkeypatch.setitem(sys.modules, "bear_scope", types.ModuleType("bear_scope"))
     assert get_hermes_home_override() is None
 
 
 def test_a_reassigned_token_variable_does_not_grow_the_state(two_profiles):
     import contextvars
-    import hermes_scope
+    import bear_scope
     a, _b = two_profiles
 
     def run() -> int:
         token = None
         for _ in range(500):
             token = set_hermes_home_override(str(a))
-        node, depth = hermes_scope._STATE.get(), 0
+        node, depth = bear_scope._STATE.get(), 0
         while node is not None:
             node, depth = node.parent, depth + 1
         del token
@@ -441,7 +441,7 @@ def test_a_bind_hydrates_the_target_profile_under_its_own_home(two_profiles, mon
     """Secret sources are hydrated from the TARGET profile's ``secrets:`` config: hydration reads it
     through ``get_hermes_home()``, so the bind moves the home first, as main's per-turn loader did.
     Entering profile B from inside A must never hydrate B from A's configuration."""
-    from hermes_cli import env_loader
+    from bear_cli import env_loader
 
     a, b = two_profiles
     (a / "config.yaml").write_text("secrets:\n  command:\n    enabled: false\nterminal:\n  backend: local\n")
@@ -480,7 +480,7 @@ def test_a_managed_reference_in_the_terminal_policy_resolves_against_the_target_
     """A managed ``${VAR}`` in ``terminal:`` reads the profile being bound, as a standalone load of
     that profile reads its own environment: entering B from inside A's bind must not freeze A's
     value into B's policy, and an unbound entry must not take the launch environment's."""
-    from hermes_cli import managed_scope
+    from bear_cli import managed_scope
 
     managed = tmp_path / "managed"
     managed.mkdir()

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Refresh uv.lock from pyproject.toml, then re-sync this checkout's environment.
 #
-# `scripts/run-in-hermes-env python -m pm.cli lock` cannot do this: a changed
+# `scripts/run-in-bear-env python -m pm.cli lock` cannot do this: a changed
 # pyproject.toml makes the environment stale, so the wrapper syncs first, and
 # the sync refuses the stale uv.lock before `pm lock` runs. The bootstrap
 # Python runs pm without any dependency installed, so the lock comes first.
@@ -12,8 +12,8 @@ repo="$(dirname "$here")"
 # shellcheck source=scripts/_activation.sh
 . "$here/_activation.sh"
 python="$(hermes_bootstrap_python "$repo")" || {
-    echo "no bootstrap Python found; run setup-hermes.sh" >&2
+    echo "no bootstrap Python found; run setup-bear.sh" >&2
     exit 1
 }
 (cd "$repo" && PYTHONHOME= PYTHONPATH="$repo" "$python" -m pm.cli lock)
-exec "$here/run-in-hermes-env" true
+exec "$here/run-in-bear-env" true

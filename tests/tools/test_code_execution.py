@@ -349,9 +349,9 @@ class TestExecuteCode(unittest.TestCase):
 
     def test_repo_root_modules_are_importable(self):
         """Sandboxed scripts can import modules that live at the repo root."""
-        result = self._run('import hermes_constants; print(hermes_constants.__file__)')
+        result = self._run('import bear_constants; print(bear_constants.__file__)')
         self.assertEqual(result["status"], "success")
-        self.assertIn("hermes_constants.py", result["output"])
+        self.assertIn("bear_constants.py", result["output"])
 
     def test_single_tool_call(self):
         """Script calls terminal and prints the result."""
@@ -849,7 +849,7 @@ class TestLoadConfig(unittest.TestCase):
         mock_cli = MagicMock()
         mock_cli.CLI_CONFIG = {"code_execution": {"timeout": 999}}
         with patch.dict("sys.modules", {"cli": mock_cli}), \
-             patch("hermes_cli.config.load_config_readonly", return_value={}):
+             patch("bear_cli.config.load_config_readonly", return_value={}):
             result = _load_config()
         self.assertEqual(result, {})
 
@@ -1004,7 +1004,7 @@ class TestHeadTailTruncation(unittest.TestCase):
         """Tightening an existing cache/exec drops world bits only: a shared-group home
         (HERMES_HOME_MODE=2770) keeps group access; the spill file itself is 0600."""
         import stat as stat_mod
-        from hermes_constants import get_hermes_dir
+        from bear_constants import get_hermes_dir
         from tools.code_execution_tool import _spill_full_stdout
         cache_dir = get_hermes_dir("cache/exec", "exec_spill")
         cache_dir.mkdir(parents=True, exist_ok=True)

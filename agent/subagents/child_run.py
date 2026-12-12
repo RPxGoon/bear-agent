@@ -253,7 +253,7 @@ def _dump_subagent_timeout_diagnostic(
     response", 0 API calls, nothing to inspect): ``~/.bear/logs/subagent-timeout-<sid>-<ts>.log`` with the
     child's config, prompt/schema sizes, activity snapshot and worker stack. Path, or None on failure."""
     try:
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
         import datetime as _dt
         logs_dir = get_hermes_home() / "logs"
         try:
@@ -449,7 +449,7 @@ def _preview_goal(raw: Any, max_chars: int = _ROSTER_GOAL_MAX) -> str:
 def _derive_owner_profile_home(child: Any, parent_agent: Any, owner_session_record: Any) -> Optional[str]:
     """Explicit, owner-bound ``hermes_home_key`` for ``subagent.roster`` isolation, or None if unprovable.
     Never falls back to ambient ``get_hermes_home()`` (an unbound context would falsely claim the launch home)."""
-    from hermes_constants import get_hermes_home_override, hermes_home_key
+    from bear_constants import get_hermes_home_override, hermes_home_key
     from persistence_assembly import store_home_key
 
     for store in (
@@ -836,7 +836,7 @@ def _build_child_goal_message(goal: str, images: list[str], child) -> Any:
         from agent.image_routing import build_native_content_parts, decide_image_input_mode
         cfg = None
         with _quiet(None):
-            from hermes_cli.config import load_config_readonly
+            from bear_cli.config import load_config_readonly
             cfg = load_config_readonly()
         mode = decide_image_input_mode(
             str(getattr(child, "provider", "") or ""), str(getattr(child, "model", "") or ""), cfg,

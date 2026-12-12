@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { HermesGateway, SessionInfo } from '@/hermes'
+import type { HermesGateway, SessionInfo } from '@/bear'
 import type * as GatewayStore from '@/store/gateway'
 import { $liveWorkRoster, $liveWorkRosterRoutes } from '@/store/live-work-roster'
 import { $portalProjectSessions, portalProjectCacheKey } from '@/store/portal-projects'

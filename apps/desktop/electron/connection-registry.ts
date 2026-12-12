@@ -28,7 +28,7 @@
  */
 
 // Relative, not `@hermes/shared`: esbuild bundles electron/ without tsconfig paths.
-import { HERMES_CLOUD_MANAGED, isHermesCloudUrl } from '../../shared/src/hermes-cloud'
+import { HERMES_CLOUD_MANAGED, isHermesCloudUrl } from '../../shared/src/bear-cloud'
 
 import {
   hostLabelFromBaseUrl,

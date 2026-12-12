@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConfirmHost } from '@/components/confirm-host'
 import { $confirmRequest } from '@/store/confirm'
 import { $shellChoice } from '@/store/shell-variant'
-import type { EnvVarInfo, OAuthProvider, ProfileInfo } from '@/types/hermes'
+import type { EnvVarInfo, OAuthProvider, ProfileInfo } from '@/types/bear'
 
 const listOAuthProviders = vi.fn()
 const disconnectOAuthProvider = vi.fn()
@@ -25,7 +25,7 @@ vi.mock(import('@/store/profile'), async importOriginal => ({
   refreshProfiles: async () => []
 }))
 
-vi.mock(import('@/hermes'), async importOriginal => ({
+vi.mock(import('@/bear'), async importOriginal => ({
   ...(await importOriginal()),
   setApiRequestProfile: vi.fn(),
   getProfiles: async () => ({ profiles: (await import('@/store/profile')).$profiles.get() }),

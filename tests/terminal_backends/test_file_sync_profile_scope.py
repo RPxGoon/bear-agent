@@ -12,7 +12,7 @@ import threading
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from hermes_constants import get_hermes_home, reset_hermes_home_override, set_hermes_home_override
+from bear_constants import get_hermes_home, reset_hermes_home_override, set_hermes_home_override
 from terminal_backends.file_sync import FileSyncManager
 
 REMOTE = "/root/.hermes"

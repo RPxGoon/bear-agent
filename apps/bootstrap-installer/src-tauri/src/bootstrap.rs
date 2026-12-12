@@ -476,7 +476,7 @@ fn resolve_marker_commit(install_root: &Path, pin: &Pin, marker_path: &Path) -> 
 }
 
 /// UTC ISO-8601 with milliseconds, the `completedAt` format install.ps1,
-/// Electron (`toISOString`) and hermes_cli/source_stamp.py all write.
+/// Electron (`toISOString`) and bear_cli/source_stamp.py all write.
 fn iso8601_utc(since_epoch: std::time::Duration) -> String {
     let secs = since_epoch.as_secs();
     let (days, rem) = ((secs / 86_400) as i64, secs % 86_400);
@@ -1040,7 +1040,7 @@ async fn run_bootstrap(
 
     // 4. Resolve install_root. install.ps1 doesn't (yet) report this back
     // explicitly; we infer it from $HermesHome which Stage-Repository clones
-    // the repo INTO at $HermesHome\hermes-agent. Mirrors hermes_constants.
+    // the repo INTO at $HermesHome\hermes-agent. Mirrors bear_constants.
     let hermes_home = args
         .hermes_home
         .clone()

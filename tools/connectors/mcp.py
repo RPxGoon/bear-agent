@@ -8,8 +8,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
-from hermes_cli.mcp_config import _get_mcp_servers
-from hermes_constants import hermes_home_key
+from bear_cli.mcp_config import _get_mcp_servers
+from bear_constants import hermes_home_key
 from tools.connectors.contract import Actor, SettleReason, TargetState
 from tools.connectors.gateway.config import operation_session_key
 from tools.connectors.operation import ConnectionOperation, DetachedOperation, IllegalTransition, Target
@@ -84,8 +84,8 @@ class _McpBackend:
         """Flip ``enabled`` under the scope and lock the dashboard's toggle route uses
         (``PUT /api/mcp/servers/{name}/enabled``): the two read-modify-write paths run in one
         process, so an unserialised write here drops whichever landed first."""
-        from hermes_cli.config import load_config, save_config
-        from hermes_cli.web_routers._common import config_write_scope
+        from bear_cli.config import load_config, save_config
+        from bear_cli.web_routers._common import config_write_scope
         from tools.mcp.models import write_mcp_server_enabled
 
         with config_write_scope(None):

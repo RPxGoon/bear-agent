@@ -10,7 +10,7 @@ import base64
 import hashlib
 import json
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 import pytest
 
 from scripts.releases import linux, r2
@@ -30,7 +30,7 @@ def _inputs(
     archive: str | None = None,
     salt: str = "",
 ) -> tuple[dict[str, str], dict[str, bytes]]:
-    from hermes_cli.update_channel import release_version
+    from bear_cli.update_channel import release_version
 
     version = release_version(tag)
     assert version

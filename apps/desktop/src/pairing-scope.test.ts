@@ -49,7 +49,7 @@ describe('messaging requests carry their owning gateway and profile', () => {
   })
 
   it('scopes approve and revoke by body, and the listing by query', async () => {
-    const mod = await import('@/hermes')
+    const mod = await import('@/bear')
     mod.setApiRequestProfile('work')
 
     await mod.approvePairing('telegram', 'a'.repeat(16))
@@ -64,7 +64,7 @@ describe('messaging requests carry their owning gateway and profile', () => {
   })
 
   it('omits the profile entirely for single-profile users', async () => {
-    const mod = await import('@/hermes')
+    const mod = await import('@/bear')
     mod.setApiRequestProfile(null)
 
     await mod.approvePairing('telegram', 'a'.repeat(16))

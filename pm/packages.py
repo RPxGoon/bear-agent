@@ -267,7 +267,7 @@ class Python(_BionicDebArm, BinaryPackage, DebPackage):
         binary = self.binary(staged, target)
         # Host and target both: signing needs codesign, and a bionic tree staged on a Mac is not ours to sign.
         if binary is not None and sys.platform == "darwin" and target.startswith("darwin"):
-            from hermes_cli.macos_signing import sign_managed_python
+            from bear_cli.macos_signing import sign_managed_python
 
             sign_managed_python(binary)
         # A .deb without the interpreter is verify()'s finding, not this step's.
@@ -445,7 +445,7 @@ _SDIST_NON_POINTER_SUFFIXES = frozenset({
 
 def uv_cache_path() -> Path:
     """Where the hermes-owned uv cache lives; unlike uv_cache_dir(), never seeds or writes."""
-    from hermes_constants import get_default_hermes_root
+    from bear_constants import get_default_hermes_root
 
     return get_default_hermes_root() / "cache" / "uv"
 
@@ -1110,7 +1110,7 @@ def npm_env(cache_dir: Path, base_env: Optional[dict] = None) -> dict[str, str]:
 def pnpm_env(base_env: Optional[dict] = None) -> dict[str, str]:
     """pnpm's store, metadata cache and state default to the user's XDG dirs. Keep them
     Hermes-owned beside the uv cache: shared by every profile, gone with the Hermes root."""
-    from hermes_constants import get_default_hermes_root
+    from bear_constants import get_default_hermes_root
 
     env = dict(os.environ if base_env is None else base_env)
     root = get_default_hermes_root() / "cache" / "pnpm"
@@ -1675,7 +1675,7 @@ class Chromium(Package):
         # Playwright launches without an executable_path (e.g. the
         # har-derived-api-client skill's `chromium.launch(channel="chromium")`)
         # find this build through the root; Hermes's own launcher asks
-        # hermes_cli.browser_runtime.chromium_executable() instead.
+        # bear_cli.browser_runtime.chromium_executable() instead.
         return {"PLAYWRIGHT_BROWSERS_PATH": str(entry.parent)}
 
 

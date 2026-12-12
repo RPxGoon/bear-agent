@@ -12,7 +12,7 @@ const gatewayMocks = vi.hoisted(() => ({
   }>
 }))
 
-vi.mock('@/hermes', async importOriginal => {
+vi.mock('@/bear', async importOriginal => {
   const actual = await importOriginal<typeof HermesModule>()
 
   class FakeHermesGateway {
@@ -56,8 +56,8 @@ vi.mock('@/hermes', async importOriginal => {
 // out on a loaded runner.
 import '@/store/session-states'
 
-import type * as HermesModule from '@/hermes'
-import type { HermesGateway } from '@/hermes'
+import type * as HermesModule from '@/bear'
+import type { HermesGateway } from '@/bear'
 import {
   backendTransitionFor,
   beginBackendTransition,

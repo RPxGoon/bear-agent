@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { ErrorBanner } from '@/components/ui/error-state'
-import { installMessagingCatalogPlatform, type MessagingCatalogPlatform, type ProfileScope } from '@/hermes'
+import { installMessagingCatalogPlatform, type MessagingCatalogPlatform, type ProfileScope } from '@/bear'
 import { useI18n } from '@/i18n'
 import { Download } from '@/lib/icons'
 import { normalize } from '@/lib/text'

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 from gateway.plugin_cards import model_line
 from persistence_assembly import close_stores_under
 from tests.gateway.fixtures.storage_handles import storage_handle
@@ -23,7 +23,7 @@ PLUGINS = ('cwplug', 'otherplug')
 
 def _plugin(home, name='cwplug'):
     """A plugin of the profile at *home*, with ``conversation.cards`` granted in that home."""
-    from hermes_cli.plugins import PluginContext, PluginManager, PluginManifest
+    from bear_cli.plugins import PluginContext, PluginManager, PluginManifest
     config = yaml.safe_load((home / 'config.yaml').read_text()) if (home / 'config.yaml').exists() else {}
     entries = config.setdefault('plugins', {}).setdefault('entries', {})
     entries[name] = {'granted_capabilities': ['conversation.cards']}

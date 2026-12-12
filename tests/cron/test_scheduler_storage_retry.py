@@ -17,7 +17,7 @@ from cron import unreachable_retry as ur
 from cron.jobs import create_job, get_job
 from cron.scheduler_bookkeeping import finish_completed_run
 from gateway import session_cron
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from tests.cron.test_scheduler import _run_owned_job
 
 _CALL = {"id": "call-1", "type": "function", "function": {"name": "terminal", "arguments": "{}"}}
@@ -69,10 +69,10 @@ def test_run_job_flags_only_a_pre_tool_locked_turn(tmp_path, tally, script, fiel
     }
     with patch("cron.scheduler._hermes_home", tmp_path), \
          patch("cron.scheduler_delivery._resolve_origin", return_value=None), \
-         patch("hermes_cli.env_loader.load_hermes_dotenv"), \
-         patch("hermes_cli.env_loader.reset_secret_source_cache"), \
-         patch("hermes_state_registry.acquire", return_value=fake_db), \
-         patch("hermes_cli.runtime_provider.resolve_runtime_provider", return_value={
+         patch("bear_cli.env_loader.load_hermes_dotenv"), \
+         patch("bear_cli.env_loader.reset_secret_source_cache"), \
+         patch("bear_state_registry.acquire", return_value=fake_db), \
+         patch("bear_cli.runtime_provider.resolve_runtime_provider", return_value={
              "api_key": "test-key", "base_url": "https://example.invalid/v1",
              "provider": "openrouter", "api_mode": "chat_completions"}), \
          patch("gateway.session_cron.execute", capture_bridge_result), \

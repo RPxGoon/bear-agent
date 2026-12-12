@@ -18,7 +18,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Set
 import psutil
 
 from agent.secret_scope import reset_secret_scope
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from tools.mcp import elicitation as _sampling
 from tools.mcp import errors as _errors
 from tools.mcp import events as _events
@@ -979,7 +979,7 @@ class MCPServerTask:
         return caps is None or getattr(caps, "tools", None) is not None
 
     def _session_kwargs(self) -> dict:
-        from hermes_cli.version_info import get_version_info  # health: allow PLC0415 -- avoid startup import of CLI version helper
+        from bear_cli.version_info import get_version_info  # health: allow PLC0415 -- avoid startup import of CLI version helper
         from mcp.types import Implementation  # health: allow PLC0415 -- keep mcp SDK lazy on startup
 
         kwargs: dict = {
@@ -1200,7 +1200,7 @@ class MCPServerTask:
             command=command, args=args, env=safe_env or None, cwd=stdio_cwd, encoding_error_handler="replace",
         )
         try:
-            from hermes_cli.process_identity import attach_self_to_kill_on_close_job  # health: allow PLC0415 -- Windows-only lazy helper
+            from bear_cli.process_identity import attach_self_to_kill_on_close_job  # health: allow PLC0415 -- Windows-only lazy helper
             attach_self_to_kill_on_close_job()
         except Exception:
             logger.debug("job-object self-attach failed before stdio spawn", exc_info=True)

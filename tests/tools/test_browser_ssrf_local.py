@@ -137,7 +137,7 @@ class TestAllowPrivateUrlsConfig:
 
     def test_browser_config_string_false_stays_disabled(self, monkeypatch):
         monkeypatch.setattr(
-            "hermes_cli.config_effective.load_user_config_effective",
+            "bear_cli.config_effective.load_user_config_effective",
             lambda: {"browser": {"allow_private_urls": "false"}},
         )
 
@@ -152,7 +152,7 @@ class TestAllowPrivateUrlsConfig:
         self, tmp_path, profile_order
     ):
         """The browser's independent guard must follow the active profile."""
-        from hermes_constants import (
+        from bear_constants import (
             reset_hermes_home_override,
             set_hermes_home_override,
         )

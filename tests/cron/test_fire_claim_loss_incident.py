@@ -116,7 +116,7 @@ def test_gateway_run_settles_quietly_when_its_worker_finds_the_claim_retaken(
     from cron.executions import create_execution, get_execution
     from cron.incidents import list_incidents
     from cron.jobs import create_job, get_job, load_jobs, save_jobs
-    from hermes_time import now as hermes_now
+    from bear_time import now as hermes_now
     from gateway.systemd_scope import GatewayChildDispatch
 
     job = create_job(prompt="x", schedule="every 5m", name="retaken")

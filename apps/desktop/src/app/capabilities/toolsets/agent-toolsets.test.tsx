@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 
 import type { HermesApiRequest } from '@/global'
 import { queryClient } from '@/lib/query-client'
-import type { ToolsetInfo } from '@/types/hermes'
+import type { ToolsetInfo } from '@/types/bear'
 
 import { AgentToolsets } from './agent-toolsets'
 

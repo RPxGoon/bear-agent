@@ -48,7 +48,7 @@ class DiscordAuthorizationMixin:
         # transport home in a worker thread after SDK I/O so an intervening .env
         # edit is observed without reading profile files on the loop.
         from gateway.run import _profile_runtime_scope
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
         transport_home = get_hermes_home()
 
         def _reload_policy():

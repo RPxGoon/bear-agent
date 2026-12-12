@@ -139,7 +139,7 @@ def _open_child_session_db(parent_agent) -> Any:
         if isinstance(parent_session_db, Persistence):
             scope = parent_session_db.scope
         elif isinstance(parent_persistence, Persistence):
-            # A wrapper with no db_path (the hermes_state stand-in) beside the handle it forwards to.
+            # A wrapper with no db_path (the bear_state stand-in) beside the handle it forwards to.
             scope = parent_persistence.scope
         else:
             _parent_db_path = getattr(parent_session_db, "db_path", None)
@@ -393,7 +393,7 @@ def _build_child_agent(
     # saturated — then the subagent_start lifecycle hook.
     _safe_progress(child_progress_cb, "subagent.spawn_requested", preview=goal)
     with _quiet("subagent_start hook invocation failed", exc_info=True):
-        from hermes_cli.lifecycle import invoke_hook as _invoke_hook
+        from bear_cli.lifecycle import invoke_hook as _invoke_hook
         _invoke_hook(
             "subagent_start", parent_session_id=parent_sid,
             parent_turn_id=getattr(parent_agent, "_current_turn_id", "") or "", parent_subagent_id=parent_subagent_id,

@@ -68,7 +68,7 @@ SKILLS_ROOT = "skills"
 SKILL_ARCHIVE = ".archive"
 CACHE_DIR = "cache"
 LOGS_DIR = "logs"
-# hermes_cli.backup._KEPT_CACHE_SUBDIRS: durable artifacts nothing can rebuild.
+# bear_cli.backup._KEPT_CACHE_SUBDIRS: durable artifacts nothing can rebuild.
 KEPT_PROFILE_CACHE_SUBDIRS = frozenset({
     "images", "audio", "videos", "documents", "screenshots", "citations", "generated"})
 CHUNK = 1 << 20
@@ -88,7 +88,7 @@ ADVISORY_ROOTS = (SKILLS_ROOT,)
 # is reported, not failed. Derived from the migration source so a newly retired
 # var cannot drift out of this set; unreadable source retires nothing, which
 # keeps every .env change fatal.
-MIGRATION_SOURCE = Path(__file__).resolve().parents[3] / "hermes_cli" / "config_migrations.py"
+MIGRATION_SOURCE = Path(__file__).resolve().parents[3] / "bear_cli" / "config_migrations.py"
 EMPTY_VALUE_DIGEST = hashlib.sha256(b"").hexdigest()[:12]
 # state.db tables whose row counts stand in for "the user's data is still here".
 # Counting rows rather than hashing bytes: a live SQLite file changes for
@@ -181,7 +181,7 @@ def _is_profile_cache(parts: list[str]) -> bool:
     Every entry under profiles/ is judged, so a profile's cache was, and its files
     move on an ordinary release: cache/schema_columns.json is keyed by a hash of the
     session schema and rewritten whenever a release changes that schema. Only
-    rebuildable entries are advisory. The subdirs hermes_cli/backup.py keeps because
+    rebuildable entries are advisory. The subdirs bear_cli/backup.py keeps because
     nothing can rebuild them (delivered media, the citations ledger) stay judged, as
     does the cache/ dir itself. *parts* is always ``profiles/<name>/...``: a
     --profiles-dir walk is keyed under the same prefix (see _walk_root).

@@ -1,5 +1,5 @@
 import type { Translations } from '@/i18n'
-import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
+import { servedByHermesCloud } from '@/lib/bear-cloud-host'
 import { Archive, CloudUpload, type IconComponent } from '@/lib/icons'
 
 export const BACKUP_SETTINGS_HREF = '/settings?tab=backup'

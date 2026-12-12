@@ -13,7 +13,7 @@ vi.mock('@/store/profile', async (): Promise<object> => {
     normalizeProfileKey: (profile: string | null): string => profile || 'default'
   }
 })
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   getProfiles: vi.fn(async () => ({ profiles: [] })),
   getWebAccessStatus: vi.fn(),
   restartWebAccess: vi.fn(),
@@ -27,7 +27,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WebAccessStatus } from '@/api/webapp-access'
-import * as bear from '@/hermes'
+import * as bear from '@/bear'
 import { I18nProvider } from '@/i18n'
 import { en } from '@/i18n/en'
 import { queryClient } from '@/lib/query-client'
@@ -36,7 +36,7 @@ import { $shellChoice } from '@/store/shell-variant'
 
 import { WebAccessSettings } from './web-access-settings'
 
-const mocked = vi.mocked(hermes)
+const mocked = vi.mocked(bear)
 
 const OFF: WebAccessStatus = {
   enabled: false,

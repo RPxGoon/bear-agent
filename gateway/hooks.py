@@ -14,11 +14,11 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 
-from hermes_cli.config import get_hermes_home
-from hermes_cli.plugin_isolation import import_user_code
-from hermes_constants import hermes_home_key
+from bear_cli.config import get_hermes_home
+from bear_cli.plugin_isolation import import_user_code
+from bear_constants import hermes_home_key
 
 
 HOOKS_DIR = get_hermes_home() / "hooks"

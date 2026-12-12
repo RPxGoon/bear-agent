@@ -1,4 +1,4 @@
-import type { SessionCreateResponse } from '@/hermes'
+import type { SessionCreateResponse } from '@/bear'
 import { agentSidebarKey, type AgentSidebarOwner } from '@/store/agent-sidebar-preferences'
 import { activeGatewayConnectionId } from '@/store/gateway'
 import {

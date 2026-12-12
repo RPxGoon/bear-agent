@@ -45,13 +45,13 @@ STOP_PATH_MODULES = (
     "gateway.restart_when_idle", "gateway.run_api", "gateway.session_acp_lifecycle",
     "gateway.session_hosted_service", "gateway.session_llm_oneshot", "gateway.shutdown_flush", "gateway.status",
     "gateway.stuck_loop_counts",
-    "hermes_cli._launchers", "hermes_cli.nous_auth_keepalive", "hermes_cli.observability.shared_metrics_process",
+    "bear_cli._launchers", "bear_cli.nous_auth_keepalive", "bear_cli.observability.shared_metrics_process",
     "persistence_assembly",
     "agent.subagents.background", "browser.session_lifecycle", "terminal_backends.environment",
     "terminal_backends.local", "terminal_backends.process_registry", "terminal_backends.lifecycle",
     "agent.subagents.resumable", "persistence.sqlite.services", "browser.session",
     "browser.session_cloud", "browser.launcher", "tui_gateway.launch_profile_policy",
-    "hermes_cli.update_pause_record", "hermes_cli.plugins_session_env", "agent.terminal_env_registry",
+    "bear_cli.update_pause_record", "bear_cli.plugins_session_env", "agent.terminal_env_registry",
 )
 
 
@@ -181,15 +181,15 @@ def _start_gateway_configure_logging(verbosity: Optional[int]) -> None:
     _best_effort(_sync_skills)
 
     # Centralized logging (agent.log INFO+, errors.log WARNING+, gateway.log gateway-only); idempotent.
-    from hermes_logging import setup_logging, _safe_stderr
+    from bear_logging import setup_logging, _safe_stderr
     setup_logging(hermes_home=_hermes_home, mode="gateway")
 
     def _security_audit() -> None:
         # Warn-on-load, never blocks: surfaces root / weak-SSH / unauthenticated-listener exposure.
-        from hermes_cli.security_audit_startup import log_startup_security_warnings
+        from bear_cli.security_audit_startup import log_startup_security_warnings
 
         def _raw_cfg():
-            from hermes_cli.config import read_raw_config
+            from bear_cli.config import read_raw_config
             return read_raw_config()
 
         log_startup_security_warnings(hermes_home=_hermes_home, config=_best_effort(_raw_cfg))
@@ -302,7 +302,7 @@ def _start_gateway_claim_pid_file(force: bool = False) -> bool:
         return False
     atexit.register(remove_pid_file)
     atexit.register(release_gateway_runtime_lock)
-    from hermes_cli.gateway_multiplex_mode import publish_pending_multiplex_decision
+    from bear_cli.gateway_multiplex_mode import publish_pending_multiplex_decision
     publish_pending_multiplex_decision()
     _claim_host_gateway_role(force=force)
     return True
@@ -361,7 +361,7 @@ async def _start_gateway_start_control_socket(runner):
             # ``{"force": true}`` (bear update --force): stop live work now instead of waiting for idle.
             force = params.get("force") is True
             try:
-                from hermes_cli.gateway import _get_restart_drain_timeout
+                from bear_cli.gateway import _get_restart_drain_timeout
                 _drain = 0.0 if force else float(_get_restart_drain_timeout())
             except Exception:
                 _drain = 30.0
@@ -429,7 +429,7 @@ async def _start_gateway_start_control_socket(runner):
         # The Webapp's verbs answer from the socket's first moment ("starting" until the listener
         # settles): a client polling a restarting gateway must never read "unknown verb" as a failure.
         from gateway.webapp_listener import register_control_verbs
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
         register_control_verbs(runner, get_hermes_home(), server=_control_server)
         if not await _control_server.start():
             _control_server = None
@@ -448,7 +448,7 @@ def _cron_registry_profile_count(ticked: list) -> int:
     """How many profiles one external provider's registry would hold: the *ticked* ones, plus the profiles
     a plugin runs elsewhere, which are not ticked here but whose backend may arm its jobs in that registry.
     By name, as a union: a standalone launch profile is ticked but not listed, a marked default the reverse."""
-    from hermes_cli.profiles import profiles_to_serve
+    from bear_cli.profiles import profiles_to_serve
     try:
         listed = profiles_to_serve(multiplex=True, include_run_elsewhere=True)
     except OSError:
@@ -537,7 +537,7 @@ async def _start_gateway_shutdown_tail(
             logger.debug("Control socket stop failed (non-fatal)", exc_info=True)
 
     def _stop_keepalive() -> None:
-        from hermes_cli.nous_auth_keepalive import stop_nous_auth_keepalive
+        from bear_cli.nous_auth_keepalive import stop_nous_auth_keepalive
         stop_nous_auth_keepalive()
 
     _best_effort(_stop_keepalive)
@@ -584,14 +584,14 @@ def _launch_home_may_multiplex(config=None) -> bool:
     the operator's choice, so it is downgraded the way every other implicit-multiplex blocker is:
     this process comes up standalone, says why, and *config* is flipped in place so the boot below
     reserves and serves only the launch profile."""
-    from hermes_constants import profile_name_for_home
+    from bear_constants import profile_name_for_home
     from gateway.run import get_hermes_home, logger
     name = profile_name_for_home(get_hermes_home())
     if name in (None, "default"):
         return True
-    from hermes_cli.gateway_multiplex_mode import explicit_multiplex_flag
+    from bear_cli.gateway_multiplex_mode import explicit_multiplex_flag
     if config is not None and not explicit_multiplex_flag(get_hermes_home()):
-        from hermes_cli.gateway_multiplex_mode import MultiplexDecision, log_multiplex_decision
+        from bear_cli.gateway_multiplex_mode import MultiplexDecision, log_multiplex_decision
         decision = MultiplexDecision(
             False, "guard",
             f"profile {name!r} launched the gateway, and only the default profile runs the multiplexer "
@@ -622,7 +622,7 @@ def _reload_config_keeping_multiplex_verdict(first: GatewayConfig) -> GatewayCon
     from gateway.config import load_gateway_config
     if getattr(first, "multiplex_profiles", False):
         from gateway.run import _profile_runtime_scope
-        from hermes_constants import get_default_hermes_root
+        from bear_constants import get_default_hermes_root
         with _profile_runtime_scope(Path(get_default_hermes_root())):
             reloaded = load_gateway_config()
     else:
@@ -636,10 +636,10 @@ def _reload_config_keeping_multiplex_verdict(first: GatewayConfig) -> GatewayCon
 
 def _refuse_profile_run_elsewhere() -> None:
     """Exit 78 before reading any config when a plugin runs this profile's backend elsewhere
-    (``hermes_cli.profiles_run_elsewhere``). The host gateway runs as the default profile, so a
+    (``bear_cli.profiles_run_elsewhere``). The host gateway runs as the default profile, so a
     marked ``default`` keeps it down; a marked named profile is also left out of its served set."""
     from gateway.run import get_hermes_home
-    from hermes_cli.profiles_run_elsewhere import run_elsewhere_for_home
+    from bear_cli.profiles_run_elsewhere import run_elsewhere_for_home
     elsewhere = run_elsewhere_for_home(get_hermes_home())
     if elsewhere is None:
         return
@@ -701,7 +701,7 @@ def _start_gateway_reserve_profiles(profile_homes) -> bool:
         # verdict (gateway.multiplex_profiles), not a transient fault: exit EX_CONFIG so systemd's
         # RestartPreventExitStatus=78 parks the unit instead of restart-looping (#51228, #97120).
         # Any other same-user contender keeps the ordinary "already running" exit 1.
-        from hermes_cli.gateway import named_profile_served_by_running_multiplexer
+        from bear_cli.gateway import named_profile_served_by_running_multiplexer
         if named_profile_served_by_running_multiplexer():
             from gateway.restart import GATEWAY_FATAL_CONFIG_EXIT_CODE
             from gateway.run import _write_runtime_status_quiet
@@ -749,7 +749,7 @@ async def _start_gateway_listener_and_runner(
     )
     from gateway.run_common import abort_startup_if_shutdown_requested, startup_should_abort
     from gateway.run_runtime_listener import WEBAPP_ADDRESS_WAIT_SECONDS, start_gateway_runtime_api
-    from hermes_cli.web_server_boundary import DashboardAuthRefusal
+    from bear_cli.web_server_boundary import DashboardAuthRefusal
     try:
         # A client's own idle-exit gateway (TUI, chat -q) has that client waiting on a hard start budget
         # (Ink's is 30 s), and the boot race the address wait covers is a supervised unit's.
@@ -784,7 +784,7 @@ async def _start_gateway_listener_and_runner(
         return record_startup()
 
     def _start_keepalive() -> None:
-        from hermes_cli.nous_auth_keepalive import start_nous_auth_keepalive
+        from bear_cli.nous_auth_keepalive import start_nous_auth_keepalive
         start_nous_auth_keepalive()
 
     _unclean_exit = _best_effort(_lifecycle_record_startup, "Lifecycle ledger startup record failed: %s")
@@ -844,7 +844,7 @@ def _start_gateway_early_environment_probe() -> None:
     """Background-start the host toolchain probe the warm-up and first prompt read (idempotent;
     honours ``agent.environment_probe: false``). Never raises: the warm-up still runs it lazily."""
     try:
-        from hermes_cli.config import load_config_readonly
+        from bear_cli.config import load_config_readonly
         agent_cfg = load_config_readonly().get("agent")
         if isinstance(agent_cfg, dict) and not agent_cfg.get("environment_probe", True):
             return
@@ -887,11 +887,11 @@ async def _start_gateway_runtime(config: Optional[GatewayConfig] = None, replace
     _refuse_profile_run_elsewhere()
     # Set here (not at import) so incidental gateway.run imports from CLI code don't poison it.
     os.environ["HERMES_EXEC_ASK"] = "1"
-    from hermes_cli.update_proxy_env import restore_user_proxy_env
+    from bear_cli.update_proxy_env import restore_user_proxy_env
     restore_user_proxy_env()  # a gateway an update restarted keeps the user's proxy env, not the update's
     _start_gateway_resolve_terminal_cwd()
 
-    from hermes_cli.resource_limits import apply_nofile_soft_limit
+    from bear_cli.resource_limits import apply_nofile_soft_limit
     apply_nofile_soft_limit()
 
     # Snapshot the revision while sys.modules matches disk so a later `git pull` is detected safely.

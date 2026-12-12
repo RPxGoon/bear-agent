@@ -11,7 +11,7 @@ import {
   $settingsScopeProfile,
   setSettingsScope
 } from '@/store/settings-scope'
-import type { ProfileInfo } from '@/types/hermes'
+import type { ProfileInfo } from '@/types/bear'
 
 export interface SettingsOwner {
   connectionId?: string

@@ -359,7 +359,7 @@ jobs:
     # test_install_ps1_pinned_git_extract.py alone (~115-130 s, one test) sets the
     # step's length, so the job got ~90 s shorter for ~1.6x the price per run. Not 8
     # cores: there test_failed_setup_never_runs_child_and_releases_handles
-    # (tests/hermes_cli/test_local_runtime_processes.py) failed in 2 of 7 runs.
+    # (tests/bear_cli/test_local_runtime_processes.py) failed in 2 of 7 runs.
     # Separated from os-tests so pull requests outside ARM64 paths skip it while
     # push, dispatch, and release runs still execute it.
     name: Windows-only tests (arm64)

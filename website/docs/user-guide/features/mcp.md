@@ -1032,7 +1032,7 @@ It used to be built in as `bear mcp serve`. An MCP client configured with `"args
 
 ## Related docs
 
-- [Use MCP with Bear](../../guides/use-mcp-with-hermes.md)
+- [Use MCP with Bear](../../guides/use-mcp-with-bear.md)
 - [CLI Commands](../../reference/cli-commands.md)
 - [Slash Commands](../../reference/slash-commands.md)
 - [FAQ](../../reference/faq.md)

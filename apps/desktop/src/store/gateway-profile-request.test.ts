@@ -12,7 +12,7 @@ const secondaryGateways: Array<{
 
 let connectGate: Promise<void> | null = null
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   HermesGateway: class {
     connectionState = 'closed'
     connect = vi.fn(async () => {

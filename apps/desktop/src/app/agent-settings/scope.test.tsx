@@ -4,13 +4,13 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
-import type { MessagingPlatformsResponse } from '@/hermes'
-import { openRosterBot } from '@/plugins/hermes-bots/roster-actions'
+import type { MessagingPlatformsResponse } from '@/bear'
+import { openRosterBot } from '@/plugins/bear-bots/roster-actions'
 import { $defaultProfileRoute } from '@/store/default-profile'
 import { $fleetRoster } from '@/store/fleet-roster'
 import { $activeGatewayProfile, $profiles } from '@/store/profile'
 import { $settingsScopeOverride } from '@/store/settings-scope'
-import type { ProfileInfo } from '@/types/hermes'
+import type { ProfileInfo } from '@/types/bear'
 
 import { openSession } from '../open-session'
 
@@ -35,7 +35,7 @@ vi.mock('@tanstack/react-query', async importOriginal => ({
 vi.mock('../hooks/use-config-record', () => ({ useHermesConfigRecord: () => ({}) }))
 vi.mock('../capabilities/skills/skills-data', () => ({ useSkillsQuery: () => ({}) }))
 vi.mock('../capabilities/toolsets/toolsets-data', () => ({ useToolsetsQuery: () => ({}) }))
-vi.mock('@/plugins/hermes-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
+vi.mock('@/plugins/bear-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
 vi.mock('../open-session', () => ({ openSession: vi.fn() }))
 
 afterEach(() => {

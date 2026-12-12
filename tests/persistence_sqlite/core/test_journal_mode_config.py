@@ -7,7 +7,7 @@ import sqlite3
 import pytest
 
 import sqlite_support
-import hermes_yaml as yaml
+import bear_yaml as yaml
 from persistence_assembly import store_location
 
 
@@ -180,7 +180,7 @@ def test_configured_delete_never_live_downgrades_existing_wal(monkeypatch, tmp_p
             "sqlite_support.is_sqlite_wal_reset_vulnerable",
             lambda **kwargs: True,
         )
-        with caplog.at_level("ERROR", logger="hermes_state"):
+        with caplog.at_level("ERROR", logger="bear_state"):
             assert apply_wal_with_fallback(conn, db_label="existing-wal.db") == "wal"
         assert conn.execute("PRAGMA journal_mode").fetchone()[0].lower() == "wal"
         assert any(
@@ -205,7 +205,7 @@ def test_configured_delete_overridden_warns_on_non_vulnerable_runtime_too(monkey
     conn = sqlite3.connect(db_path)
     try:
         assert conn.execute("PRAGMA journal_mode=WAL").fetchone()[0].lower() == "wal"
-        with caplog.at_level("ERROR", logger="hermes_state"):
+        with caplog.at_level("ERROR", logger="bear_state"):
             assert apply_wal_with_fallback(conn, db_label="existing-wal.db") == "wal"
             assert apply_wal_with_fallback(conn, db_label="existing-wal.db") == "wal"
         assert conn.execute("PRAGMA journal_mode").fetchone()[0].lower() == "wal"
@@ -235,7 +235,7 @@ def test_configured_delete_overridden_warning_fires_once_per_db(monkeypatch, tmp
     conn = sqlite3.connect(db_path)
     try:
         conn.execute("PRAGMA journal_mode=WAL").fetchone()
-        with caplog.at_level("ERROR", logger="hermes_state"):
+        with caplog.at_level("ERROR", logger="bear_state"):
             assert apply_wal_with_fallback(conn, db_label="once.db") == "wal"
             assert apply_wal_with_fallback(conn, db_label="once.db") == "wal"
             assert apply_wal_with_fallback(conn, db_label="once.db") == "wal"
@@ -261,7 +261,7 @@ def test_configured_delete_with_require_wal_and_existing_wal_returns_wal(monkeyp
     conn = sqlite3.connect(db_path)
     try:
         assert conn.execute("PRAGMA journal_mode=WAL").fetchone()[0].lower() == "wal"
-        with caplog.at_level("ERROR", logger="hermes_state"):
+        with caplog.at_level("ERROR", logger="bear_state"):
             result = apply_wal_with_fallback(
                 conn, db_label="existing-wal.db", require_wal=True
             )
@@ -283,8 +283,8 @@ def test_real_db_openers_honor_configured_delete(monkeypatch, tmp_path):
     from cron import executions
     from gateway import delivery_ledger
     from gateway.platforms.api_server import ResponseStore
-    from hermes_cli import projects_db
-    from hermes_cli import kanban_db_connect as kbc
+    from bear_cli import projects_db
+    from bear_cli import kanban_db_connect as kbc
     from persistence.sqlite._holder import StoreHolder
     from persistence_assembly import open_persistence_reader
     from plugins.platforms.discord.recovery import DiscordRecoveryStore

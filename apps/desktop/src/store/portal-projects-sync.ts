@@ -7,7 +7,7 @@ import {
   setSessionProjectMembershipRemote
 } from '@/api/sessions'
 import type { SidebarProjectTree } from '@/app/chat/sidebar/projects/workspace-groups'
-import type { ProjectMembershipEdit, SessionInfo } from '@/hermes'
+import type { ProjectMembershipEdit, SessionInfo } from '@/bear'
 import { agentSidebarKey, type AgentSidebarOwner } from '@/store/agent-sidebar-preferences'
 import { activeGatewayConnectionId, requestGatewayForAgent } from '@/store/gateway'
 import { notifyError } from '@/store/notifications'

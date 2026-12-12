@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 
 import agent.secret_scope as ss
-from hermes_cli.env_loader import load_hermes_dotenv
+from bear_cli.env_loader import load_hermes_dotenv
 
 PEM = "-----BEGIN PRIVATE KEY-----\nline one\nline two\n-----END PRIVATE KEY-----"
 

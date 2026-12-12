@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HermesApiRequest } from '@/global'
-import type { MoaConfigResponse } from '@/types/hermes'
+import type { MoaConfigResponse } from '@/types/bear'
 
 import { type ProfileScope, setApiRequestConnection, setApiRequestProfile } from './client'
 import {

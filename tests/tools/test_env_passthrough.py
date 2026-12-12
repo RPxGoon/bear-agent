@@ -2,7 +2,7 @@
 
 import os
 import pytest
-import hermes_yaml as yaml
+import bear_yaml as yaml
 
 from agent import secret_scope as ss
 import terminal_backends.env_passthrough as _ep_mod

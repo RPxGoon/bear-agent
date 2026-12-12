@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from hermes_cli.release_channels import ChannelError, canonical_json
+from bear_cli.release_channels import ChannelError, canonical_json
 from scripts.bundles import release_artifacts as artifacts
 from scripts.releases import channel_releases, docker, handoff, lanes as lane_set, r2, sequencer, store
 from tests.scripts.test_release_channels import object_server, publisher
@@ -43,7 +43,7 @@ def _stage_stable_release(
     dmg_bytes: bytes | None = None,
     include_dmg: bool = True,
 ) -> tuple[dict, bytes]:
-    import hermes_yaml
+    import bear_yaml
 
     tag = f"v{version}"
     attempt = f"rc.{attempt_num}-{tag}"
@@ -72,7 +72,7 @@ def _stage_stable_release(
         mac_includes.append(dmg_name)
 
     (built / "arm64-stable-mac.yml").write_text(
-        hermes_yaml.safe_dump(
+        bear_yaml.safe_dump(
             {
                 "version": version,
                 "files": mac_files,

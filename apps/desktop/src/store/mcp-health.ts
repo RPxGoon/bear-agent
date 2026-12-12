@@ -22,7 +22,7 @@
 import type { McpServersStatusResult } from '@hermes/shared'
 
 import { $apiRequestScope } from '@/api/client'
-import { getHermesConfigRecord, setMcpServerEnabled } from '@/hermes'
+import { getHermesConfigRecord, setMcpServerEnabled } from '@/bear'
 import { translateNow } from '@/i18n'
 import { isLoopbackPreviewUrl } from '@/lib/local-preview'
 import { getServers, type McpServerEntry, serverEnabled } from '@/lib/mcp-servers'

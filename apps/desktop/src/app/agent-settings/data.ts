@@ -5,7 +5,7 @@ import type {
   CronJobUpdates,
   MessagingPlatformsResponse,
   PaginatedSessions
-} from '@/hermes'
+} from '@/bear'
 
 export interface AgentSettingsOwner {
   connectionId?: string

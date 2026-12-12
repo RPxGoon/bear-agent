@@ -152,7 +152,7 @@ def test_root_config_refs_expand_from_the_root_secrets_inside_a_profile_scope(tm
     """A multiplexed request for a profile binds that profile's home AND its secret scope; a
     ``${VAR}`` in the root config must still expand from the root's ``.env``, not the profile's."""
     from agent.secret_scope import build_profile_secret_scope, reset_secret_scope, set_secret_scope
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
     root, profile = root_and_stale_profile(tmp_path)
     write_chronos_config(root, {**ROOT_CHRONOS, "callback_url": "${CHRONOS_CALLBACK_URL}"})

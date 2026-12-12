@@ -9,12 +9,12 @@ import os
 import threading
 from unittest.mock import patch
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 import pytest
 
 from cron import scheduler_preflight as preflight
-from hermes_cli import managed_scope
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_cli import managed_scope
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
 SATELLITES = ("sat-a", "sat-b", "sat-c")
 
@@ -24,7 +24,7 @@ def root(tmp_path, monkeypatch):
     root = tmp_path / "root"
     for name in SATELLITES:
         (root / "profiles" / name / "cron").mkdir(parents=True)
-    monkeypatch.setattr("hermes_constants.get_default_hermes_root", lambda: root)
+    monkeypatch.setattr("bear_constants.get_default_hermes_root", lambda: root)
     monkeypatch.setenv("HERMES_MANAGED_DIR", str(tmp_path / "no-managed"))
     managed_scope.invalidate_managed_cache()
     routes = [{"name": f"{name}-{i}", "platform": "telegram", "chat_id": f"-100{n}{i}", "profile": name}
@@ -44,7 +44,7 @@ def _routes_for(home):
 
 
 def _counting(monkeypatch):
-    from hermes_cli import profiles
+    from bear_cli import profiles
 
     reads, resolves = [], []
     real_routes, real_get_dir = preflight._primary_routes, profiles.get_profile_dir
@@ -84,7 +84,7 @@ def test_next_pass_sees_a_config_edit(root, monkeypatch):
 @pytest.mark.platforms("posix")  # directory symlinks
 def test_symlinked_profile_matches_as_profile_matches_home_does(root):
     """A route naming a symlinked alias matches the home it points at, inside and outside a pass."""
-    from hermes_cli.profiles import profile_matches_home
+    from bear_cli.profiles import profile_matches_home
 
     os.symlink(root / "profiles" / "sat-b", root / "profiles" / "alias")
     (root / "config.yaml").write_text(yaml.safe_dump({"gateway": {"profile_routes": [
@@ -109,7 +109,7 @@ def test_root_behind_a_symlink_matches_inside_a_pass(root, tmp_path, monkeypatch
     route's profile dir are both spelled through the link, so both sides must be resolved."""
     link = tmp_path / "link"
     os.symlink(root, link)
-    monkeypatch.setattr("hermes_constants.get_default_hermes_root", lambda: link)
+    monkeypatch.setattr("bear_constants.get_default_hermes_root", lambda: link)
     with preflight.primary_routes_pass():
         assert _routes_for(link / "profiles" / "sat-a") == ["sat-a-0", "sat-a-1"]
 
@@ -145,7 +145,7 @@ def test_racing_first_reads_keep_the_first_published_table(root, monkeypatch):
 
 
 def test_transient_directory_failure_is_retried(root, monkeypatch):
-    from hermes_cli import profiles
+    from bear_cli import profiles
 
     original = profiles.get_profile_dir
     available = False

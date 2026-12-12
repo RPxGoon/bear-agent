@@ -48,7 +48,7 @@ _slack_mod.SLACK_AVAILABLE = True
 
 from gateway.config import Platform, load_gateway_config
 from gateway.pairing import PairingStore
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from plugins.platforms.slack.adapter import SlackAdapter
 
 STRONG_HEADER = "Messages prefixed with [unverified]"

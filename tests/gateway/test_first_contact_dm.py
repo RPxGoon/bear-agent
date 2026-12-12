@@ -4,7 +4,7 @@ import asyncio
 import threading
 from unittest.mock import AsyncMock, patch
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 import pytest
 
 from gateway.config import GatewayConfig, Platform

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
 
-import schema from '../../../../hermes_cli/observability/schemas/hermes.shared_metrics.v4.schema.json'
+import schema from '../../../../bear_cli/observability/schemas/bear.shared_metrics.v4.schema.json'
 
 import {
   bindDesktopMetrics,

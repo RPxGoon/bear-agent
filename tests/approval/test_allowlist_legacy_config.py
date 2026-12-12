@@ -1,4 +1,4 @@
-import hermes_yaml as yaml
+import bear_yaml as yaml
 from approval import gate as approval
 
 

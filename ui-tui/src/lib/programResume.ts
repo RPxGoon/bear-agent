@@ -1,5 +1,5 @@
 // OSC 7577 Program Resume Protocol (rev 0.5):
-// the TUI's twin of hermes_cli/terminal_notify.py::program_resume_sequence.
+// the TUI's twin of bear_cli/terminal_notify.py::program_resume_sequence.
 import { createHash } from 'node:crypto'
 
 import { atom } from 'nanostores'
@@ -28,7 +28,7 @@ export const markSessionPersisted = (sid: null | string | undefined): void => {
 let cachedToken: null | string = null
 let cachedOwnerPid: null | number = null
 let cachedResumePrefix: null | readonly string[] = null
-// A --safe-mode / --ignore-user-config launch has no bare form (hermes_cli/program_resume.py::resume_argv).
+// A --safe-mode / --ignore-user-config launch has no bare form (bear_cli/program_resume.py::resume_argv).
 let cachedSessionOnly = false
 let envConsumed = false
 let reported = false

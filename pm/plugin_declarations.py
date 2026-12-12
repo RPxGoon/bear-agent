@@ -48,7 +48,7 @@ def _load_toml(path: Path) -> dict:
 
 
 def read_native_manifest(path: Path) -> dict:
-    import hermes_yaml as yaml
+    import bear_yaml as yaml
 
     try:
         data = _parsed(_PARSED_MANIFESTS, path.read_text(encoding="utf-8-sig"), yaml.safe_load)
@@ -62,7 +62,7 @@ def read_native_manifest(path: Path) -> dict:
 
 
 def manifest_version_error(manifest: dict, name: str) -> str | None:
-    from hermes_cli.plugins_manifest import SUPPORTED_MANIFEST_VERSION, requires_hermes_error
+    from bear_cli.plugins_manifest import SUPPORTED_MANIFEST_VERSION, requires_hermes_error
 
     reason = requires_hermes_error(manifest)
     if reason:
@@ -163,7 +163,7 @@ def read_python_declaration(plugin_dir: Path) -> PythonDeclaration:
         except FileNotFoundError:
             pass
         else:
-            from hermes_cli.agent_plugins import read_agent_plugin_manifest
+            from bear_cli.agent_plugins import read_agent_plugin_manifest
 
             manifest, _diagnostics = read_agent_plugin_manifest(plugin_dir)
             files.append(portable)

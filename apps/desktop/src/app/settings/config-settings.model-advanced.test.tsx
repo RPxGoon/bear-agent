@@ -15,7 +15,7 @@ import { SettingsOwnerContext } from './profile-scope'
 
 const config = { model_context_length: 0, delegation: { max_iterations: 50 } }
 
-vi.mock('@/hermes', async () => ({
+vi.mock('@/bear', async () => ({
   ...(await vi.importActual<typeof ConfigApi>('@/api/config')),
   profileScopeKey: (scope?: unknown) => (typeof scope === 'string' && scope.trim()) || 'default',
   getHermesConfigRecord: async () => structuredClone(config),

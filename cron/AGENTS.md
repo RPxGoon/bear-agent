@@ -84,7 +84,7 @@ Hardening invariants — each guards a real failure; don't weaken without answer
   republished every cycle and reaps the departed homes' parallel pools; pools used to live until
   `atexit`, so each home ever ticked kept a ThreadPoolExecutor and its worker threads forever.
 - **The host gateway stands down for a profile that runs its OWN gateway.** `run.py::
-  _cron_profile_gate` (the same gate `hermes_cli/web_server.py` passes) keeps the launch process
+  _cron_profile_gate` (the same gate `bear_cli/web_server.py` passes) keeps the launch process
   and a per-profile gateway off one store: the tick lock stops a simultaneous double-run but not
   the race, and when the launch process wins, delivery goes through `SharedRouteAdapters`/
   fail-closed instead of that profile's live adapters. The gate compares the liveness PID against
@@ -100,8 +100,8 @@ Hardening invariants — each guards a real failure; don't weaken without answer
   instead dropped from the path: a venv worker keeps its own packages, PM's store Python
   refuses. A failed activation is fatal: the worker exits before its ownership ack (a reported
   dispatch failure) rather than run on an unleased
-  generation the collector may delete. The gateway never re-runs the boot — `hermes_bootstrap`
-  already did at its own launch (#122222). The worker's `__main__` imports `hermes_bootstrap`
+  generation the collector may delete. The gateway never re-runs the boot — `bear_bootstrap`
+  already did at its own launch (#122222). The worker's `__main__` imports `bear_bootstrap`
   (`finish_worker_boot`) and runs `run_agent`'s interrupted-pull recovery before it reads the
   payload, and only then drops the marker: a source-update relaunch (`-I`, no `PYTHONPATH`) or a
   post-restore re-exec must replay the whole worker, never land after the ack with the payload
@@ -122,7 +122,7 @@ Durable SQLite-backed board letting multiple profiles/workers collaborate. Users
 <verb>`; dispatcher-spawned workers use a dedicated `kanban_*` toolset so their schema footprint is
 zero outside a kanban task (footprint ladder rung 3).
 
-- **CLI:** `hermes_cli/kanban.py` facade + 14 `kanban_*.py` siblings (`boards`, `db`, `db_connect`,
+- **CLI:** `bear_cli/kanban.py` facade + 14 `kanban_*.py` siblings (`boards`, `db`, `db_connect`,
   `db_dispatch`, `db_notify`, `db_graph` (task initialization and decomposition), `workspace`, ...). Verbs: `init, create, list (ls), show, assign, link,
   unlink, comment, attach, attachments, attach-rm, complete, request-review, request-changes,
   reopen-review, block, unblock, archive, tail`, plus `watch, stats, runs, log, assignees, heartbeat,
@@ -137,7 +137,7 @@ zero outside a kanban task (footprint ladder rung 3).
   key alone.
 - **Dispatcher:** long-lived loop (default 60s) that reclaims stale claims, promotes ready tasks,
   atomically claims, and spawns assigned profiles. Runs **inside the gateway** by default
-  (`kanban.dispatch_in_gateway: true`). Standalone: `plugins/kanban/systemd/hermes-kanban-dispatcher.service`.
+  (`kanban.dispatch_in_gateway: true`). Standalone: `plugins/kanban/systemd/bear-kanban-dispatcher.service`.
 - **Plugin assets:** `plugins/kanban/dashboard/` (web UI) + systemd unit. `kanban_db.connect` is its
   own connection helper — do not alias it to `projects_db.connect` (a path-proximity generator did).
 
@@ -153,7 +153,7 @@ substring (root). Worker liveness is `(worker_pid, worker_started_at)` — the s
 (`gateway.status.get_process_start_time`) recorded at claim time — never bare PID existence, or a
 recycled PID gets killed on reclaim.
 
-- **Notifications leave through the task's owning profile.** `hermes_cli/kanban_db_notify.py`
+- **Notifications leave through the task's owning profile.** `bear_cli/kanban_db_notify.py`
   subscriptions carry the profile; `gateway/kanban_watchers_notifier.py` delivers via THAT
   profile's adapter under its scope (`_notify_profile_filter`), never the multiplexer's launch
   adapter; a fail-closed skip logs once at WARNING with the remedy, never a bare `continue`.
@@ -172,6 +172,6 @@ recycled PID gets killed on reclaim.
 
 ## Tests
 
-`tests/cron/`, `tests/hermes_cli/test_kanban*.py`, `tests/tools/test_kanban*.py`. Schedule parsing
+`tests/cron/`, `tests/bear_cli/test_kanban*.py`, `tests/tools/test_kanban*.py`. Schedule parsing
 and catch-up windows are pure functions — test them as data. Never assert on the verb list or
 toolset size (root: no change-detectors). Time-based tests use loose bounds (≥ 2s) and event sync.

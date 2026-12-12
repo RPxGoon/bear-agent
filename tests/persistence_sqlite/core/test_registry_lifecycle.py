@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from hermes_cli import sqlite_safe_read
+from bear_cli import sqlite_safe_read
 from persistence.sqlite._state.errors import StateDbReplacedError
 from persistence.sqlite import _registry as registry
 from persistence.sqlite._holder import StoreHolder

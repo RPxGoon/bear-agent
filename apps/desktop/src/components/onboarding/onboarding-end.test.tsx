@@ -10,7 +10,7 @@ import { $onboardingSettleFrom } from '@/store/onboarding-run'
 import { $connection } from '@/store/session'
 import { $guideSettleFrom } from '@/store/setup-guide'
 import { $shellChoice } from '@/store/shell-variant'
-import type { LocalCatalogModel } from '@/types/hermes'
+import type { LocalCatalogModel } from '@/types/bear'
 
 import { OnboardingEnd } from './onboarding-end'
 

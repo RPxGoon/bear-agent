@@ -24,7 +24,7 @@ import { pathLabel, sessionTitle } from '@/lib/chat-runtime'
 import { AlertTriangle, X } from '@/lib/icons'
 import { sessionSourceLabel } from '@/lib/session-source'
 import { formatFullDateTime } from '@/lib/time'
-import type { SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/bear'
 
 import { agentSettingsKey, type AgentSettingsOwner } from './data'
 import { useHistoryCopy } from './history-copy'

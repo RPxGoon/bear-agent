@@ -1727,7 +1727,7 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
 }
 
 /* ── Bot Screen viewer & live thumbnail (HADESK-196) ───────────────────────────────────────────
-   Redesign-only styling for plugins/hermes-bots/screen-pane.tsx and screen-hero.tsx; classic keeps
+   Redesign-only styling for plugins/bear-bots/screen-pane.tsx and screen-hero.tsx; classic keeps
    its own utility styling untouched. */
 :root[data-shell='portal'] [data-slot='bot-screen-header'] {
   gap: 0.5rem;
@@ -1864,7 +1864,7 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   font-weight: var(--portal-weight-medium);
 }
 
-/* Bot Mode empty chat screen (plugins/hermes-bots/chat-empty.tsx): align the bot avatar,
+/* Bot Mode empty chat screen (plugins/bear-bots/chat-empty.tsx): align the bot avatar,
    display title, and prompt subtitle to the Nous redesign's display/mono hierarchy and spacing
    instead of inheriting Classic's oversized Collapse serif fit-text wordmark. Classic untouched. */
 :root[data-shell='portal'] [data-slot='bot_chat_empty'] {

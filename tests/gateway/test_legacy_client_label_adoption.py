@@ -51,7 +51,7 @@ async def test_a_phone_apps_own_label_resumes_writable_and_a_webui_row_stays_rea
     # hermes-mobile installed registers Platform('mobile'): a routeless row with that label still adopts.
     from gateway.config import Platform
     Platform._add_pseudo_member('mobile')
-    from hermes_cli.sessions_adopt import adoptable_sessions
+    from bear_cli.sessions_adopt import adoptable_sessions
     from persistence_assembly import store_location
     offered = {row.session_id for row in adoptable_sessions(store_location(db.scope))}
     assert {'phone-mobile', 'phone-ios'} <= offered and not offered & {'webui-row', 'teams-row', 'curator-row'}

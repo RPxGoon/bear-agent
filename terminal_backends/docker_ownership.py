@@ -38,7 +38,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from hermes_constants import get_default_hermes_root
+from bear_constants import get_default_hermes_root
 from terminal_backends.environment import get_sandbox_dir
 from terminal_backends.remote_common import run_capture
 

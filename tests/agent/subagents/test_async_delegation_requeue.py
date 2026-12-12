@@ -6,7 +6,7 @@ from contextlib import closing
 
 import pytest
 
-from hermes_constants import get_hermes_home, hermes_home_key
+from bear_constants import get_hermes_home, hermes_home_key
 from agent.subagents import background as ad
 from persistence_assembly import store_location
 

@@ -6,11 +6,11 @@ import contextlib
 from tests.fixtures.storage_read import conversation
 import os
 import pytest
-from hermes_constants import reset_hermes_home_override
+from bear_constants import reset_hermes_home_override
 from tests.fixtures.storage_seed import seed_messages
 from tests.fixtures.storage_seed import seed_session
 from tui_gateway import server
-from hermes_constants import set_hermes_home_override
+from bear_constants import set_hermes_home_override
 from tests.gateway.fixtures.storage_handles import storage_handle
 import threading
 import time
@@ -788,7 +788,7 @@ def test_persist_live_session_system_prompt_uses_profile_home(monkeypatch, tmp_p
         _session_db = None
 
         def _build_system_prompt(self, system_message=None):
-            from hermes_constants import get_hermes_home
+            from bear_constants import get_hermes_home
             home = get_hermes_home()
             built_homes.append(str(home))
             soul = (
@@ -827,7 +827,7 @@ def test_persist_live_session_system_prompt_uses_profile_home(monkeypatch, tmp_p
     assert "Work persona" in agent._cached_system_prompt
 
     # The override must have been reset after the call.
-    from hermes_constants import get_hermes_home_override
+    from bear_constants import get_hermes_home_override
     assert get_hermes_home_override() is None
 
 
@@ -870,7 +870,7 @@ def test_persist_live_session_system_prompt_restores_pre_existing_override(monke
     not just the unset case: when a caller already holds an override, the
     persist call must scope to the session's profile and then hand the
     caller's override back, rather than clearing it to None."""
-    from hermes_constants import get_hermes_home_override
+    from bear_constants import get_hermes_home_override
 
     outer_home = tmp_path / "profile-outer"
     outer_home.mkdir()
@@ -889,7 +889,7 @@ def test_persist_live_session_system_prompt_restores_pre_existing_override(monke
         _session_db = None
 
         def _build_system_prompt(self, system_message=None):
-            from hermes_constants import get_hermes_home
+            from bear_constants import get_hermes_home
             built_homes.append(str(get_hermes_home()))
             return "inner prompt"
 

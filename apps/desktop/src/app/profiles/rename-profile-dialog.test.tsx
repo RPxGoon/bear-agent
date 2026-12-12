@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { renameProfile } from '@/hermes'
+import { renameProfile } from '@/bear'
 import { $hiddenSidebarAgents, agentSidebarKey, setSidebarAgentHidden } from '@/store/agent-sidebar-preferences'
 import { retireLocalProfileGateways } from '@/store/gateway'
 import { migrateTilesForProfile } from '@/store/session-states'
@@ -20,7 +20,7 @@ afterEach(() => {
   $hiddenSidebarAgents.set([])
 })
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   renameProfile: vi.fn(async () => ({ name: 'renamed', ok: true, path: '/x' })),
   setApiRequestProfile: vi.fn()
 }))

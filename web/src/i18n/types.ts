@@ -673,7 +673,7 @@ export interface Translations {
     fontMono?: string;
   };
 
-  // ── Achievements plugin (plugins/hermes-achievements) ──
+  // ── Achievements plugin (plugins/bear-achievements) ──
   achievements: {
     hero: {
       kicker: string;

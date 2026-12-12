@@ -52,7 +52,7 @@ async def run(repo: str, out: str):
 
     sys.path.insert(0, repo)
     for m in list(sys.modules):
-        if m.startswith(("gateway", "plugins", "tools", "hermes", "agent")):
+        if m.startswith(("gateway", "plugins", "tools", "hermes", "bear_", "agent")):
             del sys.modules[m]
     from slack_sdk.web.async_client import AsyncWebClient
     from gateway.config import PlatformConfig

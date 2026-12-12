@@ -174,7 +174,7 @@ def test_collecting_an_env_while_the_profile_env_cache_is_locked_does_not_deadlo
 def test_a_finalizer_registering_while_its_thread_holds_the_drain_lock_does_not_deadlock(tmp_path):
     """A GC pass inside ``wait_for_finalizers`` (its thread holds the drain lock) can finalize an env
     that hands off; registering that worker must not wait on the lock its own thread holds."""
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
     cleaned = threading.Event()
 

@@ -1,4 +1,4 @@
-import type { McpServerSummary } from '@/types/hermes'
+import type { McpServerSummary } from '@/types/bear'
 
 import { capabilityScoped, hermesApi, type ProfileScope, profileScoped } from './client'
 

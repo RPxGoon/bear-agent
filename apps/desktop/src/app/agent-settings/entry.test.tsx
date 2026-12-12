@@ -8,7 +8,7 @@ import { $apiRequestScope } from '@/api/client'
 import { pluginSettingsRouteHref } from '@/contrib/settings-pages'
 import { en } from '@/i18n/en'
 import { queryClient } from '@/lib/query-client'
-import { botsText } from '@/plugins/hermes-bots/i18n'
+import { botsText } from '@/plugins/bear-bots/i18n'
 import { $agentPlugins, $agentPluginsStatus } from '@/store/agent-plugins'
 import type * as GatewayStore from '@/store/gateway'
 import { requestGatewayForAgent } from '@/store/gateway'
@@ -50,7 +50,7 @@ const requestGateway = vi.fn(async (method: string, params?: Record<string, unkn
 
 const screenPlugin = vi.hoisted(() => ({ tone: 'unknown' as string, open: vi.fn(), start: vi.fn() }))
 
-vi.mock('@/plugins/hermes-bots/screen-open', async original => ({
+vi.mock('@/plugins/bear-bots/screen-open', async original => ({
   ...(await original<object>()),
   openBotScreen: screenPlugin.open,
   startBotScreen: screenPlugin.start
@@ -60,8 +60,8 @@ vi.mock('@/app/chat/sidebar/simplified-bot-chat-row', async original => ({
   ...(await original<object>()),
   useBotModeLoaded: () => true
 }))
-vi.mock('@/plugins/hermes-bots/i18n', async original => (await import('@/test/bots-screen-mocks')).botsI18nMock(original))
-vi.mock('@/plugins/hermes-bots/screen-portal', async original =>
+vi.mock('@/plugins/bear-bots/i18n', async original => (await import('@/test/bots-screen-mocks')).botsI18nMock(original))
+vi.mock('@/plugins/bear-bots/screen-portal', async original =>
   (await import('@/test/bots-screen-mocks')).screenPortalMock(original, screenPlugin)
 )
 

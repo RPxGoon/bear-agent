@@ -1,6 +1,6 @@
 import { atom } from 'nanostores'
 
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { agentSidebarKey, type AgentSidebarOwner } from '@/store/agent-sidebar-preferences'
 import { sessionMatchesStoredId } from '@/store/session'
 import {

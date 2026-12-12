@@ -7,9 +7,9 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { I18nProvider, useI18n } from '@/i18n'
 import type { I18nContextValue } from '@/i18n'
 import { registerPluginLocales } from '@/i18n/plugin-i18n'
-import { BOTS_LOCALES } from '@/plugins/hermes-bots/i18n'
-import { translateBotsIn } from '@/plugins/hermes-bots/i18n-test-helper'
-import { AdvancedProfileConfig, applyAdvancedConfig, emptyAdvancedState } from '@/plugins/hermes-bots/profile-config'
+import { BOTS_LOCALES } from '@/plugins/bear-bots/i18n'
+import { translateBotsIn } from '@/plugins/bear-bots/i18n-test-helper'
+import { AdvancedProfileConfig, applyAdvancedConfig, emptyAdvancedState } from '@/plugins/bear-bots/profile-config'
 
 const mocks = vi.hoisted(() => ({
   request: vi.fn(async (method: string, _params?: Record<string, unknown>): Promise<unknown> => {

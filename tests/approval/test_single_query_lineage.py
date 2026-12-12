@@ -26,7 +26,7 @@ async def test_a_chat_q_a_hermes_turn_ran_cannot_push_main_but_a_persons_own_can
     from gateway.session_authority import admission_row
     from gateway.session_contract import SessionRef
     from gateway.session_finite import execute_finite_admission
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
     for name in ('HERMES_CRON_SESSION', 'HERMES_GATEWAY_SESSION', 'HERMES_EXEC_ASK', 'HERMES_SESSION_PLATFORM',
                  'HERMES_YOLO_MODE', 'HERMES_SINGLE_QUERY_SESSION'):
         monkeypatch.delenv(name, raising=False)

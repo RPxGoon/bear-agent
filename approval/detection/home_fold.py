@@ -10,7 +10,7 @@ import functools
 import os
 import re
 
-from hermes_platform.host import facts
+from bear_platform.host import facts
 
 
 # Shell metacharacters, quotes, and whitespace that terminate a path token.
@@ -165,7 +165,7 @@ def _rewrite_resolved_user_home(command: str) -> str:
 def _legacy_home_spellings(home) -> list[str]:
     """The pre-rename name of a default data folder (``~/.hermes``, ``%LOCALAPPDATA%\\hermes``): the
     first launch leaves it as a link to ``~/.bear``, so a write through it reaches the same files."""
-    from hermes_constants import HOME_DIR_NAME, LEGACY_HOME_DIR_NAME
+    from bear_constants import HOME_DIR_NAME, LEGACY_HOME_DIR_NAME
     # By string, not Path.name: a Windows home must fold on any host (the tests and remote shells).
     spelled = str(home)
     legacy = re.sub(rf"(?<=[\\/])(\.?){HOME_DIR_NAME}$", rf"\g<1>{LEGACY_HOME_DIR_NAME}", spelled)
@@ -177,7 +177,7 @@ def _rewrite_resolved_hermes_home(command: str) -> str:
     match Docker/gateway deployments and the platform default in every spelling a shell uses for it
     (native, Git Bash ``/c/…``, ``~/AppData/Local/bear``, ``$LOCALAPPDATA/bear``)."""
     try:
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
         home = get_hermes_home().expanduser()
         paths = _home_spellings([str(home), str(home.resolve(strict=False)), *_legacy_home_spellings(home)], command)
     except Exception:

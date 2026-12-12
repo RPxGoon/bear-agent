@@ -17,15 +17,15 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = sys.argv[1]
 sys.path.insert(0, ROOT)
 os.environ["HERMES_HOME"] = tempfile.mkdtemp(prefix="hermes-e2e-55712-")
-for m in [k for k in sys.modules if k.startswith(("hermes", "tools", "plugins"))]:
+for m in [k for k in sys.modules if k.startswith(("hermes", "bear_", "tools", "plugins"))]:
     del sys.modules[m]
 
 import uvicorn
 
-from hermes_cli import web_server
-from hermes_cli.dashboard_auth import register_provider
-from hermes_cli.dashboard_auth.base import RefreshExpiredError, Session
-from tests.hermes_cli.conftest_dashboard_auth import StubAuthProvider
+from bear_cli import web_server
+from bear_cli.dashboard_auth import register_provider
+from bear_cli.dashboard_auth.base import RefreshExpiredError, Session
+from tests.bear_cli.conftest_dashboard_auth import StubAuthProvider
 
 
 class SlowRotatingIdP(StubAuthProvider):

@@ -4,8 +4,8 @@ import { MemoryRouter, useLocation, useNavigate } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
-import { renameProfile } from '@/hermes'
-import type * as HermesApi from '@/hermes'
+import { renameProfile } from '@/bear'
+import type * as HermesApi from '@/bear'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { selectConnection } from '@/store/connections'
 import type * as ConnectionsStore from '@/store/connections'
@@ -57,7 +57,7 @@ vi.mock('@/store/profile', async importOriginal => ({
   ...(await importOriginal<typeof ProfileStore>()),
   refreshProfiles: vi.fn(async () => undefined)
 }))
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   renameProfile: vi.fn()
 }))

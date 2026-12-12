@@ -9,7 +9,7 @@ anthropic = pytest.importorskip("anthropic")
 pytest.importorskip("boto3")
 
 from agent import anthropic_adapter, secret_scope
-from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
 
 @pytest.fixture
@@ -84,7 +84,7 @@ def test_multiplex_profiles_sign_converse_with_their_own_credential(tmp_path, mo
     otherwise prefer."""
     pytest.importorskip("botocore.session", reason="botocore (bedrock extra) required")
     from agent import bedrock_adapter, secret_scope
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
     for var in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "AWS_PROFILE"):
         monkeypatch.delenv(var, raising=False)

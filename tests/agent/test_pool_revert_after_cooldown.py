@@ -129,7 +129,7 @@ def test_revert_never_swaps_back_onto_a_login_another_process_removed(monkeypatc
     rather than resume sending requests with the removed one."""
     import json
 
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     def _row(entry_id, label, priority, token):
         return {"id": entry_id, "label": label, "auth_type": "api_key", "priority": priority,

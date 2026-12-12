@@ -40,14 +40,14 @@ def set_multiplex_active(active: bool) -> None:
     """Mark whether the process is a profile multiplexer (get_secret fails closed).
 
     Activation also pins the launch home for routed-profile decisions
-    (``hermes_constants.pin_process_hermes_home``) unless an embedding host already pinned one:
+    (``bear_constants.pin_process_hermes_home``) unless an embedding host already pinned one:
     from here on "is this task routed" compares the override against the home the process was
     launched with, not against whatever a host later mirrors into ``os.environ["HERMES_HOME"]``.
     Deactivation releases only the pin activation itself created — a transient toggle
     (``gateway_migrate._multiplex_read_mode``, a cron worker restoring the caller's mode) must not
     drop the host's explicit pin (#119242)."""
     global _MULTIPLEX_ACTIVE, _AUTO_PINNED_HOME
-    from hermes_constants import (
+    from bear_constants import (
         get_routing_process_hermes_home,
         pin_process_hermes_home,
         process_hermes_home_is_pinned,
@@ -84,11 +84,11 @@ def serves_routed_profile() -> bool:
     per-profile cron ticker) or a secret scope stamped with a foreign home is bound. The MCP
     registry scope and the check_fn cache key both follow this predicate so a served profile's
     view never aliases the launch profile's (#111151). A host that mirrors the turn's profile into
-    ``HERMES_HOME`` pins its own home with ``hermes_constants.pin_process_hermes_home`` so the
+    ``HERMES_HOME`` pins its own home with ``bear_constants.pin_process_hermes_home`` so the
     mirror cannot flip this predicate."""
     if is_multiplex_active():
         return True
-    from hermes_constants import get_routing_process_hermes_home, hermes_home_key
+    from bear_constants import get_routing_process_hermes_home, hermes_home_key
     bound = _bound_secrets()
     if bound is not None and bound.profile_home and (
             hermes_home_key(bound.profile_home) != hermes_home_key(get_routing_process_hermes_home())):
@@ -98,7 +98,7 @@ def serves_routed_profile() -> bool:
 
 def override_names_routed_home() -> bool:
     """True when a HERMES_HOME override names a home other than the process's launch home."""
-    from hermes_constants import get_hermes_home_override, get_routing_process_hermes_home, hermes_home_key
+    from bear_constants import get_hermes_home_override, get_routing_process_hermes_home, hermes_home_key
     override = get_hermes_home_override()
     return override is not None and hermes_home_key(override) != hermes_home_key(get_routing_process_hermes_home())
 
@@ -107,7 +107,7 @@ def override_home_secret(name: str) -> Optional[str]:
     """*name* as the HERMES_HOME override's own scope would hold it (its ``.env``, secret sources,
     managed ``.env`` last), for a read that runs under that override with no scope bound; None when
     that profile does not hold it, never the launch profile's ``os.environ`` value."""
-    from hermes_constants import get_hermes_home_override, hermes_home_key
+    from bear_constants import get_hermes_home_override, hermes_home_key
     override = get_hermes_home_override()
     if not override:
         return None
@@ -140,7 +140,7 @@ def override_scope_read():
 
 def _bound_secrets():
     """The installed secret scope: the ``secrets`` field of the runtime scope state."""
-    from hermes_scope import current_state
+    from bear_scope import current_state
     return current_state().secrets
 
 
@@ -200,7 +200,7 @@ def set_secret_scope(secrets: Optional[Mapping[str, str]], *, profile_home: Opti
     home) moves the whole scope to that profile with *secrets* as its secret scope (local) or
     raises ``ScopeSwitchRefused`` (hosted); clearing raises ``ScopeSwitchRefused`` too, since the
     scope's home and terminal policy would stay behind."""
-    from hermes_scope import BoundSecrets, ScopeSwitchRefused, current_scope, push_state
+    from bear_scope import BoundSecrets, ScopeSwitchRefused, current_scope, push_state
     scope = current_scope()
     if scope is not None:
         if secrets is None:
@@ -208,7 +208,7 @@ def set_secret_scope(secrets: Optional[Mapping[str, str]], *, profile_home: Opti
                 "set_secret_scope(None) inside a bound scope would leave its home and terminal "
                 "policy without their secrets; bind a scope at the activity's entry point")
         from agent.runtime_scope import legacy_switch
-        from hermes_constants import get_routing_process_hermes_home
+        from bear_constants import get_routing_process_hermes_home
         # Unstamped marks the launch profile, by the same identity serves_routed_profile uses.
         switched = legacy_switch(profile_home or get_routing_process_hermes_home(), secrets=secrets)
         if switched is not None:
@@ -243,7 +243,7 @@ _GLOBAL_ENV_EXACT = frozenset({
     "HERMES_MAX_ITERATIONS", "HERMES_API_TIMEOUT",
     "HERMES_REDACT_SECRETS", "HERMES_NOUS_TIMEOUT_SECONDS",
     "_HERMES_GATEWAY",
-    # Managed-scope bootstrap: launch-only (see hermes_constants.LAUNCH_ONLY_ENV_KEYS) —
+    # Managed-scope bootstrap: launch-only (see bear_constants.LAUNCH_ONLY_ENV_KEYS) —
     # every process must resolve the SAME directory or a routed child silently loses
     # administrator policy, so it is never residue and never profile-scoped (#135200).
     "HERMES_MANAGED_DIR",
@@ -278,7 +278,7 @@ _GLOBAL_ENV_PREFIXES = (
 
 def _is_global_env(name: str) -> bool:
     """True for genuinely process-global (non-profile-secret) env vars."""
-    from hermes_constants import is_launch_only_env_key  # case-folded: Windows env names (#135200)
+    from bear_constants import is_launch_only_env_key  # case-folded: Windows env names (#135200)
     return name in _GLOBAL_ENV_EXACT or name.startswith(_GLOBAL_ENV_PREFIXES) or is_launch_only_env_key(name)
 
 
@@ -324,7 +324,7 @@ def get_secret(name: str, default: Optional[str] = None) -> Optional[str]:
 def secret_source_label(name: str) -> str:
     """``" (from Bitwarden)"``-style suffix naming the external secret source (a secret-source plugin)
     that supplied env var *name*; ``""`` for ``.env`` / shell values. Public for plugins' status lines."""
-    from hermes_cli.env_loader import format_secret_source_suffix
+    from bear_cli.env_loader import format_secret_source_suffix
 
     return format_secret_source_suffix(name)
 
@@ -364,7 +364,7 @@ def _parse_env_value(raw_value: str) -> str:
 # in-place same-size rewrite inside one tick, and ``/reload`` then served the old value (CI run
 # 39146191939). The open keeps close-to-open revalidation on NFS, and a vanished/unreadable file
 # fails the open and is never cached (a transient EACCES must not become "this profile has no
-# secrets"). ``invalidate_env_file_cache()`` is the explicit knob; ``hermes_cli.config.
+# secrets"). ``invalidate_env_file_cache()`` is the explicit knob; ``bear_cli.config.
 # invalidate_env_cache()`` calls it for Bear's own .env writers.
 _ENV_FILE_CACHE: OrderedDict[str, tuple[bytes, dict[str, str]]] = OrderedDict()
 _ENV_FILE_CACHE_LOCK = threading.Lock()
@@ -401,13 +401,13 @@ def _decode_env_bytes(raw: bytes) -> str:
 
 def _parse_env_text(text: str) -> dict[str, str]:
     """Tokenize already-read ``.env`` text with the loader's own tokenizer. See :func:`load_env_file`."""
-    from hermes_cli.env_loader import parse_dotenv_text
+    from bear_cli.env_loader import parse_dotenv_text
 
     return {name: value for name, value in parse_dotenv_text(text) if value is not None}
 
 
 def load_env_file(env_path: Path, *, for_overwrite_check: bool = False) -> dict[str, str]:
-    """THE ``.env`` tokenizer: every reader (profile scope, ``hermes_cli.config.load_env``, the dashboard
+    """THE ``.env`` tokenizer: every reader (profile scope, ``bear_cli.config.load_env``, the dashboard
     scrub, skill secret capture, managed .env, setup prompts) parses through here so no two boundaries
     disagree on which keys/values a file defines. Dict only — never touches ``os.environ``. The text is
     tokenized by ``env_loader.parse_dotenv_text``, the parser ``load_hermes_dotenv`` publishes through:
@@ -416,7 +416,7 @@ def load_env_file(env_path: Path, *, for_overwrite_check: bool = False) -> dict[
     doesn't prefix the first key. Invalid UTF-8 decodes as latin-1, exactly like
     ``env_loader._load_dotenv_with_fallback`` installs it into ``os.environ``. Absent/unreadable → ``{}``.
 
-    A file in the home of a profile a plugin runs elsewhere (``hermes_cli.profiles_run_elsewhere``) also
+    A file in the home of a profile a plugin runs elsewhere (``bear_cli.profiles_run_elsewhere``) also
     reads as ``{}`` and is not opened: that backend writes the file, so no reader on this host takes a
     value from it. Bear's own ``.env`` writers do not read through here and still write it.
     *for_overwrite_check* is for a writer that asks what a file holds before it replaces the file: it
@@ -427,7 +427,7 @@ def load_env_file(env_path: Path, *, for_overwrite_check: bool = False) -> dict[
     external secrets over it).
     """
     key = str(env_path)
-    from hermes_cli.profiles_run_elsewhere import home_runs_elsewhere
+    from bear_cli.profiles_run_elsewhere import home_runs_elsewhere
     if not for_overwrite_check and home_runs_elsewhere(Path(env_path).parent):
         return {}
     try:
@@ -472,11 +472,11 @@ def build_profile_secret_scope(hermes_home: Path, *, process_home: Optional[bool
     # under multiplexing) do not — a planted .env entry would otherwise survive
     # into the mapping as a readable value. The external/managed paths below
     # already drop them via _is_global_env; this is the one entry that doesn't.
-    from hermes_constants import is_launch_only_env_key
+    from bear_constants import is_launch_only_env_key
     secrets = {k: v for k, v in secrets.items() if not is_launch_only_env_key(k)}
     dotenv = dict(secrets)
     try:
-        from hermes_cli.env_loader import get_secret_source_values
+        from bear_cli.env_loader import get_secret_source_values
         external_secrets = get_secret_source_values(Path(hermes_home))
     except Exception:
         external_secrets = {}
@@ -495,7 +495,7 @@ def build_profile_secret_scope(hermes_home: Path, *, process_home: Optional[bool
     # managed-vs-user collision (#111187 review). Every multiplex-authoritative scope — gateway
     # turn, routed cron fire, external worker — is built here, so managed authority is composed
     # once, not restored by each consumer.
-    from hermes_cli.managed_scope import load_managed_env  # fail-open: {} when no managed scope
+    from bear_cli.managed_scope import load_managed_env  # fail-open: {} when no managed scope
 
     managed = {k: v for k, v in load_managed_env().items() if not _is_global_env(k)}
     secrets.update(managed)
@@ -523,7 +523,7 @@ def _expand_dotenv_templates(secrets: dict[str, str], hermes_home: Path, raw: di
     templated = {k: v for k, v in raw.items() if "${" in v and secrets.get(k) == v}
     if not templated:
         return
-    from hermes_cli.env_loader import resolve_home_dotenv
+    from bear_cli.env_loader import resolve_home_dotenv
     owned = _owns(hermes_home, process_home)
     if owned:
         lookup = template_env  # None: the live env, peeled as it is read
@@ -545,7 +545,7 @@ def _is_process_home(hermes_home: Path) -> bool:
     and MCP trust already key on), not a raw ``Path.resolve()`` per call: this runs on the gateway
     event loop for every admitted turn, and Windows watchdog dumps caught that resolve stalling it
     (#145022). A moved home goes through ``reset_hermes_home_key_cache()``."""
-    from hermes_constants import get_routing_process_hermes_home, hermes_home_key
+    from bear_constants import get_routing_process_hermes_home, hermes_home_key
     try:
         return hermes_home_key(hermes_home) == hermes_home_key(get_routing_process_hermes_home())
     except OSError:
@@ -565,7 +565,7 @@ def refresh_installed_secret_scope(hermes_home: Path) -> bool:
     scope = bound.mapping if bound is not None else None
     if not isinstance(scope, dict):
         return False
-    from hermes_constants import get_routing_process_hermes_home, hermes_home_key
+    from bear_constants import get_routing_process_hermes_home, hermes_home_key
     owner = bound.profile_home or get_routing_process_hermes_home()
     if hermes_home_key(owner) != hermes_home_key(hermes_home):
         return False

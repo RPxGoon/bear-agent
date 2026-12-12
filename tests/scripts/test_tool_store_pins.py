@@ -2,7 +2,7 @@
 
 A store whose facts match the checkout's pins must still not be shared when
 running from it would write to it: a missing or non-executable binary sends
-setup-hermes.sh (uv) or `pm install` into an unlocked re-stage, and an env that
+setup-bear.sh (uv) or `pm install` into an unlocked re-stage, and an env that
 differs from what this checkout's package code records makes `pm install`
 re-record the shared facts.json.
 """
@@ -34,9 +34,9 @@ def _executable(path: Path) -> Path:
 
 def _matching_store(store: Path) -> Path:
     """A store recording every walked tool at the lock's pins with the env PM
-    would record, each entry holding an executable binary, plus setup-hermes.sh's
+    would record, each entry holding an executable binary, plus setup-bear.sh's
     own uv copy. PM's entries are named so none is the setup path, which keeps
-    the two uv checks apart. Returns setup-hermes.sh's uv path."""
+    the two uv checks apart. Returns setup-bear.sh's uv path."""
     lock = Lockfile(ROOT / "pm" / "lock.json")
     names, target = lock.names(), current_target()
     facts = Facts(store / "facts.json")
@@ -50,7 +50,7 @@ def _matching_store(store: Path) -> Path:
         _executable(binary if binary is not None else entry / "chrome")  # chromium's is discovered
         facts.record(package.name, version, entry.name, package.env(entry, target), store,
                      target=target, artifacts=[a["sha256"] for a in lock.artifacts(package.name, target)])
-    # setup-hermes.sh: entry="$store/uv-$uv_version-$os-$arch"
+    # setup-bear.sh: entry="$store/uv-$uv_version-$os-$arch"
     return _executable(store / f"uv-{lock.version('uv')}-{'-'.join(target.split('-')[:2])}" / "uv")
 
 
@@ -111,26 +111,26 @@ def _run_runner(tmp_path: Path, account: Path, home: Path, naming: dict, *, boot
     and stops, so nothing is installed. ``getent`` answers with ``account`` as the OS account's
     home, which makes ``home`` a faked HOME. ``bootstrap=False`` leaves the checkout without the
     interpreter the runner could ask pm with. Like the real setup, the stub reads the environment
-    from the checkout (setup-hermes.sh cd's there first); ``cwd`` is where the runner is started.
-    ``real_setup`` runs the real setup-hermes.sh instead, stopped at the ``mktemp`` that opens its
+    from the checkout (setup-bear.sh cd's there first); ``cwd`` is where the runner is started.
+    ``real_setup`` runs the real setup-bear.sh instead, stopped at the ``mktemp`` that opens its
     bootstrap uv staging; the store returned is the directory that staging would have written."""
     root = tmp_path / "checkout"
     if real_setup and not root.exists():
         root.mkdir(parents=True)
-        shutil.copy2(ROOT / "setup-hermes.sh", root / "setup-hermes.sh")
+        shutil.copy2(ROOT / "setup-bear.sh", root / "setup-bear.sh")
         _executable(tmp_path / "bin" / "mktemp").write_text(
             f"#!/bin/sh\nprintf '%s' \"${{2%/*}}\" > '{root}/provisioned'\nexit 1\n", encoding="utf-8")
     if not (root / "scripts").exists():
         (root / "scripts").mkdir(parents=True)
-        for name in ("run_tests.sh", "run-in-hermes-env", "_activation.sh", "tool_store_pins.py"):
+        for name in ("run_tests.sh", "run-in-bear-env", "_activation.sh", "tool_store_pins.py"):
             shutil.copy2(ROOT / "scripts" / name, root / "scripts" / name)
-        for name in ("pm", "hermes_constants.py", "hermes_platform"):
+        for name in ("pm", "bear_constants.py", "bear_platform"):
             (root / name).symlink_to(ROOT / name)
         if bootstrap:
             _executable(root / ".venv" / "bin" / "python").write_text(
                 f"#!/bin/sh\nexec '{sys.executable}' \"$@\"\n", encoding="utf-8")
         if not real_setup:
-            (root / "setup-hermes.sh").write_text(
+            (root / "setup-bear.sh").write_text(
                 'cd "$(dirname "$0")"\n'
                 f"'{sys.executable}' -I -B -c 'import sys\nsys.path.insert(0, sys.argv[1])\n"
                 "from pm.environments import store_root\nprint(store_root(sys.argv[1]), end=\"\")' "
@@ -207,7 +207,7 @@ def test_faked_home_whose_own_store_aliases_the_account_store_is_refused(tmp_pat
 @pytest.mark.platforms("posix")
 @pytest.mark.parametrize("named_by", ["HERMES_RUNTIME_DIR", "HERMES_HOME"])
 def test_suffixed_account_store_is_protected_like_the_default_one(tmp_path, named_by):
-    """HERMES_DATA_DIR_SUFFIX selects the account's ~/.bear<suffix> home (hermes_constants), so
+    """HERMES_DATA_DIR_SUFFIX selects the account's ~/.bear<suffix> home (bear_constants), so
     its store is the account's store as much as ~/.bear/tools is."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
     store = _store_at_other_pins(account / ".hermes-isolated" / "tools")
@@ -257,7 +257,7 @@ def test_runtime_dir_naming_the_account_store_through_a_missing_component_is_rec
 
 @pytest.mark.platforms("posix")
 def test_suffix_leading_the_faked_homes_store_back_to_the_account_store_is_refused(tmp_path):
-    """HERMES_DATA_DIR_SUFFIX is appended literally (hermes_constants), so ``/../..`` through the faked
+    """HERMES_DATA_DIR_SUFFIX is appended literally (bear_constants), so ``/../..`` through the faked
     home's missing ``.hermes`` reaches the account's store once pm resolves it."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
     store = _store_at_other_pins(account / ".hermes" / "tools")
@@ -375,7 +375,7 @@ def test_resolved_store_preserves_its_final_newline(tmp_path, ends_in):
 
 @pytest.mark.platforms("posix")
 def test_bootstrap_uv_is_not_staged_into_the_account_store_the_faked_home_links_to(tmp_path):
-    """setup-hermes.sh stages its bootstrap uv into ``$HOME/.bear/tools`` before pm runs. With the
+    """setup-bear.sh stages its bootstrap uv into ``$HOME/.bear/tools`` before pm runs. With the
     faked home's ``.hermes`` linked to the account's and a separate HERMES_HOME choosing pm's store,
     that staging must go where pm provisions, not into the account's store."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
@@ -395,7 +395,7 @@ def test_bootstrap_uv_is_not_staged_into_the_account_store_the_faked_home_links_
 @pytest.mark.platforms("posix")
 @pytest.mark.parametrize("named_by", ["HERMES_RUNTIME_DIR", "HERMES_HOME"])
 def test_relative_store_is_read_from_the_checkout_like_setup_reads_it(tmp_path, named_by):
-    """setup-hermes.sh changes to the checkout before pm reads the environment, so a relative value
+    """setup-bear.sh changes to the checkout before pm reads the environment, so a relative value
     names the store relative to the checkout, whatever directory the runner was started from."""
     account, home = tmp_path / "account", tmp_path / "fakehome"
     store = _store_at_other_pins(account / ".hermes" / "tools")

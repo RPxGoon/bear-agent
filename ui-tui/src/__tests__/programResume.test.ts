@@ -205,7 +205,7 @@ describe('OSC 7577 program resume encoder', () => {
   })
 
   it('argv[0] rules match the Python reporter', () => {
-    // Same table as tests/hermes_cli/test_program_resume.py ARGV0_CASES.
+    // Same table as tests/bear_cli/test_program_resume.py ARGV0_CASES.
     const cases: [string, boolean][] = [
       ['/usr/local/bin/hermes', true],
       ['hermes', true],

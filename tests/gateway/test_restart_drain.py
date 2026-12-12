@@ -335,7 +335,7 @@ async def test_a_failed_chat_restart_does_not_claim_the_next_restart(monkeypatch
 async def test_a_failed_chat_restart_leaves_no_restart_notice_for_the_next_boot(monkeypatch):
     """/restart writes the requester's .restart_notify.json before it asks for the restart. When that
     restart fails, the notice goes with it: the next boot would tell that chat its restart succeeded."""
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     runner, _adapter = make_restart_runner()
     runner._scale_to_zero_status = MagicMock()
@@ -511,7 +511,7 @@ async def test_restart_from_served_profile_chat_restarts_the_host_gateway(monkey
     profile's home it exits 78 and nothing comes back), and stop() - which flushes pending
     messages under get_hermes_home() - runs outside the requester's profile scope."""
     from agent.secret_scope import current_secret_scope
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     launch_home = get_hermes_home()
     profile_home = launch_home / "profiles" / "research"
@@ -554,7 +554,7 @@ async def test_windows_detached_restart_scrubs_gateway_marker(monkeypatch, tmp_p
     monkeypatch.setattr(gateway_run.os, "getpid", lambda: 321)
     monkeypatch.setenv("_HERMES_GATEWAY", "1")
 
-    import hermes_cli._subprocess_compat as subprocess_compat
+    import bear_cli._subprocess_compat as subprocess_compat
 
     monkeypatch.setattr(
         subprocess_compat,
@@ -576,7 +576,7 @@ async def test_windows_detached_restart_scrubs_gateway_marker(monkeypatch, tmp_p
     assert kwargs["env"].get("_HERMES_GATEWAY") is None
     # The watcher is an installation-bound command: PM's bootstrap selects the
     # dependency generation at child start, no venv is captured in its env.
-    from hermes_cli._launchers import runtime_command
+    from bear_cli._launchers import runtime_command
     from pathlib import Path
     assert cmd[:3] == runtime_command(Path(gateway_run.__file__).resolve().parent.parent)[:3]
     assert kwargs["stdout"] is subprocess.DEVNULL
@@ -586,18 +586,18 @@ async def test_windows_detached_restart_scrubs_gateway_marker(monkeypatch, tmp_p
 @pytest.mark.platforms("windows")
 @pytest.mark.asyncio
 async def test_windows_restart_respawn_is_bound_to_this_checkout(monkeypatch):
-    """The watcher's bootstrap drops PYTHONPATH, so a bare ``python -m hermes_cli.main`` respawn
+    """The watcher's bootstrap drops PYTHONPATH, so a bare ``python -m bear_cli.main`` respawn
     from a PYTHONPATH-only checkout could not import Bear (#152714)."""
     runner, _adapter = make_restart_runner()
     popen_calls = []
-    monkeypatch.setattr(gateway_run, "_resolve_hermes_bin", lambda: [sys.executable, "-m", "hermes_cli.main"])
-    import hermes_cli._subprocess_compat as subprocess_compat
+    monkeypatch.setattr(gateway_run, "_resolve_hermes_bin", lambda: [sys.executable, "-m", "bear_cli.main"])
+    import bear_cli._subprocess_compat as subprocess_compat
     monkeypatch.setattr(subprocess_compat, "windows_detach_popen_kwargs", dict)
     monkeypatch.setattr(subprocess, "Popen", lambda cmd, **kw: popen_calls.append(cmd) or MagicMock())
 
     await runner._launch_detached_restart_command()
 
-    from hermes_cli._launchers import runtime_command
+    from bear_cli._launchers import runtime_command
     from pathlib import Path
     respawn = runtime_command(Path(gateway_run.__file__).resolve().parent.parent, python=sys.executable)
     assert popen_calls[0][-len(respawn) - 2:] == [*respawn, "gateway", "restart"]
@@ -625,7 +625,7 @@ async def test_windows_detached_restart_watcher_keeps_console_python(monkeypatch
     monkeypatch.setattr(gateway_run.os, "getpid", lambda: 321)
     monkeypatch.setenv("VIRTUAL_ENV", str(venv_dir))
 
-    import hermes_cli._subprocess_compat as subprocess_compat
+    import bear_cli._subprocess_compat as subprocess_compat
 
     monkeypatch.setattr(
         subprocess_compat,

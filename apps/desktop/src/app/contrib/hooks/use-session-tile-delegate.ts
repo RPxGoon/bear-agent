@@ -10,7 +10,7 @@ import {
   getLatestSessionMessages,
   getSession,
   PROMPT_SUBMIT_REQUEST_TIMEOUT_MS
-} from '@/hermes'
+} from '@/bear'
 import { translateNow } from '@/i18n/runtime'
 import { type ChatMessage, chatMessageText, type GatewayEventPayload, toChatMessages } from '@/lib/chat-messages'
 import { markReasoningEffortPending } from '@/lib/chat-runtime'
@@ -36,7 +36,7 @@ import {
   sessionTileOwnerRoute,
   setSessionTileDelegate
 } from '@/store/session-states'
-import type { SessionResumeResult, SessionRuntimeInfo } from '@/types/hermes'
+import type { SessionResumeResult, SessionRuntimeInfo } from '@/types/bear'
 
 import { refreshCronRunWriteGate } from '../../cron/open-cron-run'
 import { modelPickKey } from '../../session/hooks/model-pick-ledger'

@@ -17,7 +17,7 @@ _STRING = re.compile(r"""(["'])([^"'\n]*)\1""")
 _PACKAGE_ROW = re.compile(r"""^\s*(["'])([\w.]+?)(\.\*)?\1\s*,?\s*(?:#.*)?$""")
 _ENTRY_TABLES = ("project.scripts", "project.gui-scripts")
 _PACKAGE_TABLES = ("tool.setuptools.packages.find",)
-_REQUIRED = "hermes_agent/compat/required_names.py"
+_REQUIRED = "bear_agent/compat/required_names.py"
 _SHIM_WRITER = "scripts/move/generate_shims.py"
 _STARTUP_TABLE, _STARTUP_KEY = "tool.hermes", "update-startup-files"
 _STARTUP_START = re.compile(rf"^\s*{_STARTUP_KEY}\s*=\s*\[")
@@ -31,7 +31,7 @@ def rewrite_pyproject(root: Path, plan, write: bool) -> tuple[int, list[str]]:
 
     Entry-point values (``module:attr``) and ``[tool.setuptools.package-data]`` keys follow their module. A
     package-list row (``"pkg"``, ``"pkg.*"``) of a moved package stays while a generated old-path file lives under
-    it (``required_names.py``) and goes otherwise: ``hermes_agent.*`` already covers the new place. Each
+    it (``required_names.py``) and goes otherwise: ``bear_agent.*`` already covers the new place. Each
     ``update-startup-files`` entry this move relocated becomes its new path, and the old path stays beside it while a
     file stays there (generated, or hand-written). Any other string naming a moved module or path is flagged.
     """

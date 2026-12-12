@@ -18,7 +18,7 @@ from contextvars import ContextVar, copy_context
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Set
 
-from hermes_constants import hermes_home_key, normalize_scope
+from bear_constants import hermes_home_key, normalize_scope
 from tools.context import hosted_tool_refusal, run_async
 
 logger = logging.getLogger(__name__)
@@ -282,7 +282,7 @@ def check_fn_cache_scope() -> Optional[str]:
     per profile turn, so the canonical profile key is the boundary."""
     try:
         from agent.secret_scope import serves_routed_profile
-        from hermes_constants import get_hermes_home_override
+        from bear_constants import get_hermes_home_override
         if not serves_routed_profile():
             return None
         override = get_hermes_home_override()

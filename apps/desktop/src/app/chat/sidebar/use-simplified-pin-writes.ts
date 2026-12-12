@@ -3,7 +3,7 @@ import { atom } from 'nanostores'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { mutateSessionHttp } from '@/api/sessions'
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/bear'
 import { captureIaRecorder } from '@/store/ia-metrics'
 import { $cronSessions, $messagingSessions, $sessions, sessionPinId } from '@/store/session'
 import { $sessionPinWriteIntent } from '@/store/session-pin-sync'

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { $changeEventsAvailable, $pairingChangeTick, $platformsChangeTick } from '@/store/live-sync'
 import { $settingsScopeOverride } from '@/store/settings-scope'
 import { $shellChoice } from '@/store/shell-variant'
-import type { MessagingPlatformInfo } from '@/types/hermes'
+import type { MessagingPlatformInfo } from '@/types/bear'
 
 import { SettingsOwnerContext } from '../settings/profile-scope'
 
@@ -32,7 +32,7 @@ const applyTelegramOnboarding = vi.fn()
 const notify = vi.fn()
 const installMessagingCatalogPlatform = vi.fn()
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   approvePairing: (platformId: string, requestId: string, profile?: null | string) =>
     approvePairing(platformId, requestId, profile),
   getMessagingPlatforms: (profile?: null | string) => getMessagingPlatforms(profile),

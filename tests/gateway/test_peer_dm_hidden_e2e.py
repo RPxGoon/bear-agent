@@ -5,7 +5,7 @@ Two real HERMES homes in spirit: the "peer" side is a real
 :class:`APIServerAdapter` bound to a real loopback TCP socket over a real
 SQLite ``state.db`` (its own tmp HERMES_HOME) containing a hidden
 ``Bot Chat`` row — exactly what Bot Mode leaves behind. The "local" side is
-the stock ``bear peer dm`` client code (``hermes_cli.subcommands.peer``),
+the stock ``bear peer dm`` client code (``bear_cli.subcommands.peer``),
 untouched, talking real HTTP with the real API key auth.
 
 Only the model turn itself is stubbed (``_run_agent``); every HTTP handler,
@@ -22,8 +22,8 @@ from aiohttp import web
 
 from gateway.config import PlatformConfig
 from gateway.platforms.api_server import APIServerAdapter
-from hermes_cli.subcommands import peer as peer_cmd
-from hermes_constants import get_hermes_home
+from bear_cli.subcommands import peer as peer_cmd
+from bear_constants import get_hermes_home
 from persistence.conversation.sessions import SessionQuery, SessionWindow
 from persistence_assembly import open_persistence, profile_scope
 from tests.fixtures.storage_seed import seed_session

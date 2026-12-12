@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ConfirmHost } from '@/components/confirm-host'
 import { $confirmRequest } from '@/store/confirm'
-import type { OAuthProvider } from '@/types/hermes'
+import type { OAuthProvider } from '@/types/bear'
 
 import { ProvidersSettings } from './providers-settings'
 
@@ -15,7 +15,7 @@ const runInTerminal = vi.fn()
 const notify = vi.fn()
 const notifyError = vi.fn()
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/bear', () => ({
   setApiRequestProfile: vi.fn(),
   getProfiles: async () => ({ profiles: [] }),
   disconnectOAuthProvider: (...args: unknown[]) => disconnectOAuthProvider(...args),

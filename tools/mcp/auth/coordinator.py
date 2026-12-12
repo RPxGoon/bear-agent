@@ -78,7 +78,7 @@ def interactive_login() -> Generator[None, None, None]:
 def _default_auth_request_user_agent() -> str:
     """``Hermes-Agent/<version>`` for SDK-built OAuth requests that would otherwise carry no User-Agent at
     all; versioned so an operator debugging a WAF block can tell which client they are looking at."""
-    from hermes_cli.version_info import get_version_info
+    from bear_cli.version_info import get_version_info
     return f"Hermes-Agent/{get_version_info().base_version}"
 
 
@@ -1155,7 +1155,7 @@ class MCPOAuthManager:
 
     @staticmethod
     def _key(server_name: str, hermes_home: str | Path | None = None) -> tuple[str, str]:
-        from hermes_constants import get_hermes_home
+        from bear_constants import get_hermes_home
         home = Path(hermes_home) if hermes_home is not None else get_hermes_home()
         return (str(home.expanduser().resolve(strict=False)), server_name)
 

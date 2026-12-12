@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ErrorBanner } from '@/components/ui/error-state'
-import type { ProfileScope } from '@/hermes'
+import type { ProfileScope } from '@/bear'
 import {
   getRelayLinks,
   getRelayLinkState,
@@ -12,7 +12,7 @@ import {
   type RelayLinkedAccount,
   requestRelayLink,
   unlinkRelayAccount
-} from '@/hermes'
+} from '@/bear'
 import { useI18n } from '@/i18n'
 import { openExternalLink } from '@/lib/external-link'
 import { Copy, ExternalLink, QrCode } from '@/lib/icons'

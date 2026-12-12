@@ -40,27 +40,27 @@ def test_gateway_mock_installer_preserves_installed_but_unimported_sdk(monkeypat
 
 
 def test_cross_file_teardown_resets_leaked_singletons_and_contextvars(tmp_path, monkeypatch):
-    import hermes_scope
-    from hermes_cli import backend_retirement, config_backend, update_receipt
+    import bear_scope
+    from bear_cli import backend_retirement, config_backend, update_receipt
 
-    fake_item = types.SimpleNamespace(path=Path("tests/hermes_cli/test_a.py"))
-    same_file = types.SimpleNamespace(path=Path("tests/hermes_cli/test_a.py"))
-    next_file = types.SimpleNamespace(path=Path("tests/hermes_cli/test_b.py"))
+    fake_item = types.SimpleNamespace(path=Path("tests/bear_cli/test_a.py"))
+    same_file = types.SimpleNamespace(path=Path("tests/bear_cli/test_a.py"))
+    next_file = types.SimpleNamespace(path=Path("tests/bear_cli/test_b.py"))
     leaked_home = str(tmp_path / "leaked-home")
 
-    hermes_scope.push_state(home=leaked_home)
+    bear_scope.push_state(home=leaked_home)
     config_backend._BOOTSTRAPPED = True
     update_receipt._FINALIZED["leaked-id"] = {"outcome": "success"}
     backend_retirement.retirement._committed = True
 
     # Within the same file, cross-file-only singletons stay untouched.
     reset_test_state_after_teardown(fake_item, same_file)
-    assert hermes_scope.current_state().home == leaked_home
+    assert bear_scope.current_state().home == leaked_home
     assert backend_retirement.retirement._committed is True
 
     # Crossing to another file clears all leaked process singletons and contextvars.
     reset_test_state_after_teardown(fake_item, next_file)
-    assert hermes_scope.current_state().home is None
+    assert bear_scope.current_state().home is None
     assert config_backend._BOOTSTRAPPED is False
     assert "leaked-id" not in update_receipt._FINALIZED
     assert backend_retirement.retirement._committed is False

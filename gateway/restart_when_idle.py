@@ -22,7 +22,7 @@ import os
 import time
 
 from gateway.run_watchers_idle import any_buffered_input
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 
 logger = logging.getLogger("gateway.run")
 

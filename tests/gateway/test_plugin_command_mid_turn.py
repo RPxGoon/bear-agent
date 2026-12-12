@@ -9,11 +9,11 @@ import os
 from pathlib import Path
 from unittest.mock import AsyncMock
 
-import hermes_yaml as yaml
+import bear_yaml as yaml
 import pytest
 
 import gateway.run as gateway_run
-import hermes_cli.plugins as plugins_mod
+import bear_cli.plugins as plugins_mod
 from gateway.config import Platform
 from gateway.platforms.event import MessageEvent
 from gateway.session import SessionSource

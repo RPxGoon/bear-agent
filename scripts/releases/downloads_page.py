@@ -207,7 +207,7 @@ def render_page(tag: str, assets_by_app: dict, base_url: str,
                 commit_files: list[str] | None = None,
                 windows_autoupdate_verified: bool = False) -> str:
     """The tag/channel page: the release-body download table as HTML."""
-    from hermes_cli.update_channel import is_commit_tag
+    from bear_cli.update_channel import is_commit_tag
 
     commit_page = is_commit_tag(tag)
     if commit_page:
@@ -285,7 +285,7 @@ def render_channel_page_from_manifest(
     vm_proofs: object = None,
 ) -> str:
     """Render a channel downloads page purely from receipt-backed candidate manifest files."""
-    from hermes_cli.update_channel import release_version
+    from bear_cli.update_channel import release_version
     from scripts.bundles.msix_autoupdate import has_verified_windows_autoupdate
 
     tag = manifest["tag"]
@@ -326,7 +326,7 @@ def supersedes(existing_page: str | None, tag: str) -> bool:
     recorded = recorded_build(existing_page)
     if not recorded:
         return True
-    from hermes_cli.update_channel import canary_timestamp, published_canary_timestamp
+    from bear_cli.update_channel import canary_timestamp, published_canary_timestamp
 
     recorded_stamp = published_canary_timestamp(recorded)
     tag_stamp = canary_timestamp(tag)

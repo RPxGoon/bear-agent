@@ -12,11 +12,11 @@ from pathlib import Path
 
 import pytest
 
-from hermes_cli import web_server_cron
+from bear_cli import web_server_cron
 from cron.scheduler_provider import CronScheduler
 from gateway.control_socket import GatewayControlServer
 from gateway.cron_fire import FIRE_VERB, cron_fire_verb
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 
 pytestmark = pytest.mark.platforms("posix")  # Unix-socket transport; the named pipe rides the wine2e lane
 

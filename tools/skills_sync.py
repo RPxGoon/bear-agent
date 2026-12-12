@@ -24,7 +24,7 @@ for _stream in (sys.stdout, sys.stderr):
     if callable(_reconfigure):
         with suppress(ValueError, TypeError):
             _reconfigure(encoding="utf-8", errors="replace")
-from hermes_constants import get_bundled_skills_dir, get_hermes_home, get_optional_skills_dir
+from bear_constants import get_bundled_skills_dir, get_hermes_home, get_optional_skills_dir
 from agent.skill_utils import ESSENTIAL_SKILLS, is_excluded_skill_path
 from tools.skill_usage import read_skill_name
 from tools.skills_sync_optional import (
@@ -69,17 +69,17 @@ def _manifest_file() -> Path:
 
 
 # Written by `bear profile create --no-skills` / installer `--no-skills`: sync seeds only
-# essential skills. Mirrors hermes_cli.profiles.NO_BUNDLED_SKILLS_MARKER (no CLI import here).
+# essential skills. Mirrors bear_cli.profiles.NO_BUNDLED_SKILLS_MARKER (no CLI import here).
 NO_BUNDLED_SKILLS_MARKER = ".no-bundled-skills"
 
 
 def _get_bundled_dir() -> Path:  # HERMES_BUNDLED_SKILLS env first, then repo-relative
-    from hermes_cli._startup_fast import project_root_str
+    from bear_cli._startup_fast import project_root_str
     return get_bundled_skills_dir(Path(project_root_str()) / "skills")
 
 
 def _get_optional_dir() -> Path:
-    from hermes_cli._startup_fast import project_root_str
+    from bear_cli._startup_fast import project_root_str
     return get_optional_skills_dir(Path(project_root_str()) / "optional-skills")
 
 
@@ -161,7 +161,7 @@ def _read_suppressed_names() -> set:
 
 def _write_manifest(entries: dict[str, str]):
     """Atomic v2 write, preserving an existing file's mode/owner (not mkstemp's 0600)."""
-    from hermes_constants import mkdir_under_hermes_home
+    from bear_constants import mkdir_under_hermes_home
     mkdir_under_hermes_home(_manifest_file().parent)
     try:
         data = "".join(f"{n}:{h}\n" for n, h in sorted(entries.items()))

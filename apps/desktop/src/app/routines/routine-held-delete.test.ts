@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { CronJob } from '@/hermes'
+import type { CronJob } from '@/bear'
 import { setPrimaryGatewayConnectionId } from '@/store/gateway'
 
 import {

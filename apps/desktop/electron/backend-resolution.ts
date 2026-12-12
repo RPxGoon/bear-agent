@@ -11,7 +11,7 @@ interface PublishedLauncherRungOptions {
 }
 
 /**
- * A source install outside ACTIVE_HERMES_ROOT (install.sh --dir, a setup-hermes.sh
+ * A source install outside ACTIVE_HERMES_ROOT (install.sh --dir, a setup-bear.sh
  * clone), found through the launcher it published at a fixed user-bin location: a
  * Finder/Dock launch inherits a PATH without ~/.local/bin. The reported root is
  * resolved and probed like any installed runtime; a probe that times out anywhere

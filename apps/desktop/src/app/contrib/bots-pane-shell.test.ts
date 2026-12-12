@@ -14,7 +14,7 @@ async function bootClassicWithBots() {
   const { findGroupOfPane, group, split } = await import('@/components/pane-shell/tree/model')
   const tree = await import('@/components/pane-shell/tree/store')
   const { registry } = await import('@/contrib/registry')
-  const { $botsPaneHosted } = await import('@/plugins/hermes-bots/bots-pane-host')
+  const { $botsPaneHosted } = await import('@/plugins/bear-bots/bots-pane-host')
   const { $shellChoice } = await import('@/store/shell-variant')
 
   registry.registerMany([

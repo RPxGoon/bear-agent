@@ -9,8 +9,8 @@
 
 import { atom, computed } from 'nanostores'
 
-import { getLocalCatalog, getLocalModelsStatus } from '@/hermes'
-import type { LocalCatalogModel, LocalModelsStatus } from '@/types/hermes'
+import { getLocalCatalog, getLocalModelsStatus } from '@/bear'
+import type { LocalCatalogModel, LocalModelsStatus } from '@/types/bear'
 
 import { $localModelsEnabled } from './local-models-flag'
 import { $connection } from './session'

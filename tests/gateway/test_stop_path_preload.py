@@ -22,13 +22,13 @@ import asyncio, json, os, signal, sys, threading, time
 from pathlib import Path
 repo, stop = Path(sys.argv[1]), sys.argv[2]
 sys.path.insert(0, str(repo))
-import hermes_cli.env_loader as env_loader
+import bear_cli.env_loader as env_loader
 env_loader.load_hermes_dotenv = lambda **_kwargs: []
 from gateway import restart_when_idle, run_api, run_bootstrap, run_runtime
 from gateway.config import GatewayConfig
 from gateway.run_shutdown import GatewayShutdownMixin
 from gateway.status import write_planned_stop_marker
-from hermes_constants import get_hermes_home
+from bear_constants import get_hermes_home
 from tests.waiting import async_wait_until
 
 late = []
@@ -94,7 +94,7 @@ async def test_boot_runs_the_preload_before_the_runner_starts(monkeypatch):
 
     from gateway import run_bootstrap, run_runtime
     from gateway.config import GatewayConfig
-    from hermes_constants import get_hermes_home
+    from bear_constants import get_hermes_home
 
     get_hermes_home().chmod(0o700)
     order, stopped = [], threading.Event()

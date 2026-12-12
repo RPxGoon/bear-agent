@@ -25,7 +25,7 @@ function normalizeHermesHomeRoot(hermesHome, pathModule) {
 
 /** Bear Agent's settings are spelled BEAR_*; the app and its backend read them as HERMES_*. Move each
  * BEAR_X onto HERMES_X unless that is set too, and drop the BEAR_X copy so a setting the app removes for
- * a child stays removed (mirrors hermes_bootstrap.apply_bear_env_aliases; the Python backend hands
+ * a child stays removed (mirrors bear_bootstrap.apply_bear_env_aliases; the Python backend hands
  * BEAR_* copies to the scripts it runs). */
 export function applyBearEnvAliases(env = process.env) {
   for (const [key, value] of Object.entries(env)) {
@@ -41,7 +41,7 @@ export function applyBearEnvAliases(env = process.env) {
 }
 
 /** The data folder: ~/.bear (%LOCALAPPDATA%\bear on Windows). A pre-rename `bear` folder that the
- * backend has not moved yet (hermes_constants.migrate_legacy_home) stays the default while it is the only
+ * backend has not moved yet (bear_constants.migrate_legacy_home) stays the default while it is the only
  * one, when the caller can probe directories. */
 export function platformDefaultHermesHome(home, env = process.env, platform = process.platform, directoryExists = () => false) {
   const suffix = env.HERMES_DATA_DIR_SUFFIX || ''

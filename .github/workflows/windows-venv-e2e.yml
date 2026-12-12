@@ -68,10 +68,10 @@ jobs:
         run: |
           set -uo pipefail
           bash scripts/run_tests.sh \
-            tests/hermes_cli/test_venv_holder_windows_live.py \
-            tests/hermes_cli/test_taskkill_identity_windows_live.py \
-            tests/hermes_cli/test_git_trampoline_windows_live.py \
-            tests/hermes_cli/test_gateway_identity_windows_live.py \
+            tests/bear_cli/test_venv_holder_windows_live.py \
+            tests/bear_cli/test_taskkill_identity_windows_live.py \
+            tests/bear_cli/test_git_trampoline_windows_live.py \
+            tests/bear_cli/test_gateway_identity_windows_live.py \
             tests/pm/test_held_entry_windows_live.py
 
       - name: Run PM store ACL live E2E (#122935)

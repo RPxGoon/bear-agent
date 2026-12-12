@@ -8,7 +8,7 @@ import type { HermesConnection } from '@/global'
 const checkHermesUpdateSpy = vi.fn()
 const updateHermesSpy = vi.fn()
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/bear', async importOriginal => ({
   ...(await importOriginal<Record<string, unknown>>()),
   checkHermesUpdate: (...args: unknown[]) => checkHermesUpdateSpy(...args),
   getActionStatus: vi.fn(),

@@ -32,7 +32,7 @@ import uuid
 from pathlib import Path
 
 import pytest
-import hermes_yaml as yaml
+import bear_yaml as yaml
 
 OLD_URL = "https://old-endpoint.invalid/v1"
 NEW_URL = "https://new-endpoint.invalid/v1"
@@ -57,10 +57,10 @@ def live_home(monkeypatch):
     }
     (home / "config.yaml").write_text(yaml.safe_dump(config))
     monkeypatch.setenv("HERMES_HOME", str(home))
-    # hermes_constants caches the resolved home at first read — the env var
+    # bear_constants caches the resolved home at first read — the env var
     # alone doesn't repoint an already-imported process. Use the override API
     # (the same mechanism profile-scoped resumes use).
-    from hermes_constants import reset_hermes_home_override, set_hermes_home_override
+    from bear_constants import reset_hermes_home_override, set_hermes_home_override
 
     home_token = set_hermes_home_override(str(home))
     # Neutralize ambient provider creds so resolution uses ONLY the config
@@ -69,8 +69,8 @@ def live_home(monkeypatch):
         if var.endswith("_API_KEY") or var in ("OPENROUTER_KEY", "NOUS_KEY"):
             monkeypatch.delenv(var, raising=False)
 
-    import hermes_cli.config as hconfig
-    import hermes_cli.runtime_provider as rp
+    import bear_cli.config as hconfig
+    import bear_cli.runtime_provider as rp
 
     for mod in (hconfig, rp):
         for attr in ("_config_cache", "_cache", "_CONFIG_CACHE"):

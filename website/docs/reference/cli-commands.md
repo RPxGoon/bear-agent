@@ -1696,7 +1696,7 @@ Manage MCP (Model Context Protocol) server configurations. Running Bear itself a
 | `reauth <name>` or `reauth --all` | Re-authenticate one OAuth server, or every OAuth server in turn. |
 | `install`, `catalog`, `picker` | Removed with the MCP catalog. They print the `bear mcp add` command to use instead; `install` exits 1. |
 
-See [MCP Config Reference](./mcp-config-reference.md), [Use MCP with Bear](../guides/use-mcp-with-hermes.md), and [MCP Server Mode](../user-guide/features/mcp.md#running-hermes-as-an-mcp-server).
+See [MCP Config Reference](./mcp-config-reference.md), [Use MCP with Bear](../guides/use-mcp-with-bear.md), and [MCP Server Mode](../user-guide/features/mcp.md#running-hermes-as-an-mcp-server).
 
 ## `bear connectors`
 

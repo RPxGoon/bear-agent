@@ -89,7 +89,7 @@ def platform_build_print(platform: Any, platform_config: Any, home: Optional[Pat
     """The :class:`BuildPrint` of building ``platform`` from ``platform_config`` with ``home``'s ``.env``
     (None: config only). Blocking (reads ``.env``, may resolve a deferred plugin entry): run off-loop."""
     from gateway.platform_registry import platform_registry
-    from hermes_cli.plugins import settled_plugin_registrations
+    from bear_cli.plugins import settled_plugin_registrations
     # Read between sweeps: mid force-reload (another plugin installed or enabled) every plugin platform is
     # briefly unregistered, which read as "changed" and restarted live adapters nothing touched.
     with settled_plugin_registrations():
@@ -102,7 +102,7 @@ def platform_build_print(platform: Any, platform_config: Any, home: Optional[Pat
     if home is None:
         return BuildPrint(config)
     from agent.secret_scope import load_env_file
-    from hermes_cli.profile_channels import platform_env_prefixes
+    from bear_cli.profile_channels import platform_env_prefixes
     skip = _runner_read_env(entry)
     prefixes = platform_env_prefixes(platform.value)
     owned = {k: v for k, v in load_env_file(Path(home) / ".env").items()
@@ -510,7 +510,7 @@ class GatewayPlatformReconcileMixin:
         return {*(self._profile_adapters.get(profile_name) or {}), *queued}
 
     def _primary_platform_home(self) -> Path:
-        from hermes_constants import get_default_hermes_root, get_process_hermes_home
+        from bear_constants import get_default_hermes_root, get_process_hermes_home
         return Path(get_default_hermes_root() if self._multiplex_on() else get_process_hermes_home())
 
     def _primary_platform_wanted(self, platform, platform_config) -> bool:
@@ -558,7 +558,7 @@ class GatewayPlatformReconcileMixin:
         plugin recovery for it (a platform whose credentials just arrived gets its catalog plugin, loaded
         in this process), so the reconcile below starts it. Returns the installed plugin names."""
         from gateway.run_startup import recover_left_core_in
-        from hermes_constants import get_process_hermes_home, hermes_home_key
+        from bear_constants import get_process_hermes_home, hermes_home_key
         credentials = _credential_print(home)
         if credentials == self._primary_credential_print:
             return []
@@ -621,7 +621,7 @@ class GatewayPlatformReconcileMixin:
         ``.env`` never named is not the ``.env``'s to remove. Returns the undo for a reconcile that
         cannot go on (its config is unreadable): the environment and the last read, as they were."""
         import os
-        from hermes_constants import is_launch_only_env_key
+        from bear_constants import is_launch_only_env_key
         current = _read_dotenv(home)
         previous = self._primary_dotenv
         before = {}
@@ -797,7 +797,7 @@ class GatewayPlatformReconcileMixin:
         """Wait until no in-flight turn is answered by ``adapter`` (the bot that received it, whatever
         profile it routed to), bounded by ``agent.restart_drain_timeout``: a retired adapter delivers the
         reply it owes. A turn with no known source counts when it runs on the same platform."""
-        from hermes_cli.gateway import _get_restart_drain_timeout
+        from bear_cli.gateway import _get_restart_drain_timeout
         deadline = time.monotonic() + await asyncio.to_thread(_get_restart_drain_timeout)
 
         def _answers(key: str) -> bool:
@@ -871,7 +871,7 @@ def reconcile_platforms_verb(runner: Any, loop: asyncio.AbstractEventLoop):
         return answer
 
     def _handler(params: Optional[dict] = None) -> dict:
-        from hermes_constants import get_process_hermes_home, hermes_home_key
+        from bear_constants import get_process_hermes_home, hermes_home_key
         requested = Path(str((params or {}).get("home") or get_process_hermes_home())).expanduser()
         key = hermes_home_key(requested)
         primary_home = runner._primary_platform_home()
